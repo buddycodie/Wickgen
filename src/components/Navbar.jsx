@@ -44,7 +44,7 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-none ${
           scrolled
             ? "glass-nav py-4 shadow-lg shadow-black/10"
             : "bg-transparent py-6"

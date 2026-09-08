@@ -7,7 +7,7 @@ import {
   Database,
   ArrowRight,
 } from "lucide-react";
-import vrImg from "../../assets/eco_bg.jpg";
+import vrImg from "../../assets/eco_bg.webp";
 
 const features = [
   {

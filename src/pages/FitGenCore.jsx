@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Heart, Activity, Calendar, Trophy, ArrowRight } from 'lucide-react';
-import vrImg from '../assets/eco_bg.jpg';
+import vrImg from '../assets/eco_bg.webp';
 
 const features = [
   {

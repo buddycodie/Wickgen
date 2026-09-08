@@ -9,7 +9,7 @@ import {
   Globe,
   Mail,
 } from "lucide-react";
-import vrImg from "../assets/eco_bg.jpg";
+import vrImg from "../assets/eco_bg.webp";
 
 const titleWords = [
   { text: "Where", isGradient: false },

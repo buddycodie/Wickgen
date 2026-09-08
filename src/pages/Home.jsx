@@ -10,8 +10,8 @@ import {
   Shield,
   HeartHandshake,
 } from "lucide-react";
-import vrImg from "../assets/eco_bg.jpg";
-import earthImg from "../assets/earth_blue.jpg";
+import vrImg from "../assets/eco_bg.webp";
+import earthImg from "../assets/earth_blue.webp";
 import fitGenCoreLogo from "../assets/fitgencoree.png";
 
 const featuredServices = [
@@ -108,25 +108,32 @@ export default function Home() {
 
       {/* Hero Section Wrapper */}
       <div className="relative w-full overflow-hidden">
-        {/* Background Rotating Earth Layer (Animated Space Backdrop) */}
-        <div className="absolute top-[-250px] left-1/2 -translate-x-1/2 w-[1800px] h-[1100px] pointer-events-none select-none z-0 opacity-50 overflow-hidden">
+        {/* Real Blue Planet Earth Backdrop (Opaque & Dimmed so zero stars shine through Earth) */}
+        <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-[1] overflow-hidden flex items-center justify-center">
+          {/* Luminous Blue Atmospheric Glow behind globe - Softened */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] md:w-[820px] h-[280px] md:h-[440px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none z-[6]" />
+
           <img
             src={earthImg}
             alt=""
-            className="w-full h-full object-contain animate-spin-slow"
+            className="w-full h-full object-cover relative z-10"
+            style={{ filter: "brightness(0.42) contrast(1.05)" }}
           />
+
+          {/* Dark contrast overlay to maximize headline clarity */}
+          <div className="absolute inset-0 bg-[#010104]/35 pointer-events-none z-[12]" />
         </div>
 
-        {/* Gradient overlays to blend top and bottom edges using obsidian black */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#010104] via-transparent to-[#010104] opacity-100 z-0 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#010104] via-transparent to-[#010104] opacity-100 z-0 pointer-events-none" />
+        {/* Subtle Edge Vignettes to cleanly blend into navbar & next section */}
+        <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-[#010104] via-[#010104]/70 to-transparent pointer-events-none z-[8]" />
+        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#010104] via-[#010104]/80 to-transparent pointer-events-none z-[8]" />
 
         {/* Hero Section */}
         <section className="relative max-w-7xl mx-auto px-6 pt-16 pb-24 md:pb-32 flex flex-col items-center text-center z-10">
           {/* Hero Content */}
           <div className="relative z-10 flex flex-col items-center text-center">
             {/* Title */}
-            <h1 className="text-4xl md:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-6 flex flex-wrap justify-center gap-x-[0.23em] gap-y-2">
+            <h1 className="text-4xl md:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-6 flex flex-wrap justify-center gap-x-[0.23em] gap-y-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
               {titleWords.map((word, idx) => (
                 <span
                   key={idx}
@@ -140,7 +147,7 @@ export default function Home() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-gray-400 text-lg md:text-xl max-w-2xl leading-relaxed mb-10">
+            <p className="text-gray-300 text-lg md:text-xl max-w-2xl leading-relaxed mb-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
               “At WickGen, we transform ambitious ideas into cutting-edge
               software products designed for growth, performance, and
               innovation.”
@@ -222,40 +229,31 @@ export default function Home() {
                 telemetry tracking, and automated billing engines. Built for
                 enterprise gym networks and high-scale fitness businesses.
               </p>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {[
-                  "Flutter",
-                  "Firebase",
-                  "Node.js",
-                  "MongoDB",
-                  "Real-Time Telemetry",
-                  "Stripe API",
-                ].map((t) => (
-                  <span
-                    key={t}
-                    className="text-[10px] font-mono bg-white/5 border border-white/5 text-gray-400 px-2.5 py-0.5 rounded"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <div className="pt-4">
-                <Link
-                  to="/fitgencore"
+              <div className="pt-2">
+                <a
+                  href="https://fitgencore.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-white/80 transition-colors group/link"
                 >
                   Explore FitGenCore Ecosystem
                   <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
-                </Link>
+                </a>
               </div>
             </div>
 
             <div className="lg:col-span-5 relative flex items-center justify-center">
-              <div className="w-full h-48 rounded-2xl bg-white border border-dark-border/40 flex items-center justify-center p-8 shadow-lg shadow-black/10">
+              <div
+                className="w-full h-48 rounded-2xl border border-white/20 flex items-center justify-center p-8 shadow-xl fitgencore-image-bg"
+                style={{ backgroundColor: "#ffffff" }}
+              >
                 <img
                   src={fitGenCoreLogo}
                   alt="FitGenCore Ecosystem"
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-full max-w-full object-contain"
+                  style={{ filter: "none" }}
                 />
               </div>
             </div>
@@ -336,7 +334,13 @@ export default function Home() {
       <section className="relative border-t border-dark-border/40 py-24 bg-gradient-to-r from-blue-900/10 via-dark-bg to-purple-900/10 overflow-hidden">
         {/* Background Graphic Image (eco_bg.jpg) */}
         <div className="absolute inset-0 pointer-events-none select-none z-0 opacity-45 overflow-hidden">
-          <img src={vrImg} alt="" className="w-full h-full object-cover" />
+          <img
+            src={vrImg}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover"
+          />
           {/* Gradient overlays to blend top and bottom edges using obsidian black */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#010104] via-transparent to-[#010104] opacity-100" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#010104] via-transparent to-[#010104] opacity-100" />

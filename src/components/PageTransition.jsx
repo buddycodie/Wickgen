@@ -13,7 +13,7 @@ export default function PageTransition({ children }) {
       animate="animate"
       exit="exit"
       variants={pageVariants}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
     >
       {children}
     </motion.div>
