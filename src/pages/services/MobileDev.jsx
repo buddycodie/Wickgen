@@ -1,181 +1,180 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import {
-  Smartphone,
-  Cpu,
-  ShieldAlert,
-  WifiOff,
-  ArrowRight,
-} from "lucide-react";
-import vrImg from "../../assets/eco_bg.webp";
+import { Smartphone, Zap, Shield, Cpu, RefreshCw, ArrowRight, Sparkles } from "lucide-react";
 
 const features = [
   {
-    icon: <WifiOff className="h-6 w-6 text-blue-500" />,
-    title: "Offline First Capabilities",
-    desc: "Offline ready applications designed for seamless performance with or without internet connectivity.",
+    icon: <Zap className="h-6 w-6 text-blue-600" />,
+    title: "Native 60fps & 120fps Fluidity",
+    desc: "Optimized rendering pipelines and lightweight native bindings to ensure seamless navigation, micro-interactions, and instant responsiveness.",
   },
   {
-    icon: <Cpu className="h-6 w-6 text-cyan-400" />,
-    title: "Native Bridge Performance",
-    desc: "Advanced mobile integrations designed for seamless access to native device features and enhanced user experiences.",
+    icon: <RefreshCw className="h-6 w-6 text-cyan-600" />,
+    title: "Offline-First Synchronization",
+    desc: "Robust local caching with SQLite or local key-value stores that smoothly reconcile with cloud state when network connections restore.",
   },
   {
-    icon: <ShieldAlert className="h-6 w-6 text-purple-400" />,
-    title: "Secure User Authentication",
-    desc: "Implementing reliable login systems, protected user access, and secure authentication workflows for modern applications.",
+    icon: <Shield className="h-6 w-6 text-indigo-600" />,
+    title: "Secure Device Storage & Biometrics",
+    desc: "Integration with iOS Keychain and Android Keystore for secure token storage, Face ID, Touch ID, and hardware-backed encryption.",
+  },
+  {
+    icon: <Cpu className="h-6 w-6 text-violet-600" />,
+    title: "Hardware & Sensor Integration",
+    desc: "Background GPS telemetry, Bluetooth Low Energy (BLE) peripheral communication, accelerometer access, and camera APIs.",
   },
 ];
 
 const technologies = [
-  {
-    name: "Flutter",
-    desc: "Modern UI framework for building fast, scalable cross-platform mobile applications",
-  },
-  {
-    name: "React Native",
-    desc: "JavaScript based framework for creating native like mobile experiences",
-  },
-  {
-    name: "Dart / TypeScript",
-    desc: "Modern programming languages for building structured and maintainable applications",
-  },
-  {
-    name: "SQLite / Hive",
-    desc: "Lightweight local storage solutions for offline-first mobile functionality",
-  },
-  {
-    name: "Swift / Kotlin",
-    desc: "Native development languages for iOS and Android platforms",
-  },
-  {
-    name: "Firebase",
-    desc: "Cloud based backend services for authentication, notifications, and analytics",
-  },
+  { name: "Flutter", desc: "Cross-platform high performance UI compiled to native code" },
+  { name: "React Native", desc: "Native components driven by modern TypeScript and React" },
+  { name: "Swift / SwiftUI", desc: "Pure native iOS development for platform-specific capabilities" },
+  { name: "Kotlin", desc: "Modern native Android apps with jetpack compose architecture" },
+  { name: "Firebase", desc: "Real-time database, cloud messaging, and analytics" },
+  { name: "SQLite / Hive", desc: "High-speed encrypted local offline data stores" },
 ];
 
 export default function MobileDev() {
   return (
-    <div className="page-container bg-dark-bg text-gray-300 pt-28 pb-16 relative overflow-hidden">
-      {/* Decorative Gradients */}
-      <div className="absolute top-20 right-1/4 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+    <div className="w-full min-h-screen bg-[#020617] text-slate-900 font-sans selection:bg-blue-600 selection:text-white pt-32 sm:pt-40 relative overflow-hidden">
+      {/* Decorative Ambient Lighting */}
+      <div className="absolute top-20 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Hero */}
-      <section className="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col items-center text-center relative z-10">
-        <h1 className="text-4xl md:text-6xl font-extrabold text-white mt-4 mb-6 tracking-tight">
-          Mobile App Development
+      {/* Hero Header */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 relative z-10">
+        <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
+          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          <span>Mobile Engineering</span>
+        </span>
+
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-white leading-[1.08] max-w-5xl font-display">
+          Mobile App{" "}
+          <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
+            Development
+          </span>
         </h1>
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-          We develop modern iOS and Android applications focused on smooth
-          performance, intuitive user experiences, and seamless functionality
-          across every device.
+
+        <p className="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl font-light leading-relaxed mt-6">
+          Crafting high-performance mobile applications with fluid gestures, offline resilience,
+          and intuitive digital interactions across iOS and Android.
         </p>
+
+        <div className="mt-8 flex items-center gap-4">
+          <Link to="/contact">
+            <button className="px-7 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-100 transition-all duration-200 shadow-xl active:scale-95 hover:scale-105 inline-flex items-center gap-2">
+              <span>Start Mobile Project</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </Link>
+        </div>
       </section>
 
-      {/* Light Theme Middle Wrapper */}
-      <div className="bg-slate-50 w-full border-t border-slate-200/50 py-8 text-slate-800 relative z-10">
-        {/* Main Content Details */}
-        <section className="max-w-6xl mx-auto px-6 py-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <div className="mb-4 bg-blue-50 w-max p-4 rounded-xl border border-blue-100 text-blue-600">
-              <Smartphone className="h-10 w-10 text-blue-600" />
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
-              High Performance Mobile Applications
-            </h2>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              Modern mobile experiences require more than just attractive
-              interfaces. We build responsive and scalable applications designed
-              for smooth performance, seamless navigation, and reliable
-              functionality across iOS and Android devices.
-            </p>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              By optimizing application architecture, real-time synchronization,
-              and user workflows, we deliver fast, intuitive, and dependable
-              mobile experiences tailored for modern businesses and users.
-            </p>
-          </div>
+      {/* Overlapping White Curved Sheet */}
+      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Core Mobile Architecture */}
+        <section className="w-full max-w-7xl mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="bg-blue-50 w-max p-3.5 rounded-2xl border border-blue-100 text-blue-600 shadow-sm">
+                <Smartphone className="h-8 w-8 text-blue-600" />
+              </div>
 
-          {/* Feature Grid */}
-          <div className="space-y-4">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="p-5 rounded-xl bg-white border border-slate-200/60 shadow-sm flex items-start gap-4"
-              >
-                <div className="mt-1 bg-blue-50 p-2 rounded-lg shrink-0 text-blue-600 border border-blue-100">
-                  {f.icon}
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">
-                    {f.title}
-                  </h3>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    {f.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+              <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
+                Native & Cross-Platform
+              </span>
+
+              <h2 className="text-2xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
+                Engineered for Exceptional Device Performance.
+              </h2>
+
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                By optimizing memory footprints, threading models, and GPU-accelerated rendering,
+                we deliver dependable mobile products built to succeed on app stores.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 space-y-4">
+              {features.map((f, i) => (
+                <motion.div
+                  key={f.title}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.1 }}
+                  className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
+                >
+                  <div className="mt-1 bg-white p-3 rounded-xl shrink-0 text-blue-600 border border-slate-200/80 shadow-sm">
+                    {f.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-slate-950 mb-1 font-display">
+                      {f.title}
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                      {f.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Technologies Section */}
-        <section className="max-w-6xl mx-auto px-6 py-16 relative z-10 border-t border-slate-200 mt-16">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+        {/* Technologies Grid */}
+        <section className="w-full max-w-7xl mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
+          <div className="max-w-3xl mb-14 space-y-3">
+            <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
+              Technology Stack
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
               Our Mobile Tech Stack
             </h2>
-            <p className="text-slate-600 text-sm">
-              We use modern mobile technologies and reliable frameworks to build
-              fast, scalable, and native like applications.
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
+              Reliable cross-platform frameworks and native OS toolchains.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {technologies.map((tech) => (
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+            {technologies.map((t) => (
               <div
-                key={tech.name}
-                className="p-4 rounded-xl border border-slate-200/60 bg-white shadow-sm transition-all hover:shadow-md"
+                key={t.name}
+                className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                <p className="font-semibold text-slate-900 text-sm">{tech.name}</p>
-                <p className="text-[10px] text-slate-600 mt-1 leading-normal">
-                  {tech.desc}
+                <p className="font-bold text-slate-950 text-base font-display">
+                  {t.name}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  {t.desc}
                 </p>
               </div>
             ))}
           </div>
         </section>
+
+        {/* CTA Banner inside sheet */}
+        <div className="mt-16 sm:mt-20 rounded-3xl p-8 sm:p-12 lg:p-14 bg-[#020617] text-white border border-white/10 relative overflow-hidden shadow-2xl w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/15 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="max-w-2xl space-y-4 relative z-10 text-left">
+            <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display">
+              Have an App Concept to Bring to Life?
+            </h3>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Let's map out your app features, tech stack, and roadmap for launch.
+            </p>
+          </div>
+
+          <div className="shrink-0 relative z-10">
+            <Link to="/contact">
+              <button className="bg-white hover:bg-slate-100 text-slate-950 font-semibold px-8 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-xl hover:scale-105 active:scale-95 inline-flex items-center gap-2">
+                <span>Start Consultation</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </Link>
+          </div>
+        </div>
       </div>
-
-      {/* CTA Section */}
-      <section className="relative border-t border-dark-border/40 py-24 bg-gradient-to-r from-blue-900/10 via-dark-bg to-purple-900/10 overflow-hidden mt-16">
-        {/* Background Graphic Image (eco_bg.jpg) */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0 opacity-40 overflow-hidden">
-          <img src={vrImg} alt="" className="w-full h-full object-cover" />
-          {/* Gradient overlays to blend edges */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#010104] via-transparent to-[#010104] opacity-100" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#010104] via-transparent to-[#010104] opacity-100" />
-        </div>
-
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-6 relative z-10">
-          <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
-            Need a mobile app build?
-          </h2>
-          <p className="text-gray-400 text-sm max-w-xl mx-auto leading-relaxed">
-            Get in touch with our mobile engineering team today to review your
-            system requirements and timeline.
-          </p>
-          <Link to="/contact">
-            <button className="flex items-center gap-2 mx-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-lg transition-all active:scale-95 group shadow-sm hover:shadow-[0_0_15px_rgba(37,99,235,0.5)]">
-              Start Project
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 text-white" />
-            </button>
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

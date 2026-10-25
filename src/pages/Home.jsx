@@ -9,38 +9,40 @@ import {
   Zap,
   Shield,
   HeartHandshake,
+  Sparkles,
+  BarChart3,
+  Settings,
 } from "lucide-react";
-import vrImg from "../assets/eco_bg.webp";
-import earthImg from "../assets/earth_blue.webp";
-import fitGenCoreLogo from "../assets/fitgencoree.png";
+
+import cosmicBg from "../assets/impact_cosmic.jpg";
+import meetWickyBg from "../assets/meet_wicky_bg.webp";
+import wickyMeetImg from "../assets/wicky_meet.webp";
+import meetWickyLogo from "../assets/meet_wicky_logo_2x.webp";
+import FitGenCoreInteractiveShowcase from "../components/FitGenCoreInteractiveShowcase";
 
 const featuredServices = [
   {
-    icon: <Code2 className="h-8 w-8 text-blue-500" />,
+    icon: <Code2 className="h-7 w-7 text-blue-600" />,
     title: "Web Development",
-    desc: "Engineering high performance client interfaces alongside scalable backends. We build secure APIs, database schemas, and caching layers optimized for high concurrency traffic.",
-    tech: ["Next.js", "React", "Node.js", "Vite", "JavaScript", "PHP"],
+    desc: "Engineering high-performance client interfaces alongside scalable backends, secure APIs, and responsive digital platforms.",
     path: "/services/web-development",
   },
   {
-    icon: <Smartphone className="h-8 w-8 text-cyan-400" />,
+    icon: <Smartphone className="h-7 w-7 text-cyan-600" />,
     title: "Mobile App Development",
-    desc: "Creating modern mobile applications with smooth performance, intuitive interfaces, and seamless user experiences across every device.",
-    tech: ["Flutter", "React Native", "Swift/Kotlin", "Firebase", "Node.js"],
+    desc: "Building native and cross-platform mobile experiences with fluid animations, intuitive UI, and reliable offline capabilities.",
     path: "/services/mobile-development",
   },
   {
-    icon: <LayoutGrid className="h-8 w-8 text-purple-400" />,
-    title: "Admin Dashboard Systems",
-    desc: "Developing smart dashboard solutions and management systems that streamline operations, improve efficiency, and simplify business workflows.",
-    tech: ["React", "WebSockets", "Tailwind CSS", "PostgreSQL", "Recharts"],
+    icon: <LayoutGrid className="h-7 w-7 text-indigo-600" />,
+    title: "Management Systems",
+    desc: "Streamlining operations with intelligent internal dashboards, real-time analytics, and automated business workflows.",
     path: "/services/admin-dashboards",
   },
   {
-    icon: <Layers className="h-8 w-8 text-violet-400" />,
+    icon: <Layers className="h-7 w-7 text-violet-600" />,
     title: "SaaS Product Development",
-    desc: "Building scalable software platforms with modern architecture, seamless user experiences, and reliable cloud-based infrastructure.",
-    tech: ["Vite", "Node.js", "Docker", "AWS / GCP", "Stripe", "CI/CD"],
+    desc: "Designing resilient cloud platforms with multi-tenant architecture, automated subscription billing, and CI/CD pipelines.",
     path: "/services/saas-development",
   },
 ];
@@ -49,317 +51,391 @@ const benefits = [
   {
     icon: <Zap className="h-6 w-6 text-blue-600" />,
     title: "High Performance",
-    desc: "Optimized digital experiences built for speed, smooth performance, and seamless user interaction across every platform.",
+    desc: "Engineered for speed, microsecond latency, and seamless user interaction across every device.",
   },
   {
     icon: <Shield className="h-6 w-6 text-cyan-600" />,
     title: "Robust Security",
-    desc: "Secure and reliable systems developed with modern standards, protected infrastructure, and performance-focused architecture.",
+    desc: "Protected infrastructure, encrypted data layers, and enterprise-grade reliability by default.",
   },
   {
-    icon: <HeartHandshake className="h-6 w-6 text-purple-600" />,
+    icon: <HeartHandshake className="h-6 w-6 text-indigo-600" />,
     title: "Agile & Collaborative",
-    desc: "Efficient development workflows, transparent communication, and a collaborative approach focused on delivering quality results.",
+    desc: "Rapid delivery sprints, transparent architectural reviews, and continuous communication.",
   },
 ];
-
-const titleWords = [
-  { text: "We", isGradient: false },
-  { text: "engineer", isGradient: false },
-  { text: "the", isGradient: false },
-  { text: "digital", isGradient: false },
-  { text: "infrastructure", isGradient: false },
-  { text: "for", isGradient: false },
-  { text: "future", isGradient: true },
-  { text: "scales.", isGradient: true },
-];
-
-const servicesContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut",
-      staggerChildren: 0.15,
-      delayChildren: 0.15,
-    },
-  },
-};
-
-const servicesItemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.16, 1, 0.3, 1], // easeOutExpo
-    },
-  },
-};
 
 export default function Home() {
   return (
-    <div className="page-container bg-dark-bg text-gray-300 relative overflow-hidden pt-28">
-      {/* Decorative Gradients */}
-      <div className="absolute top-20 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-40 right-1/4 w-[400px] h-[400px] bg-purple-600/8 rounded-full blur-[120px] pointer-events-none" />
-
-      {/* Hero Section Wrapper */}
-      <div className="relative w-full overflow-hidden">
-        {/* Real Blue Planet Earth Backdrop (Opaque & Dimmed so zero stars shine through Earth) */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-[1] overflow-hidden flex items-center justify-center">
-          {/* Luminous Blue Atmospheric Glow behind globe - Softened */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] md:w-[820px] h-[280px] md:h-[440px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none z-[6]" />
-
+    <div className="w-full min-h-screen bg-[#020617] text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
+      {/* =========================================================================
+          SECTION 1: HERO - COSMIC HORIZON ("Impact")
+          ========================================================================= */}
+      <section className="relative min-h-[92vh] sm:min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#020617] pt-32 sm:pt-40 pb-28 sm:pb-36 px-4 sm:px-6 lg:px-8">
+        {/* Cosmic Background Imagery */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
           <img
-            src={earthImg}
-            alt=""
-            className="w-full h-full object-cover relative z-10"
-            style={{ filter: "brightness(0.42) contrast(1.05)" }}
+            src={cosmicBg}
+            alt="Cosmic Space Horizon"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover object-bottom sm:object-center opacity-95 scale-105 transition-transform duration-1000"
           />
-
-          {/* Dark contrast overlay to maximize headline clarity */}
-          <div className="absolute inset-0 bg-[#010104]/35 pointer-events-none z-[12]" />
+          {/* Subtle Vignette & Top Navigation Shadow */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#020617]/70 via-transparent to-[#020617]/30" />
         </div>
 
-        {/* Subtle Edge Vignettes to cleanly blend into navbar & next section */}
-        <div className="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-[#010104] via-[#010104]/70 to-transparent pointer-events-none z-[8]" />
-        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#010104] via-[#010104]/80 to-transparent pointer-events-none z-[8]" />
+        {/* Hero Top Label & Main Title */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto pt-8 sm:pt-12">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {/* Eyebrow Label */}
+            <span className="text-[11px] sm:text-xs font-medium tracking-[0.22em] text-slate-300 uppercase block mb-4 sm:mb-6">
+              Engineering Digital Excellence
+            </span>
 
-        {/* Hero Section */}
-        <section className="relative max-w-7xl mx-auto px-6 pt-16 pb-24 md:pb-32 flex flex-col items-center text-center z-10">
-          {/* Hero Content */}
-          <div className="relative z-10 flex flex-col items-center text-center">
-            {/* Title */}
-            <h1 className="text-4xl md:text-7xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-6 flex flex-wrap justify-center gap-x-[0.23em] gap-y-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
-              {titleWords.map((word, idx) => (
-                <span
-                  key={idx}
-                  className={
-                    word.isGradient ? "gradient-text-blue font-black" : ""
-                  }
-                >
-                  {word.text}
-                </span>
-              ))}
+            {/* Old Hero Title in Current Font Style */}
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-white leading-[1.08] max-w-5xl font-display drop-shadow-sm">
+              We engineer the digital infrastructure for{" "}
+              <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
+                future scales.
+              </span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-gray-300 text-lg md:text-xl max-w-2xl leading-relaxed mb-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
-              “At WickGen, we transform ambitious ideas into cutting-edge
+            {/* Old Hero Subtitle */}
+            <p className="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl font-light leading-relaxed mt-6 drop-shadow-sm">
+              “At WICKGEN, we transform ambitious ideas into cutting edge
               software products designed for growth, performance, and
               innovation.”
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-              <Link to="/contact" className="w-full sm:w-auto">
-                <button className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all active:scale-98 shadow-sm hover:shadow-[0_0_18px_rgba(37,99,235,0.55)]">
-                  Start Your Project
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3.5 mt-8 sm:mt-10">
+              <Link to="/contact">
+                <button className="px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-100 transition-all duration-200 shadow-lg active:scale-95 hover:scale-105 inline-flex items-center gap-2">
+                  <span>Start Your Project</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </Link>
-              <Link to="/about" className="w-full sm:w-auto">
-                <button className="w-full sm:w-auto bg-transparent hover:bg-white/5 text-white font-medium px-6 py-2.5 rounded-xl border border-dark-border transition-all flex items-center justify-center gap-2 hover:border-gray-500 active:scale-98 group">
+              <Link to="/about">
+                <button className="glass-pill px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white active:scale-95 transition-all shadow-sm">
                   More About Us
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
               </Link>
             </div>
-          </div>
-        </section>
-      </div>
-
-      {/* About Section Short Intro */}
-      <section className="relative border-t border-slate-100 py-20 bg-white w-full overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <span className="text-blue-600 font-semibold uppercase tracking-wider text-sm">
-                Who We Are
-              </span>
-              <h2 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
-                We design and build premium software solutions.
-              </h2>
-              <p className="text-slate-600 leading-relaxed text-base md:text-lg">
-                WickGen is a specialized design and development studio. We build
-                scalable web systems, custom mobile apps, and robust cloud
-                infrastructures for businesses ready to scale.
-              </p>
-            </div>
-            <div className="lg:col-span-7">
-              <p className="text-slate-600 leading-relaxed text-base md:text-lg">
-                At WickGen, we create innovative software solutions tailored for
-                the modern era. From scalable web platforms to intuitive mobile
-                applications, we combine clean design, modern technology, and
-                reliable engineering to build digital experiences that drive
-                growth, performance, and innovation.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Services */}
-      <section className="relative border-t border-slate-100 py-24 bg-slate-50 w-full overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">
-              Core Services
-            </h2>
-            <p className="text-slate-600">
-              Smart digital solutions engineered for the modern era.
-            </p>
-          </div>
-
-          {/* Flagship Product - FitGenCore Ecosystem */}
-          <div className="bg-white/5 backdrop-blur-md border border-white/10 p-8 md:p-10 rounded-3xl mb-12 relative group overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lg fitgencore-dark-card">
-            <div className="lg:col-span-7 space-y-6">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-xs text-blue-400 font-semibold tracking-wide shadow-sm">
-                Flagship Product
-              </span>
-              <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight transition-colors">
-                FitGenCore Ecosystem
-              </h3>
-              <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-                FitGenCore is our flagship, turn-key product for the modern
-                fitness market. A unified digital ecosystem that combines
-                membership management, workout choreography interfaces, offline
-                telemetry tracking, and automated billing engines. Built for
-                enterprise gym networks and high-scale fitness businesses.
-              </p>
-              <div className="pt-2">
-                <a
-                  href="https://fitgencore.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-white/80 transition-colors group/link"
-                >
-                  Explore FitGenCore Ecosystem
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 relative flex items-center justify-center">
-              <div
-                className="w-full h-48 rounded-2xl border border-white/20 flex items-center justify-center p-8 shadow-xl fitgencore-image-bg"
-                style={{ backgroundColor: "#ffffff" }}
-              >
-                <img
-                  src={fitGenCoreLogo}
-                  alt="FitGenCore Ecosystem"
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-full max-w-full object-contain"
-                  style={{ filter: "none" }}
-                />
-              </div>
-            </div>
-          </div>
-
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-8"
-            variants={servicesContainerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {featuredServices.map((service) => (
-              <motion.div
-                key={service.title}
-                variants={servicesItemVariants}
-                className="bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-500/20 transition-all rounded-2xl p-8 flex flex-col justify-between h-full group"
-              >
-                <div>
-                  <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-blue-500/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="mb-6 bg-blue-500/10 w-max p-4 rounded-xl border border-blue-500/20 text-[#0071e3]">
-                    {service.icon}
-                  </div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-3 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                    {service.desc}
-                  </p>
-                </div>
-                <Link
-                  to={service.path}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-white/80 transition-colors mt-auto group/link"
-                >
-                  Explore Service
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
-                </Link>
-              </motion.div>
-            ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="relative border-t border-slate-200 py-24 bg-white w-full text-slate-800">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">
-              Why Choose WickGen?
-            </h2>
-            <p className="text-slate-600 text-base md:text-lg">
-              We build reliable digital solutions with a focus on quality,
-              innovation, and long-term business growth.
-            </p>
-          </div>
+      {/* =========================================================================
+          SECTION 2: FLAGSHIP PLATFORM - FITGENCORE ECOSYSTEM
+          ========================================================================= */}
+      <section className="relative z-20 w-full bg-[#020617] text-white pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden border-t border-white/5">
+        {/* Subtle Ambient Radial Lighting */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[950px] h-[450px] bg-blue-600/15 rounded-full blur-[130px] pointer-events-none" />
+        <div className="absolute top-1/4 right-1/4 w-[400px] h-[300px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {benefits.map((benefit) => (
-              <div
-                key={benefit.title}
-                className="p-6 rounded-2xl glass-card transition-all duration-300"
-              >
-                <div className="mb-4 bg-blue-500/10 w-max p-3 rounded-lg border border-blue-500/20 text-[#0071e3]">
-                  {benefit.icon}
-                </div>
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">
-                  {benefit.title}
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  {benefit.desc}
+        <div className="w-full max-w-[1440px] mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1.25fr] gap-8 lg:gap-10 xl:gap-12 items-center">
+            {/* Left Column: FITGENCORE Ecosystem Typography & Actions (Frameless directly on background) */}
+            <div className="flex flex-col w-full space-y-6 sm:space-y-8 text-white">
+              <div className="space-y-5 sm:space-y-6">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-blue-400/30 bg-blue-500/15 text-xs text-blue-300 font-semibold tracking-wide shadow-xs backdrop-blur-sm w-fit">
+                  <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                  Flagship Platform
+                </span>
+
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[-0.035em] font-display leading-[1.1]">
+                  FITGENCORE Ecosystem
+                </h2>
+
+                <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed font-light max-w-2xl">
+                  FITGENCORE is our flagship fitness technology ecosystem,
+                  connecting gyms, trainers, members, smart access, and
+                  intelligent digital experiences through one unified platform
+                  built for the next generation of fitness.
                 </p>
               </div>
-            ))}
+
+              {/* Action Link */}
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <a
+                  href="https://fitgencore.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-all duration-200 shadow-lg shadow-blue-600/30 hover:scale-105 active:scale-95 inline-flex items-center gap-2 group"
+                >
+                  <span>Explore</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column: FitGenCore Ecosystem Interactive 3D Showcase (Frameless & Shifted a bit to the right) */}
+            <div className="flex items-center justify-center w-full my-auto lg:translate-x-6 xl:translate-x-10 2xl:translate-x-14 transition-transform duration-300">
+              <FitGenCoreInteractiveShowcase />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Banner */}
-      <section className="relative border-t border-dark-border/40 py-24 bg-gradient-to-r from-blue-900/10 via-dark-bg to-purple-900/10 overflow-hidden">
-        {/* Background Graphic Image (eco_bg.jpg) */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0 opacity-45 overflow-hidden">
+      {/* =========================================================================
+          SECTION 3: LUMINOUS NEON FLUID ECOSYSTEM & MEET WICKY AI COMPANION
+          ========================================================================= */}
+      <section className="relative z-30 py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#020617] text-white">
+        {/* Luminous Neon Fluid Waves Background Image */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
           <img
-            src={vrImg}
-            alt=""
+            src={meetWickyBg}
+            alt="Luminous Cyber Fluid Waves"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-center opacity-95 scale-105"
           />
-          {/* Gradient overlays to blend top and bottom edges using obsidian black */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#010104] via-transparent to-[#010104] opacity-100" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#010104] via-transparent to-[#010104] opacity-100" />
+          {/* Subtle Top & Bottom Gradient Vignette for Silky Integration */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#020617] via-transparent to-[#020617]/80" />
         </div>
 
-        <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
-        <div className="max-w-5xl mx-auto px-6 text-center space-y-8 relative z-10">
-          <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
-            Your next digital solution starts here.
-          </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Partner with WickGen to build modern software solutions designed for
-            growth, performance, and long-term success.
-          </p>
-          <Link to="/contact">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-2.5 rounded-xl transition-all active:scale-98 mt-4 shadow-md hover:shadow-[0_0_18px_rgba(37,99,235,0.55)]">
-              Schedule a Consultation
-            </button>
-          </Link>
+        <div className="w-full max-w-7xl mx-auto relative z-10">
+          {/* Large Translucent Frosted Glass Card - Floating AI Console */}
+          <div className="rounded-[32px] sm:rounded-[44px] lg:rounded-[48px] p-6 sm:p-10 lg:p-12 xl:p-14 relative overflow-hidden bg-gradient-to-r from-white/95 via-white/88 to-[#e0f7fe]/90 backdrop-blur-2xl border border-cyan-200/50 shadow-[0_25px_70px_rgba(2,132,199,0.22),0_0_80px_rgba(6,182,212,0.15)] w-full">
+            {/* Ambient Cyan Glow behind WICKY on the Right */}
+            <div className="absolute top-1/2 -right-12 -translate-y-1/2 w-[480px] h-[480px] bg-radial from-cyan-400/35 via-blue-400/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+
+            {/* Content Grid: Left Column, Middle Editorial, Right 3D WICKY */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center relative z-10">
+              {/* Left Column: Heading + Floating White Feature Card */}
+              <div className="lg:col-span-4 xl:col-span-4 flex flex-col space-y-6">
+                {/* Heading Block: Exact Brand Typography & Logotype from Design */}
+                <div className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[350px]">
+                  <img
+                    src={meetWickyLogo}
+                    alt="MEET WICKY. YOUR AI COMPANION."
+                    className="w-full h-auto object-contain select-none"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <h2 className="sr-only">MEET WICKY. YOUR AI COMPANION.</h2>
+                </div>
+
+                {/* Inner Floating White Feature Card */}
+                <div className="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-[0_12px_36px_rgba(15,23,42,0.06)] border border-white/90 space-y-4 sm:space-y-4.5 w-full max-w-[340px]">
+                  {/* Feature 1: Smart Insights */}
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                      <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm">
+                        Smart Insights
+                      </h4>
+                      <p className="text-[11px] sm:text-xs text-slate-500 leading-snug mt-0.5">
+                        Turn data into better decisions.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Feature 2: Natural Conversations */}
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                      <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm">
+                        Natural Conversations
+                      </h4>
+                      <p className="text-[11px] sm:text-xs text-slate-500 leading-snug mt-0.5">
+                        Ask, Explore. Get things done.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Feature 3: Built for Your Ecosystem */}
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 flex-shrink-0 mt-0.5">
+                      <Settings className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm">
+                        Built for Your Ecosystem
+                      </h4>
+                      <p className="text-[11px] sm:text-xs text-slate-500 leading-snug mt-0.5">
+                        Integrated with FitGenCore Pro+.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Action Link Button */}
+                  <div className="pt-2">
+                    <Link
+                      to="/fitgencore"
+                      className="inline-flex items-center gap-3 group"
+                    >
+                      <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25 group-hover:bg-blue-700 transition-transform group-hover:scale-105 active:scale-95">
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="text-xs font-bold tracking-wider text-blue-600 group-hover:text-blue-700 uppercase transition-colors">
+                        LEARN MORE
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Middle Column: Editorial Copy & Slogan */}
+              <div className="lg:col-span-4 xl:col-span-4 flex flex-col justify-center space-y-4 sm:space-y-5 text-slate-600">
+                <p className="text-slate-900 font-semibold text-sm sm:text-base lg:text-[17px] leading-snug">
+                  WICKY is your intelligent AI companion, designed to understand,
+                  assist, and simplify the way you work.
+                </p>
+
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
+                  From analyzing data and generating insights to helping with daily
+                  operations, WICKY empowers gym owners and teams to make smarter
+                  decisions with less effort.
+                </p>
+
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
+                  Its journey begins with FitGenCore Pro+, and it will continue to
+                  grow across the entire WickGen ecosystem.
+                </p>
+
+                <div className="pt-3 sm:pt-4">
+                  <span className="text-xs sm:text-sm font-extrabold tracking-widest text-blue-600 uppercase block">
+                    INTELLIGENCE THAT MOVES WITH YOU.
+                  </span>
+                </div>
+              </div>
+
+              {/* Right Column: 3D WICKY Robot Character */}
+              <div className="lg:col-span-4 xl:col-span-4 flex items-center justify-center relative">
+                <motion.div
+                  animate={{ y: [-6, 6, -6] }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative z-10 w-full flex items-center justify-center"
+                >
+                  <img
+                    src={wickyMeetImg}
+                    alt="WICKY 3D AI Mascot Companion"
+                    className="w-[280px] sm:w-[350px] md:w-[380px] lg:w-[420px] xl:w-[460px] h-auto object-contain filter drop-shadow-[0_20px_40px_rgba(2,132,199,0.3)] transition-transform duration-500 hover:scale-105"
+                  />
+                </motion.div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 4: CORE CAPABILITIES & FLAGSHIP PRODUCT (PURE WHITE BACKGROUND)
+          ========================================================================= */}
+      <section className="relative z-40 py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] -mt-12 sm:-mt-16 overflow-hidden">
+        <div className="w-full max-w-7xl mx-auto relative z-10">
+          <div className="max-w-2xl mb-12 sm:mb-14 space-y-3">
+            <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
+              Core Expertise
+            </span>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-950 tracking-tight font-display">
+              Engineered for Scale
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
+              Digital solutions crafted with pristine architecture and seamless
+              execution.
+            </p>
+          </div>
+
+          {/* 4 Featured Services Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {featuredServices.map((service) => (
+              <div
+                key={service.title}
+                className="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group shadow-sm"
+              >
+                <div>
+                  <div className="mb-5 bg-white border border-slate-200/80 shadow-sm w-max p-3.5 rounded-xl text-blue-600 group-hover:scale-105 transition-transform">
+                    {service.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-950 mb-2 font-display">
+                    {service.title}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                    {service.desc}
+                  </p>
+                </div>
+
+                <Link
+                  to={service.path}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors mt-auto group/link"
+                >
+                  <span>Explore Capability</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          {/* 3 Pillars of Excellence */}
+          <div className="space-y-8 mt-16 pt-16 border-t border-slate-100">
+            <div className="max-w-2xl space-y-2">
+              <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
+                Why Choose Us
+              </span>
+              <h3 className="text-2xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
+                Built for Sustainable Growth
+              </h3>
+              <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
+                We combine technical rigor with continuous collaboration to
+                deliver reliable digital solutions.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {benefits.map((b) => (
+                <div
+                  key={b.title}
+                  className="p-7 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3 shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <div className="p-2.5 rounded-lg bg-white border border-slate-200/80 text-blue-600 shadow-sm w-max">
+                    {b.icon}
+                  </div>
+                  <h4 className="text-base sm:text-lg font-bold text-slate-950 font-display">
+                    {b.title}
+                  </h4>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    {b.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* CTA Banner */}
+          <div className="mt-16 sm:mt-20 rounded-3xl p-8 sm:p-12 lg:p-14 bg-[#020617] text-white border border-white/10 relative overflow-hidden shadow-2xl w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none" />
+
+            <div className="max-w-2xl space-y-4 relative z-10 text-left">
+              <h3 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight font-display">
+                Ready to create meaningful digital impact?
+              </h3>
+              <p className="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed">
+                Partner with WickGen to design, engineer, and scale modern
+                software tailored to your vision.
+              </p>
+            </div>
+
+            <div className="shrink-0 relative z-10">
+              <Link to="/contact">
+                <button className="bg-white hover:bg-slate-100 text-slate-950 font-semibold px-8 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-xl hover:scale-105 active:scale-95 inline-flex items-center gap-2">
+                  <span>Schedule a Consultation</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

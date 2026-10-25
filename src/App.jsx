@@ -25,12 +25,12 @@ const FitGenCore = lazy(() => import("./pages/FitGenCore"));
 
 // Premium Loading Spinner
 const LoadingScreen = () => (
-  <div className="min-h-screen bg-dark-bg flex flex-col items-center justify-center text-gray-300">
+  <div className="min-h-screen bg-[#020617] flex flex-col items-center justify-center text-slate-300">
     <div className="relative flex items-center justify-center">
       <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-blue-500"></div>
       <div className="absolute h-6 w-6 rounded-full bg-blue-500/10 blur-xs"></div>
     </div>
-    <span className="text-[10px] uppercase tracking-widest text-gray-500 mt-4 font-semibold">
+    <span className="text-[10px] uppercase tracking-widest text-slate-500 mt-4 font-semibold">
       Loading WickGen
     </span>
   </div>
@@ -40,7 +40,7 @@ export default function App() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-dark-bg text-gray-300 flex flex-col justify-between selection:bg-blue-600/30 selection:text-white">
+    <div className="min-h-screen bg-[#020617] text-slate-900 flex flex-col justify-between selection:bg-blue-600 selection:text-white">
       {/* Scroll to Top helper on route change */}
       <ScrollToTop />
 

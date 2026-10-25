@@ -1,21 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans:
-    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-  --font-display:
-    "Space Grotesk", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
 
-  --color-dark-bg: #010104; /* Setrex signature obsidian black */
-  --color-dark-card: #0d0d10; /* Setrex dark gray card */
-  --color-dark-border: rgba(255, 255, 255, 0.08); /* Cyber border */
-  --color-brand-blue: #0071e3; /* Cyber electric-blue accent color */
+  --color-dark-bg: #020617;
+  --color-dark-card: #0b1120;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+  --color-brand-blue: #2563eb;
   --color-brand-cyan: #06b6d4;
   --color-brand-violet: #8b5cf6;
 
-  /* Standard Tailwind dark mode text colors (light grey text over dark background) */
   --color-gray-300: #cbd5e1;
   --color-gray-400: #94a3b8;
   --color-gray-500: #64748b;
@@ -25,238 +21,174 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-dark-bg);
-    color: #f3f4f6;
+    background-color: #020617;
+    color: #0f172a;
   }
 
   body {
     font-family: var(--font-sans);
     overflow-x: hidden;
-    background-color: var(--color-dark-bg);
-    color: #f3f4f6;
+    background-color: #020617;
+    color: #0f172a;
+    letter-spacing: -0.01em;
   }
 
-  /* Custom scrollbar for cyber space theme */
+  /* Custom sleek scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #010104;
+    background: #020617;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 4px;
+    background: #334155;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #475569;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display) !important;
-    color: #ffffff !important;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
   }
 }
 
-/* Glassmorphism Styles - Setrex Dark Cyber theme */
-.glass-nav {
-  background: rgba(1, 1, 4, 0.8) !important;
+/* Glassmorphism Styles - Transparent Aesthetics */
+.glass-nav-translucent {
+  background: rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* Big Frosted Glass Sheet (for lower section) */
+.glass-frosted-sheet {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 30px 70px -15px rgba(0, 50, 150, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+}
+
+/* Light Frosted Floating Card */
+.glass-frosted-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* Dark Glass Card */
+.glass-card-dark {
+  background: rgba(11, 17, 32, 0.7);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: none !important;
-  border-bottom: none !important;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
 }
 
-.bg-white.border:not(section, main, div.w-full, .w-full),
-.glass-card {
-  background: rgba(255, 255, 255, 0.05) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  color: #cbd5e1 !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+/* Blackish Frosted Glass Card */
+.glass-card-blackish {
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 
-.bg-white.border:not(section, main, div.w-full, .w-full):hover,
-.glass-card:hover {
-  border-color: rgba(0, 113, 227, 0.35) !important;
-  box-shadow: 0 10px 30px -10px rgba(0, 113, 227, 0.2) !important;
-  transform: translateY(-2px);
+/* White Translucent Frosted Glass Card */
+.glass-card-white-translucent {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+/* Circular Icon Action Button */
+.circle-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.circle-action-btn:hover {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+  transform: translateX(2px);
 }
 
 .glass-input {
-  background: #0c0c0f !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: #f3f4f6 !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
   transition: all 0.2s ease-in-out;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
 }
 
 .glass-input:focus {
   outline: none;
-  border-color: #cffe25;
-  box-shadow: 0 0 0 2px rgba(207, 254, 37, 0.25);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
 }
 
-.glass-input::placeholder {
-  color: #64748b !important;
-}
-
-/* Typography Utilities - Cyber Gradients */
-.gradient-text-blue {
-  background: linear-gradient(135deg, #ffffff 40%, #0071e3 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-text-rainbow {
-  background: linear-gradient(135deg, #ffffff 0%, #0071e3 50%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Grid overlay background - Cybernetic Grid */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-}
-
-.bg-radial-gradient {
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(0, 113, 227, 0.08) 0%,
-    transparent 60%
-  );
-}
-
-/* Map Style override for Cyber Dark Mode */
-.leaflet-container {
-  background: #010104 !important;
-}
-.leaflet-tile {
-  filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) !important;
-}
-
-/* Page transitions utility */
-.page-container {
-  min-height: calc(100vh - 80px);
-}
-
-.fitgencore-card-hover-border {
-  border: 1px solid transparent;
-  border-radius: 24px;
-  background: 
-    linear-gradient(var(--color-dark-card), var(--color-dark-card)) padding-box, 
-    linear-gradient(var(--color-dark-border), var(--color-dark-border)) border-box;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.fitgencore-card-hover-border:hover {
-  background: 
-    linear-gradient(var(--color-dark-card), var(--color-dark-card)) padding-box, 
-    linear-gradient(135deg, #ffffff 0%, #0071e3 100%) border-box;
-  box-shadow: 0 10px 30px -10px rgba(0, 113, 227, 0.3);
-  transform: translateY(-2px);
-}
-
-/* FitGenCore Image Container - Pure White Background */
-.fitgencore-image-bg {
-  background-color: #ffffff !important;
-  background: #ffffff !important;
-}
-
-/* Setrex Dark Sections Overrides */
-.bg-white,
-.bg-slate-50 {
-  background-color: #010104 !important; /* solid black sections */
-  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-  color: #cbd5e1 !important;
-}
-
-.bg-white h2,
-.bg-white h3,
-.bg-white h4,
-.bg-slate-50 h2,
-.bg-slate-50 h3,
-.bg-slate-50 h4 {
-  color: #ffffff !important;
-}
-
-.bg-white p,
-.bg-slate-50 p {
-  color: #94a3b8 !important;
-}
-
-/* Select overrides */
-select {
-  background-color: #0c0c0f !important;
-  color: #f3f4f6 !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-/* Form labels inside sections */
-label {
-  color: #cbd5e1 !important;
-}
-
-/* Soften glow effects - Luminous spatial depth */
-.blur-\[140px\],
-.blur-\[120px\],
-.blur-\[100px\] {
-  opacity: 0.45 !important;
-}
-
-/* Primary Button Theming - Setrex Cyber Blue */
-.bg-blue-600 {
-  background-color: #0071e3 !important;
-  color: #ffffff !important; /* White text for contrast on blue */
-  font-weight: 700 !important;
-  border-radius: 9999px !important;
-}
-.bg-blue-600:hover,
-.hover\:bg-blue-700:hover {
-  background-color: #005bb5 !important;
-  color: #ffffff !important;
-}
-button.bg-blue-600:hover {
-  box-shadow: 0 0 15px rgba(0, 113, 227, 0.5) !important;
-}
-
-/* Invert all white logos to stay white on dark layout (revert light-mode inversion) */
-img[src*="whitea.png"],
-img[alt="WickGen"] {
-  filter: none !important;
-}
-
-/* Preserve white social icons on dark backdrop */
-img.brightness-0.invert,
-img.brightness-0,
-.brightness-0.invert,
-.invert {
-  filter: none !important;
-  opacity: 0.9;
-}
-
-
-
-
-
-/* Planet Earth slow rotation animation */
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
+/* Animated Soundwave Bars */
+@keyframes soundwave-bounce {
+  0%, 100% {
+    height: 6px;
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    height: 22px;
   }
 }
-.animate-spin-slow {
-  animation: spin-slow 240s linear infinite !important;
+
+.animate-wave-1 {
+  animation: soundwave-bounce 1.4s ease-in-out infinite;
+}
+.animate-wave-2 {
+  animation: soundwave-bounce 1.4s ease-in-out 0.2s infinite;
+}
+.animate-wave-3 {
+  animation: soundwave-bounce 1.4s ease-in-out 0.4s infinite;
+}
+.animate-wave-4 {
+  animation: soundwave-bounce 1.4s ease-in-out 0.6s infinite;
 }
 
+/* Soft glowing spatial effects */
+.radial-glow-blue {
+  background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+}
+
+.radial-glow-cyan {
+  background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+}
+
+/* Image filters */
+.dark-logo {
+  filter: brightness(0);
+}

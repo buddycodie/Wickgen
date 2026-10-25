@@ -1,182 +1,180 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import {
-  LayoutGrid,
-  BarChart3,
-  Users2,
-  Database,
-  ArrowRight,
-} from "lucide-react";
-import vrImg from "../../assets/eco_bg.webp";
+import { LayoutGrid, BarChart3, Lock, Zap, RefreshCw, ArrowRight, Sparkles } from "lucide-react";
 
 const features = [
   {
-    icon: <BarChart3 className="h-6 w-6 text-blue-500" />,
-    title: "Interactive Real time Data Visualization",
-    desc: "We build high performance dashboards that render complex datasets smoothly without lag or freezing. Using optimized rendering techniques, we deliver fast, responsive charts that handle large scale data efficiently while maintaining a seamless user experience across real time updates.",
+    icon: <BarChart3 className="h-6 w-6 text-blue-600" />,
+    title: "Real-Time Telemetry & Dashboards",
+    desc: "Dynamic charts, metric indicators, and WebSocket-driven event updates that give operators an instant pulse of mission-critical systems.",
   },
   {
-    icon: <Users2 className="h-6 w-6 text-cyan-400" />,
-    title: "Role-Based Access Control",
-    desc: "We implement structured permission systems that define user roles and securely control access to dashboard features based on authorization levels, ensuring safe and organized system management.",
+    icon: <Lock className="h-6 w-6 text-indigo-600" />,
+    title: "Granular Role-Based Permissions",
+    desc: "Enterprise access control allowing administrative tiers, team scoping, audit logs, and compliance monitoring.",
   },
   {
-    icon: <Database className="h-6 w-6 text-purple-400" />,
-    title: "Database & Data Integrations",
-    desc: "We connect applications to scalable databases like PostgreSQL and MongoDB, enabling efficient handling of structured and unstructured data, including logs and real-time system updates.",
+    icon: <Zap className="h-6 w-6 text-cyan-600" />,
+    title: "Workflow Automation & Action Queues",
+    desc: "Streamlined operational flows, bulk processing tools, and background task dispatchers to eliminate manual data entry.",
+  },
+  {
+    icon: <RefreshCw className="h-6 w-6 text-teal-600" />,
+    title: "API & ERP Integrations",
+    desc: "Connecting third-party accounting, CRM, and cloud infrastructure pipelines into one centralized management interface.",
   },
 ];
 
 const technologies = [
-  {
-    name: "React",
-    desc: "Modern component-based architecture for building dynamic admin dashboards",
-  },
-  {
-    name: "Recharts / D3.js",
-    desc: "Advanced data visualization libraries for real-time analytics and complex datasets",
-  },
-  {
-    name: "PostgreSQL",
-    desc: "Reliable relational database system for structured and secure data management",
-  },
-  {
-    name: "WebSockets",
-    desc: "Real time communication layer for live dashboard updates and event streaming",
-  },
-  {
-    name: "Node.js / NestJS",
-    desc: "Scalable backend frameworks for building robust and high-performance server systems",
-  },
-  {
-    name: "Tailwind CSS",
-    desc: "Utility first styling system for fast, responsive, and consistent admin interfaces",
-  },
+  { name: "React", desc: "Component architecture for modular dashboard layouts" },
+  { name: "Recharts / D3.js", desc: "SVG data visualization and real-time streaming charts" },
+  { name: "Tailwind CSS", desc: "Clean responsive dashboards and dark/light themes" },
+  { name: "PostgreSQL", desc: "Structured relational database queries and analytical rollups" },
+  { name: "WebSockets", desc: "Bidirectional real-time event streaming for live metrics" },
+  { name: "Redis", desc: "High-speed caching for instant dashboard load times" },
 ];
 
 export default function AdminDash() {
   return (
-    <div className="page-container bg-dark-bg text-gray-300 pt-28 pb-16 relative overflow-hidden">
-      {/* Decorative Gradients */}
+    <div className="w-full min-h-screen bg-[#020617] text-slate-900 font-sans selection:bg-blue-600 selection:text-white pt-32 sm:pt-40 relative overflow-hidden">
+      {/* Decorative Ambient Lighting */}
       <div className="absolute top-20 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Hero */}
-      <section className="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col items-center text-center relative z-10">
-        <h1 className="text-4xl md:text-6xl font-extrabold text-white mt-4 mb-6 tracking-tight">
-          Admin Dashboards
+      {/* Hero Header */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 relative z-10">
+        <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
+          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          <span>Internal Tooling</span>
+        </span>
+
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-white leading-[1.08] max-w-5xl font-display">
+          Management{" "}
+          <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
+            Systems
+          </span>
         </h1>
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-          We build powerful internal management systems and real-time control
-          dashboards designed to streamline operations, visualize data, and
-          manage user permissions efficiently.
+
+        <p className="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl font-light leading-relaxed mt-6">
+          Building bespoke internal operational tools, real-time control panels,
+          and analytics engines that streamline enterprise workflows.
         </p>
+
+        <div className="mt-8 flex items-center gap-4">
+          <Link to="/contact">
+            <button className="px-7 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-100 transition-all duration-200 shadow-xl active:scale-95 hover:scale-105 inline-flex items-center gap-2">
+              <span>Build Internal Tool</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </Link>
+        </div>
       </section>
 
-      {/* Light Theme Middle Wrapper */}
-      <div className="bg-slate-50 w-full border-t border-slate-200/50 py-8 text-slate-800 relative z-10">
-        {/* Main Content Details */}
-        <section className="max-w-6xl mx-auto px-6 py-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <div className="mb-4 bg-blue-50 w-max p-4 rounded-xl border border-blue-100 text-blue-600">
-              <LayoutGrid className="h-10 w-10 text-blue-600" />
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
-              Internal Systems & Admin Dashboards
-            </h2>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              We build high performance internal tools and management dashboards
-              designed to improve operational speed and decision making. Our
-              systems are optimized to handle large scale data efficiently, with
-              fast database queries, real time updates, and responsive
-              visualizations.
-            </p>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              By integrating live data streams, secure API layers, and automated
-              reporting workflows (such as exports and analytics dashboards), we
-              help teams streamline operations, reduce manual workload, and run
-              their business more efficiently.
-            </p>
-          </div>
+      {/* Overlapping White Curved Sheet */}
+      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Core Architecture */}
+        <section className="w-full max-w-7xl mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="bg-blue-50 w-max p-3.5 rounded-2xl border border-blue-100 text-blue-600 shadow-sm">
+                <LayoutGrid className="h-8 w-8 text-blue-600" />
+              </div>
 
-          {/* Feature Grid */}
-          <div className="space-y-4">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="p-5 rounded-xl bg-white border border-slate-200/60 shadow-sm flex items-start gap-4"
-              >
-                <div className="mt-1 bg-blue-50 p-2 rounded-lg shrink-0 text-blue-600 border border-blue-100">
-                  {f.icon}
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">
-                    {f.title}
-                  </h3>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    {f.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+              <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
+                Operations & Telemetry
+              </span>
+
+              <h2 className="text-2xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
+                Transform Complex Operations into Clean, Actionable Workflows.
+              </h2>
+
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                We engineer internal tools that reduce human friction and automate repetitive steps.
+                Our dashboards deliver instant visibility across customer lifecycles, inventory, and system telemetry.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 space-y-4">
+              {features.map((f, i) => (
+                <motion.div
+                  key={f.title}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.1 }}
+                  className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
+                >
+                  <div className="mt-1 bg-white p-3 rounded-xl shrink-0 text-blue-600 border border-slate-200/80 shadow-sm">
+                    {f.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-slate-950 mb-1 font-display">
+                      {f.title}
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                      {f.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Technologies Section */}
-        <section className="max-w-6xl mx-auto px-6 py-16 relative z-10 border-t border-slate-200 mt-16">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+        {/* Technologies Grid */}
+        <section className="w-full max-w-7xl mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
+          <div className="max-w-3xl mb-14 space-y-3">
+            <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
               Dashboard Tech Stack
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
+              Management Systems Architecture
             </h2>
-            <p className="text-slate-600 text-sm">
-              We use optimized chart engines and secure database configurations.
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
+              Optimized query layers, streaming transports, and responsive UI components.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {technologies.map((tech) => (
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+            {technologies.map((t) => (
               <div
-                key={tech.name}
-                className="p-4 rounded-xl border border-slate-200/60 bg-white shadow-sm transition-all hover:shadow-md"
+                key={t.name}
+                className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                <p className="font-semibold text-slate-900 text-sm">{tech.name}</p>
-                <p className="text-[10px] text-slate-600 mt-1 leading-normal">
-                  {tech.desc}
+                <p className="font-bold text-slate-950 text-base font-display">
+                  {t.name}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  {t.desc}
                 </p>
               </div>
             ))}
           </div>
         </section>
+
+        {/* CTA Banner inside sheet */}
+        <div className="mt-16 sm:mt-20 rounded-3xl p-8 sm:p-12 lg:p-14 bg-[#020617] text-white border border-white/10 relative overflow-hidden shadow-2xl w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/15 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="max-w-2xl space-y-4 relative z-10 text-left">
+            <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display">
+              Ready to Upgrade Your Internal Systems?
+            </h3>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Let's build a customized dashboard that simplifies your operations and scales with your team.
+            </p>
+          </div>
+
+          <div className="shrink-0 relative z-10">
+            <Link to="/contact">
+              <button className="bg-white hover:bg-slate-100 text-slate-950 font-semibold px-8 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-xl hover:scale-105 active:scale-95 inline-flex items-center gap-2">
+                <span>Schedule Consultation</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </Link>
+          </div>
+        </div>
       </div>
-
-      {/* CTA Section */}
-      <section className="relative border-t border-dark-border/40 py-24 bg-gradient-to-r from-blue-900/10 via-dark-bg to-cyan-955/10 overflow-hidden mt-16">
-        {/* Background Graphic Image (eco_bg.jpg) */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0 opacity-40 overflow-hidden">
-          <img src={vrImg} alt="" className="w-full h-full object-cover" />
-          {/* Gradient overlays to blend edges */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#010104] via-transparent to-[#010104] opacity-100" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#010104] via-transparent to-[#010104] opacity-100" />
-        </div>
-
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-6 relative z-10">
-          <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
-            Need custom admin dashboards?
-          </h2>
-          <p className="text-gray-400 text-sm max-w-xl mx-auto leading-relaxed">
-            Get in touch with our engineering team today to review your system
-            requirements and timeline.
-          </p>
-          <Link to="/contact">
-            <button className="flex items-center gap-2 mx-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-lg transition-all active:scale-95 group shadow-sm hover:shadow-[0_0_15px_rgba(37,99,235,0.5)]">
-              Start Project
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 text-white" />
-            </button>
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

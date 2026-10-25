@@ -1,71 +1,111 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Heart, Activity, Calendar, Trophy, ArrowRight } from 'lucide-react';
-import vrImg from '../assets/eco_bg.webp';
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { Heart, Activity, Calendar, Trophy, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import fitGenCoreLogo from "../assets/fitgencoree.png";
 
 const features = [
   {
-    icon: <Activity className="h-6 w-6 text-blue-500" />,
-    title: 'Activity Telemetry & Sensors',
-    desc: 'Aggregate high-frequency sensor readings (accelerometer, gyroscope, GPS) to map workouts in real-time with negligible battery usage.'
+    icon: <Activity className="h-6 w-6 text-blue-600" />,
+    title: "Activity Telemetry & Sensors",
+    desc: "Aggregating high-frequency sensor readings (accelerometer, gyroscope, GPS) to map workouts in real-time with negligible battery consumption.",
   },
   {
-    icon: <Heart className="h-6 w-6 text-cyan-400" />,
-    title: 'Heart Rate Zone Analytics',
-    desc: 'Dynamic SVG heart rate zone charts integrating with wearable sensor bluetooth logs (BLE) for real-time training feedback.'
+    icon: <Heart className="h-6 w-6 text-cyan-600" />,
+    title: "Heart Rate Zone Analytics",
+    desc: "Dynamic SVG heart rate zone charts integrating with wearable sensor Bluetooth logs (BLE) for real-time athlete feedback.",
   },
   {
-    icon: <Calendar className="h-6 w-6 text-purple-400" />,
-    title: 'Interactive Workout Builder',
-    desc: 'Let users schedule workout calendars and drag-and-drop exercises. Fully operational offline with automatic cloud synchronization.'
-  }
+    icon: <Calendar className="h-6 w-6 text-indigo-600" />,
+    title: "Interactive Workout Builder",
+    desc: "Drag-and-drop exercise choreography and calendar schedules. Fully operational offline with automated cloud synchronization.",
+  },
 ];
 
 const technologies = [
-  { name: 'Flutter & Dart', desc: 'Sleek cross-platform client app core' },
-  { name: 'Node.js / Express', desc: 'Secure backend API routing layer' },
-  { name: 'Firebase Firestore', desc: 'Real-time database sync and authentication' },
-  { name: 'SQLite Caching', desc: 'Robust local data offline storage' },
-  { name: 'BLE API Integration', desc: 'Bluetooth connection with fitness heart rate straps' },
-  { name: 'Google Maps SDK', desc: 'Route tracking and GPX data imports' }
+  { name: "Flutter & Dart", desc: "Sleek cross-platform client app core" },
+  { name: "Node.js / Express", desc: "High-concurrency backend API routing layer" },
+  { name: "Firebase Firestore", desc: "Real-time database sync and authentication" },
+  { name: "SQLite Caching", desc: "Robust local data offline storage" },
+  { name: "BLE Protocol Integrations", desc: "Bluetooth connectivity with wearable fitness straps" },
+  { name: "Google Maps SDK", desc: "Route tracking and GPX telemetry imports" },
 ];
 
 export default function FitGenCore() {
   return (
-    <div className="page-container bg-dark-bg text-gray-300 pt-28 pb-16 relative overflow-hidden">
-      {/* Decorative Gradients */}
+    <div className="w-full min-h-screen bg-[#020617] text-slate-900 font-sans selection:bg-blue-600 selection:text-white pt-32 sm:pt-40 relative overflow-hidden">
+      {/* Decorative Ambient Glows */}
       <div className="absolute top-20 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Hero */}
-      <section className="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col items-center text-center relative z-10">
-        <span className="text-blue-500 text-xs font-semibold uppercase tracking-widest font-mono">Flagship Product</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold text-white mt-4 mb-6 tracking-tight">
-          FitGenCore Ecosystem
+      {/* Hero Header */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 relative z-10">
+        <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
+          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          <span>Flagship Ecosystem</span>
+        </span>
+
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-white leading-[1.08] max-w-5xl font-display">
+          FitGenCore{" "}
+          <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
+            Ecosystem
+          </span>
         </h1>
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-          FitGenCore is the ultimate gym management suite and member application ecosystem. Combining sensor aggregation, real-time heart rate zones telemetry, and booking pipelines.
+
+        <p className="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl font-light leading-relaxed mt-6">
+          The turn-key gym management suite and athlete application ecosystem.
+          Combining sensor telemetry, real-time biometric tracking, and booking automation.
         </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="https://fitgencore.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-7 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-100 transition-all duration-200 shadow-xl active:scale-95 hover:scale-105 inline-flex items-center gap-2"
+          >
+            <span>Visit fitgencore.com</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
       </section>
 
-      {/* Light Theme Middle Wrapper */}
-      <div className="bg-slate-50 w-full border-t border-slate-200/50 py-8 text-slate-800 relative z-10">
-        {/* Main Content Details */}
-        <section className="max-w-6xl mx-auto px-6 py-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <div className="mb-4 bg-blue-50 w-max p-4 rounded-xl border border-blue-100 text-blue-600">
-              <Trophy className="h-10 w-10 text-blue-600" />
+      {/* Overlapping White Curved Sheet */}
+      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Main Case Study */}
+        <section className="w-full max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pb-16 sm:pb-24 border-b border-slate-100">
+          <div className="lg:col-span-6 space-y-5">
+            <div className="bg-blue-50 w-max p-3.5 rounded-2xl border border-blue-100 text-blue-600 shadow-sm">
+              <Trophy className="h-8 w-8 text-blue-600" />
             </div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">A case study in mobile performance & telemetry.</h2>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              WickGen designed and built FitGenCore to demonstrate high-performance mobile and backend systems engineering for the fitness market. We solved battery drain issues by writing optimized background isolates in Dart and throttling local disk writes.
+
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
+              A Case Study in Mobile Telemetry & Edge Performance.
+            </h2>
+
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              WickGen engineered FitGenCore to demonstrate high-performance mobile and backend
+              architecture under demanding workloads. We resolved continuous sensor battery draw by
+              implementing isolated background worker routines and throttling disk synchronization.
             </p>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              Whether importing running routes, synchronizing heart rate zones in real-time, or caching schedules offline, FitGenCore stands as a benchmark of what modern mobile architectures can achieve under load.
+
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Whether synchronizing wearable Bluetooth data, computing biometric zones in real-time, or
+              caching schedules offline, FitGenCore stands as a benchmark of modern engineering.
             </p>
+
+            <div className="pt-2">
+              <div className="w-full max-w-sm h-36 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center p-6 shadow-sm">
+                <img
+                  src={fitGenCoreLogo}
+                  alt="FitGenCore Logo"
+                  className="max-h-full max-w-full object-contain filter drop-shadow-sm"
+                />
+              </div>
+            </div>
           </div>
 
-          {/* Feature Grid */}
-          <div className="space-y-4">
+          {/* Feature List */}
+          <div className="lg:col-span-6 space-y-4">
             {features.map((f, i) => (
               <motion.div
                 key={f.title}
@@ -73,64 +113,78 @@ export default function FitGenCore() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="p-5 rounded-xl bg-white border border-slate-200/60 shadow-sm flex items-start gap-4"
+                className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
               >
-                <div className="mt-1 bg-blue-50 p-2 rounded-lg shrink-0 text-blue-600 border border-blue-100">{f.icon}</div>
+                <div className="mt-1 bg-white p-3 rounded-xl shrink-0 text-blue-600 border border-slate-200/80 shadow-sm">
+                  {f.icon}
+                </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">{f.title}</h3>
-                  <p className="text-slate-600 text-xs leading-relaxed">{f.desc}</p>
+                  <h3 className="text-base font-bold text-slate-950 mb-1 font-display">
+                    {f.title}
+                  </h3>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    {f.desc}
+                  </p>
                 </div>
               </motion.div>
             ))}
           </div>
         </section>
-      </div>
 
-      <div className="bg-white w-full border-t border-slate-200/50 py-16 text-slate-800 relative z-10">
-        {/* Technologies Section */}
-        <section className="max-w-6xl mx-auto px-6 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">FitGenCore Technology Stack</h2>
-            <p className="text-slate-600 text-sm font-medium">We used a variety of modern protocols to structure FitGenCore.</p>
+        {/* Technologies Grid */}
+        <section className="w-full max-w-7xl mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
+          <div className="max-w-3xl mb-14 space-y-3">
+            <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
+              Stack Architecture
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
+              FitGenCore Technology Stack
+            </h2>
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
+              Engineered with modern frameworks and resilient data layers.
+            </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
             {technologies.map((tech) => (
-              <div key={tech.name} className="p-4 rounded-xl border border-slate-200/60 bg-slate-50 shadow-sm transition-all hover:shadow-md">
-                <p className="font-semibold text-slate-900 text-sm">{tech.name}</p>
-                <p className="text-[10px] text-slate-600 mt-1 leading-normal">{tech.desc}</p>
+              <div
+                key={tech.name}
+                className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+              >
+                <p className="font-bold text-slate-950 text-base font-display">
+                  {tech.name}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  {tech.desc}
+                </p>
               </div>
             ))}
           </div>
         </section>
+
+        {/* CTA Banner inside sheet */}
+        <div className="mt-16 sm:mt-20 rounded-3xl p-8 sm:p-12 lg:p-14 bg-[#020617] text-white border border-white/10 relative overflow-hidden shadow-2xl w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/15 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="max-w-2xl space-y-4 relative z-10 text-left">
+            <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display">
+              Need a High-Throughput Digital Platform?
+            </h3>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Partner with WickGen to design, develop, and deploy scalable systems built for demanding real-time workloads.
+            </p>
+          </div>
+
+          <div className="shrink-0 relative z-10">
+            <Link to="/contact">
+              <button className="bg-white hover:bg-slate-100 text-slate-950 font-semibold px-8 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-xl hover:scale-105 active:scale-95 inline-flex items-center gap-2">
+                <span>Schedule Architecture Review</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </Link>
+          </div>
+        </div>
       </div>
-
-      {/* CTA Section */}
-      <section className="relative border-t border-dark-border/40 py-24 bg-gradient-to-r from-blue-900/10 via-dark-bg to-cyan-950/10 overflow-hidden mt-16">
-        {/* Background Graphic Image (eco_bg.jpg) */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0 opacity-40 overflow-hidden">
-          <img 
-            src={vrImg} 
-            alt="" 
-            className="w-full h-full object-cover" 
-          />
-          {/* Gradient overlays to blend edges */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#010104] via-transparent to-[#010104] opacity-100" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#010104] via-transparent to-[#010104] opacity-100" />
-        </div>
-
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-6 relative z-10">
-          <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight">Interested in licensing FitGenCore?</h2>
-          <p className="text-gray-400 text-sm max-w-xl mx-auto leading-relaxed">
-            Get in touch with our engineering team today to review our white-label SaaS options and features licensing.
-          </p>
-          <Link to="/contact">
-            <button className="flex items-center gap-2 mx-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-lg transition-all active:scale-95 group shadow-sm hover:shadow-[0_0_15px_rgba(37,99,235,0.5)]">
-              Inquire Now
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 text-white" />
-            </button>
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

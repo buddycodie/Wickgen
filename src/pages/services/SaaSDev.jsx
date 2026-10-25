@@ -6,174 +6,177 @@ import {
   KeyRound,
   ServerCrash,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
-import vrImg from "../../assets/eco_bg.webp";
 
 const features = [
   {
-    icon: <CreditCard className="h-6 w-6 text-blue-500" />,
+    icon: <CreditCard className="h-6 w-6 text-blue-600" />,
     title: "Payment & Subscription Systems",
-    desc: "Integrating secure payment gateways and simple subscription management solutions for modern digital platforms.",
+    desc: "Integrating PCI-compliant Stripe billing, metered usage calculations, tiered plans, and automated customer invoice webhooks.",
   },
   {
-    icon: <KeyRound className="h-6 w-6 text-cyan-400" />,
-    title: "Scalable Database Management",
-    desc: "Building reliable database structures designed for secure data storage, smooth performance, and future scalability.",
+    icon: <KeyRound className="h-6 w-6 text-cyan-600" />,
+    title: "Multi-Tenant Architecture",
+    desc: "Isolating workspace data with tenant scoping, database partitioning, and secure team collaboration controls.",
   },
   {
-    icon: <ServerCrash className="h-6 w-6 text-purple-400" />,
-    title: "Cloud Deployment & Hosting",
-    desc: "Deploying applications on modern cloud infrastructure for reliable performance, stability, and seamless accessibility.",
+    icon: <ServerCrash className="h-6 w-6 text-indigo-600" />,
+    title: "Resilient Cloud Deployment",
+    desc: "Containerized deployments on AWS / GCP with auto-scaling groups, automated zero-downtime rollouts, and CI/CD pipelines.",
   },
 ];
 
 const technologies = [
-  {
-    name: "React / Next.js",
-    desc: "Modern frameworks for building scalable SaaS applications",
-  },
-  {
-    name: "Node.js / Express.js",
-    desc: "Backend technologies for APIs and server-side systems",
-  },
-  {
-    name: "PostgreSQL / MongoDB",
-    desc: "Reliable database solutions for secure data management",
-  },
-  {
-    name: "Firebase / Supabase",
-    desc: "Authentication, cloud storage, and backend services",
-  },
-  {
-    name: "Tailwind CSS",
-    desc: "Responsive and modern user interface styling",
-  },
-  { name: "Docker", desc: "Consistent staging and production deployments" },
+  { name: "React / Next.js", desc: "Server-side rendered multi-tenant application client" },
+  { name: "Node.js / Express", desc: "High-speed JSON API services and background workers" },
+  { name: "PostgreSQL", desc: "Reliable relational data with row-level tenant security" },
+  { name: "Stripe Billing", desc: "Global payment processing and subscription engines" },
+  { name: "Docker & Kubernetes", desc: "Container orchestration for horizontal scaling" },
+  { name: "Redis", desc: "Distributed caching and real-time rate limiting tiers" },
 ];
 
 export default function SaaSDev() {
   return (
-    <div className="page-container bg-dark-bg text-gray-300 pt-28 pb-16 relative overflow-hidden">
-      {/* Decorative Gradients */}
-      <div className="absolute top-20 right-1/4 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+    <div className="w-full min-h-screen bg-[#020617] text-slate-900 font-sans selection:bg-blue-600 selection:text-white pt-32 sm:pt-40 relative overflow-hidden">
+      {/* Decorative Ambient Lighting */}
+      <div className="absolute top-20 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Hero */}
-      <section className="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col items-center text-center relative z-10">
-        <h1 className="text-4xl md:text-6xl font-extrabold text-white mt-4 mb-6 tracking-tight">
-          SaaS Product Development
+      {/* Hero Header */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 relative z-10">
+        <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
+          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          <span>Product Engineering</span>
+        </span>
+
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-white leading-[1.08] max-w-5xl font-display">
+          SaaS Product{" "}
+          <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
+            Development
+          </span>
         </h1>
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-          We develop scalable SaaS platforms with secure infrastructure,
-          seamless integrations, and modern architectures designed for long term
-          business growth.
+
+        <p className="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl font-light leading-relaxed mt-6">
+          Designing and deploying scalable software-as-a-service platforms with multi-tenant architecture,
+          automated subscription pipelines, and resilient cloud infrastructures.
         </p>
+
+        <div className="mt-8 flex items-center gap-4">
+          <Link to="/contact">
+            <button className="px-7 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-100 transition-all duration-200 shadow-xl active:scale-95 hover:scale-105 inline-flex items-center gap-2">
+              <span>Build SaaS Product</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </Link>
+        </div>
       </section>
 
-      {/* Light Theme Middle Wrapper */}
-      <div className="bg-slate-50 w-full border-t border-slate-200/50 py-8 text-slate-800 relative z-10">
-        {/* Main Content Details */}
-        <section className="max-w-6xl mx-auto px-6 py-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <div className="mb-4 bg-blue-50 w-max p-4 rounded-xl border border-blue-100 text-blue-600">
-              <Layers className="h-10 w-10 text-blue-600" />
-            </div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
-              Engineered to scale.
-            </h2>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              Modern SaaS platforms require secure and scalable infrastructure
-              built for growth. We develop high-performance systems with optimized
-              architectures, secure data handling, and reliable cloud-based
-              deployments to ensure smooth performance under increasing user
-              demand.
-            </p>
-            <p className="text-slate-600 leading-relaxed text-sm">
-              By integrating scalable backend services, automated workflows, and
-              efficient resource management, we create software platforms designed
-              for long term reliability, flexibility, and seamless scalability.
-            </p>
-          </div>
+      {/* Overlapping White Curved Sheet */}
+      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Core Architecture */}
+        <section className="w-full max-w-7xl mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="bg-blue-50 w-max p-3.5 rounded-2xl border border-blue-100 text-blue-600 shadow-sm">
+                <Layers className="h-8 w-8 text-blue-600" />
+              </div>
 
-          {/* Feature Grid */}
-          <div className="space-y-4">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="p-5 rounded-xl bg-white border border-slate-200/60 shadow-sm flex items-start gap-4"
-              >
-                <div className="mt-1 bg-blue-50 p-2 rounded-lg shrink-0 text-blue-600 border border-blue-100">
-                  {f.icon}
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1">
-                    {f.title}
-                  </h3>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    {f.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+              <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
+                Cloud Architecture
+              </span>
+
+              <h2 className="text-2xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
+                Engineered to Scale From Day One.
+              </h2>
+
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Modern SaaS ventures require secure foundations that gracefully handle customer growth.
+                We engineer platforms with isolated tenant partitions, automated lifecycle billing, and high-concurrency database configurations.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 space-y-4">
+              {features.map((f, i) => (
+                <motion.div
+                  key={f.title}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.1 }}
+                  className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
+                >
+                  <div className="mt-1 bg-white p-3 rounded-xl shrink-0 text-blue-600 border border-slate-200/80 shadow-sm">
+                    {f.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-slate-950 mb-1 font-display">
+                      {f.title}
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                      {f.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Technologies Section */}
-        <section className="max-w-6xl mx-auto px-6 py-16 relative z-10 border-t border-slate-200 mt-16">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-              SaaS Product Tech Stack
+        {/* Technologies Grid */}
+        <section className="w-full max-w-7xl mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
+          <div className="max-w-3xl mb-14 space-y-3">
+            <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
+              Stack Architecture
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
+              SaaS Technology Stack
             </h2>
-            <p className="text-slate-600 text-sm">
-              We use modern technologies and scalable infrastructure to build
-              reliable, secure, and high performance SaaS platforms.
+            <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
+              Proven toolchains built for multi-tenant security and horizontal scalability.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {technologies.map((tech) => (
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+            {technologies.map((t) => (
               <div
-                key={tech.name}
-                className="p-4 rounded-xl border border-slate-200/60 bg-white shadow-sm transition-all hover:shadow-md"
+                key={t.name}
+                className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                <p className="font-semibold text-slate-900 text-sm">{tech.name}</p>
-                <p className="text-[10px] text-slate-600 mt-1 leading-normal">
-                  {tech.desc}
+                <p className="font-bold text-slate-950 text-base font-display">
+                  {t.name}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                  {t.desc}
                 </p>
               </div>
             ))}
           </div>
         </section>
+
+        {/* CTA Banner inside sheet */}
+        <div className="mt-16 sm:mt-20 rounded-3xl p-8 sm:p-12 lg:p-14 bg-[#020617] text-white border border-white/10 relative overflow-hidden shadow-2xl w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/15 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="max-w-2xl space-y-4 relative z-10 text-left">
+            <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display">
+              Launching a New SaaS Product?
+            </h3>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Partner with WickGen to design your MVP, architect subscription billing, and deploy high-availability infrastructure.
+            </p>
+          </div>
+
+          <div className="shrink-0 relative z-10">
+            <Link to="/contact">
+              <button className="bg-white hover:bg-slate-100 text-slate-950 font-semibold px-8 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-xl hover:scale-105 active:scale-95 inline-flex items-center gap-2">
+                <span>Schedule Consultation</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </Link>
+          </div>
+        </div>
       </div>
-
-      {/* CTA Section */}
-      <section className="relative border-t border-dark-border/40 py-24 bg-gradient-to-r from-blue-900/10 via-dark-bg to-purple-900/10 overflow-hidden mt-16">
-        {/* Background Graphic Image (eco_bg.jpg) */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0 opacity-40 overflow-hidden">
-          <img src={vrImg} alt="" className="w-full h-full object-cover" />
-          {/* Gradient overlays to blend edges */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#010104] via-transparent to-[#010104] opacity-100" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#010104] via-transparent to-[#010104] opacity-100" />
-        </div>
-
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-6 relative z-10">
-          <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
-            Building a SaaS product?
-          </h2>
-          <p className="text-gray-400 text-sm max-w-xl mx-auto leading-relaxed">
-            Get in touch with our engineering team today to review your system
-            requirements and timeline.
-          </p>
-          <Link to="/contact">
-            <button className="flex items-center gap-2 mx-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-lg transition-all active:scale-95 group shadow-sm hover:shadow-[0_0_15px_rgba(37,99,235,0.5)]">
-              Start Project
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 text-white" />
-            </button>
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }
