@@ -43,25 +43,24 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-white border-t border-slate-200 overflow-hidden text-slate-600">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 relative z-10">
+    <footer className="relative bg-white border-t border-slate-200/80 overflow-hidden text-slate-500">
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           {/* Brand Info (5 cols) */}
-          <div className="md:col-span-5 space-y-6">
+          <div className="md:col-span-5 space-y-5">
             <Link to="/" className="flex items-center gap-2 group w-max">
               <img
                 src={whiteLogo}
                 alt="WickGen"
-                className="h-7 w-auto object-contain dark-logo transition-transform duration-300 group-hover:scale-105"
+                className="h-6 sm:h-7 w-auto object-contain brightness-0 opacity-90 group-hover:opacity-100 transition-opacity duration-300"
               />
             </Link>
-            <p className="text-slate-600 text-sm leading-relaxed max-w-sm">
-              We create modern software solutions that help businesses grow,
-              scale, and thrive in the digital era. Combining innovative
-              technology with clean design, WickGen delivers powerful digital
-              experiences built for the future.
+            <p className="text-slate-500 text-xs sm:text-[13px] leading-relaxed max-w-sm">
+              We engineer modern software ecosystems that empower organizations
+              to grow, scale, and lead in the digital era. Designed with
+              precision and built for the future.
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 pt-1">
               {socialLinks.map((platform) => (
                 <a
                   key={platform.name}
@@ -69,7 +68,7 @@ export default function Footer() {
                   aria-label={platform.name}
                   target={platform.link !== "#" ? "_blank" : undefined}
                   rel={platform.link !== "#" ? "noopener noreferrer" : undefined}
-                  className="text-slate-400 hover:text-blue-600 transition-all duration-200 hover:scale-110"
+                  className="text-slate-400 hover:text-[#0071e3] transition-colors duration-200"
                 >
                   {platform.icon}
                 </a>
@@ -80,14 +79,17 @@ export default function Footer() {
           {/* Nested container for Sitemap and Get in Touch columns */}
           <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-7 gap-8 md:gap-12">
             {/* Quick Links (3 cols on md) */}
-            <div className="col-span-1 md:col-span-3 space-y-4">
-              <h4 className="text-xs font-bold tracking-widest text-slate-950 uppercase font-display">
-                Sitemap
+            <div className="col-span-1 md:col-span-3 space-y-3.5">
+              <h4 className="text-[12px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
+                Explore WickGen
               </h4>
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {[
-                  { name: "Services", path: "/services/web-development" },
-                  { name: "Ecosystem", path: "/services/fitgencore" },
+                  { name: "Web Development", path: "/services/web-development" },
+                  { name: "Mobile App Development", path: "/services/mobile-development" },
+                  { name: "Business Management Systems", path: "/services/admin-dashboards" },
+                  { name: "SaaS Product Development", path: "/services/saas-development" },
+                  { name: "FITGENCORE Ecosystem", path: "/services/fitgencore" },
                   { name: "About Us", path: "/about" },
                   { name: "Careers", path: "/careers" },
                   { name: "Contact", path: "/contact" },
@@ -95,7 +97,7 @@ export default function Footer() {
                   <li key={link.name}>
                     <Link
                       to={link.path}
-                      className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
+                      className="text-[12px] text-slate-500 hover:text-[#0071e3] transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -105,31 +107,31 @@ export default function Footer() {
             </div>
 
             {/* Contact Details (4 cols on md) */}
-            <div className="col-span-1 md:col-span-4 space-y-4">
-              <h4 className="text-xs font-bold tracking-widest text-slate-950 uppercase font-display">
+            <div className="col-span-1 md:col-span-4 space-y-3.5">
+              <h4 className="text-[12px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
                 Get In Touch
               </h4>
               <ul className="space-y-3">
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
-                  <span className="text-sm text-slate-600">
+                  <MapPin className="h-4 w-4 text-[#0071e3] shrink-0 mt-0.5" />
+                  <span className="text-[12px] text-slate-600 leading-relaxed">
                     100 Tech Venture Way, Suite 400, San Francisco, CA 94107
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-blue-600 shrink-0" />
+                  <Mail className="h-4 w-4 text-[#0071e3] shrink-0" />
                   <a
                     href="mailto:hello@wickgen.com"
-                    className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
+                    className="text-[12px] text-slate-600 hover:text-[#0071e3] transition-colors"
                   >
                     hello@wickgen.com
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-blue-600 shrink-0" />
+                  <Phone className="h-4 w-4 text-[#0071e3] shrink-0" />
                   <a
                     href="tel:+14155552671"
-                    className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
+                    className="text-[12px] text-slate-600 hover:text-[#0071e3] transition-colors"
                   >
                     +1 (415) 555-2671
                   </a>
@@ -140,10 +142,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom copyright */}
-        <div className="border-t border-slate-100 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} WickGen. All rights reserved.</p>
+        <div className="border-t border-slate-200/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-slate-500">
+          <p>Copyright © {new Date().getFullYear()} WickGen Inc. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link to="/privacy" className="hover:text-blue-600 transition-colors">
+            <Link to="/privacy" className="hover:text-[#0071e3] transition-colors">
               Privacy Policy
             </Link>
           </div>

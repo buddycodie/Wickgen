@@ -42,14 +42,14 @@ export default function AdminDash() {
       <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Hero Header */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 relative z-10">
+      <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pb-16 sm:pb-24 relative z-10">
         <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
           <Sparkles className="w-3.5 h-3.5 text-blue-400" />
           <span>Internal Tooling</span>
         </span>
 
         <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-white leading-[1.08] max-w-5xl font-display">
-          Management{" "}
+          Business Management{" "}
           <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
             Systems
           </span>
@@ -71,9 +71,9 @@ export default function AdminDash() {
       </section>
 
       {/* Overlapping White Curved Sheet */}
-      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
         {/* Core Architecture */}
-        <section className="w-full max-w-7xl mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
+        <section className="w-full max-w-[1400px] mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="bg-blue-50 w-max p-3.5 rounded-2xl border border-blue-100 text-blue-600 shadow-sm">
@@ -122,13 +122,13 @@ export default function AdminDash() {
         </section>
 
         {/* Technologies Grid */}
-        <section className="w-full max-w-7xl mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
+        <section className="w-full max-w-[1400px] mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
           <div className="max-w-3xl mb-14 space-y-3">
             <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
               Dashboard Tech Stack
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
-              Management Systems Architecture
+              Business Management Systems Architecture
             </h2>
             <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
               Optimized query layers, streaming transports, and responsive UI components.

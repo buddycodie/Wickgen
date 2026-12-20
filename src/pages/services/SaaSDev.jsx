@@ -44,7 +44,7 @@ export default function SaaSDev() {
       <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Hero Header */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 relative z-10">
+      <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pb-16 sm:pb-24 relative z-10">
         <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
           <Sparkles className="w-3.5 h-3.5 text-blue-400" />
           <span>Product Engineering</span>
@@ -73,9 +73,9 @@ export default function SaaSDev() {
       </section>
 
       {/* Overlapping White Curved Sheet */}
-      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
         {/* Core Architecture */}
-        <section className="w-full max-w-7xl mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
+        <section className="w-full max-w-[1400px] mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="bg-blue-50 w-max p-3.5 rounded-2xl border border-blue-100 text-blue-600 shadow-sm">
@@ -124,7 +124,7 @@ export default function SaaSDev() {
         </section>
 
         {/* Technologies Grid */}
-        <section className="w-full max-w-7xl mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
+        <section className="w-full max-w-[1400px] mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
           <div className="max-w-3xl mb-14 space-y-3">
             <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
               Stack Architecture

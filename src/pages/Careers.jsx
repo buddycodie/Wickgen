@@ -166,7 +166,7 @@ export default function Careers() {
       <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Hero Header */}
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 relative z-10">
+      <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pb-16 sm:pb-24 relative z-10">
         <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
           <Sparkles className="w-3.5 h-3.5 text-blue-400" />
           <span>Join the Studio</span>
@@ -186,9 +186,9 @@ export default function Careers() {
       </section>
 
       {/* Overlapping White Curved Sheet */}
-      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
         {/* Culture Section */}
-        <section className="w-full max-w-7xl mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
+        <section className="w-full max-w-[1400px] mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
           <div className="max-w-3xl mb-14 space-y-3">
             <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
               Why WickGen
@@ -224,8 +224,8 @@ export default function Careers() {
         </section>
 
         {/* Application Portal */}
-        <section className="max-w-2xl mx-auto relative z-10 pt-16 sm:pt-24">
-          <div className="text-center mb-12 space-y-3">
+        <section className="w-full max-w-4xl relative z-10 pt-16 sm:pt-24">
+          <div className="mb-12 space-y-3">
             <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
               Open Positions
             </span>

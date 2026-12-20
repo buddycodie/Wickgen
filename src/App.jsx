@@ -101,6 +101,14 @@ export default function App() {
                 }
               />
               <Route
+                path="/services/fitgencore"
+                element={
+                  <PageTransition>
+                    <FitGenCore />
+                  </PageTransition>
+                }
+              />
+              <Route
                 path="/about"
                 element={
                   <PageTransition>

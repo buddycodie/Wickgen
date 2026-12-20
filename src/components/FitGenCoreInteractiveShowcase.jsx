@@ -1,273 +1,267 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 import laptopImg from "../assets/laptop.webp";
-import wickyImg from "../assets/wicky.webp";
 import phoneImg from "../assets/mobile.webp";
+import wickyImg from "../assets/wicky.webp";
 
-const DEVICES = {
-  wicky: {
-    id: "wicky",
-    title: "WICKY AI",
-    desc: "Your AI companion to simplify operations, answer faster and help you grow.",
-  },
-  laptop: {
+const AUTOPLAY_MS = 5000;
+
+const SLIDES = [
+  {
     id: "laptop",
+    shortLabel: "Dashboard",
     title: "FITGENCORE DASHBOARD",
     desc: "Manage your gym, operations, finances and growth – all in one powerful platform.",
+    cta: "Explore Dashboard",
+    image: laptopImg,
+    alt: "FITGENCORE Analytics Dashboard on Laptop",
+    glowBg:
+      "radial-gradient(ellipse 55% 50% at 50% 52%, rgba(100,116,139,0.11) 0%, rgba(148,163,184,0.05) 45%, transparent 72%)",
+    angleY: 0,
+    angleX: 0,
+    detailsOnLeft: false,
+    stageWidthClass: "w-full md:flex-1 md:min-w-0 max-w-[840px]",
+    imgClass:
+      "w-full h-auto max-h-[255px] sm:max-h-[340px] md:max-h-[420px] lg:max-h-[490px] xl:max-h-[530px] object-contain",
   },
-  phone: {
+  {
     id: "phone",
+    shortLabel: "Mobile App",
     title: "FITGENCORE APP",
     desc: "Train smarter, track your progress, connect with trainers and gyms, take on challenges, and engage with your fitness community.",
+    cta: "Explore App",
+    image: phoneImg,
+    alt: "FITGENCORE Mobile App on Smartphone",
+    glowBg:
+      "radial-gradient(ellipse 55% 50% at 50% 52%, rgba(100,116,139,0.11) 0%, rgba(148,163,184,0.05) 45%, transparent 72%)",
+    angleY: -14,
+    angleX: 3,
+    detailsOnLeft: true,
+    stageWidthClass: "w-full md:w-auto flex justify-center",
+    imgClass:
+      "h-[250px] sm:h-[340px] md:h-[410px] lg:h-[475px] xl:h-[515px] w-auto max-w-full object-contain",
   },
-};
+  {
+    id: "wicky",
+    shortLabel: "WICKY AI",
+    title: "WICKY AI",
+    desc: "Your AI companion to simplify operations, answer faster and help you grow.",
+    cta: "Explore WICKY AI",
+    image: wickyImg,
+    alt: "WICKY AI Companion",
+    glowBg:
+      "radial-gradient(ellipse 55% 50% at 50% 52%, rgba(100,116,139,0.11) 0%, rgba(148,163,184,0.05) 45%, transparent 72%)",
+    angleY: -18,
+    angleX: 3,
+    detailsOnLeft: false,
+    stageWidthClass: "w-full md:w-auto flex justify-center",
+    imgClass:
+      "h-[240px] sm:h-[330px] md:h-[395px] lg:h-[455px] xl:h-[495px] w-auto max-w-full object-contain",
+  },
+];
 
 export default function FitGenCoreInteractiveShowcase() {
-  const [hoveredDevice, setHoveredDevice] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Preload & decode all mockup images ahead of transitions for stutter-free swaps
+  useEffect(() => {
+    SLIDES.forEach((slide) => {
+      const img = new Image();
+      img.src = slide.image;
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {});
+      }
+    });
+  }, []);
+
+  // Auto-advance continuously regardless of whether the viewer has scrolled to this section
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+    }, AUTOPLAY_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, activeIndex]);
+
+  const currentSlide = SLIDES[activeIndex];
+  const has3DAngle = currentSlide.angleY !== 0 || currentSlide.angleX !== 0;
+  const mockupEnterX = currentSlide.detailsOnLeft ? 280 : -280;
+  const detailsEnterX = currentSlide.detailsOnLeft ? 18 : -18;
+  const slideExitX = currentSlide.detailsOnLeft ? -90 : 90;
 
   return (
-    <div className="w-full relative flex items-center justify-center select-none pt-24 sm:pt-28 pb-12 sm:pb-16">
-      {/* Main 3D Devices Centered in the Entire Area (NO card behind those) */}
-      <div className="relative w-full flex items-end justify-center my-auto">
-        {/* Soft Pedestal Ambient Glow directly on black background */}
-        <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[90%] max-w-[720px] h-20 bg-radial from-blue-500/25 via-cyan-400/15 to-transparent rounded-[100%] blur-3xl pointer-events-none" />
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="FITGENCORE Ecosystem Showcase"
+      className="relative w-full mt-6 sm:mt-8 select-none [contain:layout_style]"
+    >
+      {/* Floating Hardware Stage — Fixed Height (Zero Vertical Layout Shift) */}
+      <div className="relative w-full overflow-x-clip px-4 sm:px-10 lg:px-16 xl:px-20 h-[475px] sm:h-[550px] md:h-[460px] lg:h-[515px] xl:h-[555px] flex items-center justify-center">
+        {/* Zero-Cost Pure CSS Radial Ambient Glow (No Expensive Filter Blur) */}
+        <div
+          aria-hidden="true"
+          style={{ background: currentSlide.glowBg }}
+          className="pointer-events-none absolute inset-0"
+        />
 
-        {/* 1. LEFT SIDE: WICKY AI (close to laptop) */}
-        <div className="relative z-20 flex flex-col items-center -mr-2 sm:-mr-5 md:-mr-7 lg:-mr-9 xl:-mr-11 pointer-events-none">
-          {/* Hover Description Card & Direct Connecting Link to Wicky (Positioned safely to the LEFT, away from laptop) */}
-          <AnimatePresence>
-            {hoveredDevice === "wicky" && (
-              <motion.div
-                initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -top-[160px] sm:-top-[175px] -right-2 sm:right-2 w-[215px] sm:w-[250px] pointer-events-auto z-40 text-left"
-                onMouseEnter={() => setHoveredDevice("wicky")}
-                onMouseLeave={() => setHoveredDevice(null)}
-              >
-                <div className="glass-card-white-translucent p-3.5 sm:p-4 rounded-2xl border border-cyan-400/50 shadow-2xl shadow-cyan-500/20">
-                  <span className="text-[10px] font-bold text-cyan-400 tracking-wider uppercase block mb-1">
-                    {DEVICES.wicky.title}
-                  </span>
-                  <p className="text-[11px] sm:text-xs text-slate-300 leading-snug font-medium">
-                    {DEVICES.wicky.desc}
-                  </p>
-                  <Link
-                    to="/fitgencore"
-                    className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-cyan-400 hover:text-cyan-300 mt-2.5 transition-colors group/link"
-                  >
-                    <span>Discover WICKY AI</span>
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" />
-                  </Link>
-                </div>
-
-                {/* Visible Connecting Link Line between Wicky and Description Card */}
-                <div className="absolute -bottom-10 right-8 sm:right-12 pointer-events-none">
-                  <svg
-                    className="w-8 h-10 overflow-visible text-cyan-400"
-                    viewBox="0 0 32 40"
-                    fill="none"
-                  >
-                    <circle cx="16" cy="2" r="2.5" fill="#22d3ee" />
-                    <path
-                      d="M 16 2 L 16 36"
-                      stroke="#22d3ee"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="16" cy="36" r="3.5" fill="#22d3ee" />
-                  </svg>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Wicky Interactive Hit Target & Animated Body */}
+        <AnimatePresence mode="wait">
           <motion.div
-            className="relative cursor-pointer pointer-events-auto"
-            onMouseEnter={() => setHoveredDevice("wicky")}
-            onMouseLeave={() => setHoveredDevice(null)}
-            onClick={() => setHoveredDevice(hoveredDevice === "wicky" ? null : "wicky")}
-            animate={{
-              y: hoveredDevice === "wicky" ? -10 : 0,
-              scale: hoveredDevice === "wicky" ? 1.08 : 1,
+            key={currentSlide.id}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${activeIndex + 1} of ${SLIDES.length} — ${currentSlide.title}`}
+            exit={{
+              opacity: 0,
+              x: slideExitX,
+              transition: { duration: 0.42, ease: [0.4, 0, 0.2, 1] },
             }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className={`relative z-10 w-full max-w-[1260px] mx-auto flex flex-col ${
+              currentSlide.detailsOnLeft ? "md:flex-row-reverse" : "md:flex-row"
+            } items-center justify-center gap-7 md:gap-8 lg:gap-12 xl:gap-14`}
           >
-            <div className="relative w-[85px] sm:w-[110px] md:w-[125px] lg:w-[135px] xl:w-[150px]">
-              {/* Glowing Aura on Hover */}
-              {hoveredDevice === "wicky" && (
-                <div className="absolute inset-0 bg-cyan-400/25 rounded-full blur-2xl pointer-events-none" />
-              )}
-
-              <img
-                src={wickyImg}
-                alt="Wicky AI Companion"
-                className="w-full h-auto object-contain filter drop-shadow-[0_16px_32px_rgba(6,182,212,0.35)] transition-all duration-300"
-              />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* 2. CENTER: THE LAPTOP (Hero & Bigger) */}
-        <div className="relative z-10 flex flex-col items-center pointer-events-none">
-          {/* Hover Description Card & Direct Connecting Link to Laptop */}
-          <AnimatePresence>
-            {hoveredDevice === "laptop" && (
+            {/* Stage 1: Mockup Sweeps In Smoothly */}
+            <div
+              className={`${currentSlide.stageWidthClass} relative flex items-center justify-center`}
+            >
               <motion.div
-                initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -top-[145px] sm:-top-[155px] left-1/2 -translate-x-1/2 w-[240px] sm:w-[290px] pointer-events-auto z-40 text-center sm:text-left"
-                onMouseEnter={() => setHoveredDevice("laptop")}
-                onMouseLeave={() => setHoveredDevice(null)}
+                initial={{
+                  opacity: 0,
+                  x: mockupEnterX,
+                  rotateY: 0,
+                  rotateX: 0,
+                  scale: 0.94,
+                }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  rotateY: currentSlide.angleY,
+                  rotateX: currentSlide.angleX,
+                  scale: 1,
+                }}
+                transition={{
+                  duration: 0.95,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={
+                  has3DAngle
+                    ? {
+                        transformPerspective: 1000,
+                        transformStyle: "preserve-3d",
+                      }
+                    : undefined
+                }
+                className="w-full flex flex-col items-center justify-center will-change-transform"
               >
-                <div className="glass-card-white-translucent p-3.5 sm:p-4 rounded-2xl border border-blue-400/50 shadow-2xl shadow-blue-500/20">
-                  <span className="text-[10px] font-bold text-blue-400 tracking-wider uppercase block mb-1">
-                    {DEVICES.laptop.title}
-                  </span>
-                  <p className="text-[11px] sm:text-xs text-slate-300 leading-snug font-medium">
-                    {DEVICES.laptop.desc}
-                  </p>
-                  <Link
-                    to="/fitgencore"
-                    className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-blue-400 hover:text-blue-300 mt-2.5 transition-colors group/link"
-                  >
-                    <span>View Dashboard</span>
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" />
-                  </Link>
-                </div>
-
-                {/* Visible Connecting Link Line */}
-                <div className="w-full flex justify-center -mt-0.5 pointer-events-none">
-                  <svg
-                    className="w-8 h-10 overflow-visible text-blue-400"
-                    viewBox="0 0 32 40"
-                    fill="none"
-                  >
-                    <circle cx="16" cy="2" r="2.5" fill="#60a5fa" />
-                    <path
-                      d="M 16 2 L 16 36"
-                      stroke="#60a5fa"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="16" cy="36" r="3.5" fill="#60a5fa" />
-                  </svg>
-                </div>
+                <img
+                  src={currentSlide.image}
+                  alt={currentSlide.alt}
+                  loading="eager"
+                  decoding="async"
+                  draggable={false}
+                  className={currentSlide.imgClass}
+                />
+                {/* Lightweight Studio Contact Shadow (Zero CSS Filter Cost) */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(15,23,42,0.18) 0%, transparent 70%)",
+                  }}
+                  className="w-[70%] max-w-[460px] h-5 -mt-2 pointer-events-none"
+                />
               </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Laptop Interactive Hit Target & Animated Body */}
-          <motion.div
-            className="relative cursor-pointer pointer-events-auto"
-            onMouseEnter={() => setHoveredDevice("laptop")}
-            onMouseLeave={() => setHoveredDevice(null)}
-            onClick={() => setHoveredDevice(hoveredDevice === "laptop" ? null : "laptop")}
-            animate={{
-              y: hoveredDevice === "laptop" ? -8 : 0,
-              scale: hoveredDevice === "laptop" ? 1.04 : 1,
-            }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          >
-            <div className="relative w-[340px] sm:w-[440px] md:w-[500px] lg:w-[560px] xl:w-[620px]">
-              {/* Glowing Aura on Hover */}
-              {hoveredDevice === "laptop" && (
-                <div className="absolute inset-0 bg-blue-500/25 rounded-2xl blur-3xl pointer-events-none" />
-              )}
-
-              <img
-                src={laptopImg}
-                alt="FitGenCore Analytics Dashboard on Laptop"
-                className="w-full h-auto object-contain filter drop-shadow-[0_24px_48px_rgba(15,23,42,0.7)] transition-all duration-300"
-              />
             </div>
-          </motion.div>
-        </div>
 
-        {/* 3. RIGHT SIDE: THE MOBILE PHONE (Bigger & close to laptop) */}
-        <div className="relative z-20 flex flex-col items-center -ml-3 sm:-ml-6 md:-ml-9 lg:-ml-12 xl:-ml-14 pointer-events-none">
-          {/* Hover Description Card & Direct Connecting Link to Phone (Safely to the RIGHT) */}
-          <AnimatePresence>
-            {hoveredDevice === "phone" && (
-              <motion.div
-                initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -top-[165px] sm:-top-[180px] -left-2 sm:left-2 w-[215px] sm:w-[255px] pointer-events-auto z-40 text-left"
-                onMouseEnter={() => setHoveredDevice("phone")}
-                onMouseLeave={() => setHoveredDevice(null)}
+            {/* Stage 2: Cardless Details Pop Up Smoothly Right After Mockup Enters */}
+            <motion.div
+              initial={{
+                opacity: 0,
+                x: detailsEnterX,
+                y: 20,
+                scale: 0.94,
+              }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                y: 0,
+                scale: 1,
+              }}
+              transition={{
+                duration: 0.68,
+                delay: 0.42,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="w-full max-w-[380px] md:w-[300px] lg:w-[370px] xl:w-[410px] shrink-0 flex flex-col items-center md:items-start text-center md:text-left space-y-4 will-change-transform"
+            >
+              <p className="text-[#515154] text-base sm:text-[17px] lg:text-[20px] leading-[1.55] font-normal">
+                {currentSlide.desc}
+              </p>
+
+              <Link
+                to="/fitgencore"
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                onFocus={() => setIsPaused(true)}
+                onBlur={() => setIsPaused(false)}
+                className="pt-1 inline-flex items-center gap-2 text-sm sm:text-[15px] lg:text-base font-semibold text-[#1d1d1f] hover:text-[#0071e3] transition-colors group/link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 rounded-full"
               >
-                <div className="glass-card-white-translucent p-3.5 sm:p-4 rounded-2xl border border-blue-400/50 shadow-2xl shadow-blue-500/20">
-                  <span className="text-[10px] font-bold text-blue-400 tracking-wider uppercase block mb-1">
-                    {DEVICES.phone.title}
-                  </span>
-                  <p className="text-[11px] sm:text-xs text-slate-300 leading-snug font-medium">
-                    {DEVICES.phone.desc}
-                  </p>
-                  <Link
-                    to="/fitgencore"
-                    className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-blue-400 hover:text-blue-300 mt-2.5 transition-colors group/link"
-                  >
-                    <span>Explore App</span>
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" />
-                  </Link>
-                </div>
-
-                {/* Visible Connecting Link Line */}
-                <div className="absolute -bottom-10 left-8 sm:left-12 pointer-events-none">
-                  <svg
-                    className="w-8 h-10 overflow-visible text-blue-400"
-                    viewBox="0 0 32 40"
-                    fill="none"
-                  >
-                    <circle cx="16" cy="2" r="2.5" fill="#60a5fa" />
-                    <path
-                      d="M 16 2 L 16 36"
-                      stroke="#60a5fa"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="16" cy="36" r="3.5" fill="#60a5fa" />
-                  </svg>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Phone Interactive Hit Target & Animated Body */}
-          <motion.div
-            className="relative cursor-pointer pointer-events-auto"
-            onMouseEnter={() => setHoveredDevice("phone")}
-            onMouseLeave={() => setHoveredDevice(null)}
-            onClick={() => setHoveredDevice(hoveredDevice === "phone" ? null : "phone")}
-            animate={{
-              y: hoveredDevice === "phone" ? -10 : 0,
-              scale: hoveredDevice === "phone" ? 1.08 : 1,
-            }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          >
-            <div className="relative w-[110px] sm:w-[140px] md:w-[160px] lg:w-[180px] xl:w-[195px]">
-              {/* Glowing Aura on Hover */}
-              {hoveredDevice === "phone" && (
-                <div className="absolute inset-0 bg-blue-500/25 rounded-2xl blur-2xl pointer-events-none" />
-              )}
-
-              <img
-                src={phoneImg}
-                alt="FitGenCore Mobile App on Smartphone"
-                className="w-full h-auto object-contain filter drop-shadow-[0_18px_36px_rgba(15,23,42,0.7)] transition-all duration-300"
-              />
-            </div>
+                <span>{currentSlide.cta}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5" />
+              </Link>
+            </motion.div>
           </motion.div>
-        </div>
+        </AnimatePresence>
+      </div>
+
+      {/* Apple.com Minimal Light Frosted Pill Indicator (Auto-Synced & Clickable) */}
+      <div className="mt-4 sm:mt-6 flex items-center justify-center px-4">
+        <nav
+          aria-label="Choose a FITGENCORE mockup slide"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              setIsPaused(false);
+            }
+          }}
+          className="inline-flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#f5f5f7] border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.08)]"
+        >
+          {SLIDES.map((slide, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-current={isActive ? "true" : undefined}
+                aria-label={`Show ${slide.title}`}
+                className={`touch-manipulation relative min-h-[36px] px-3 sm:px-4 py-1.5 rounded-full inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                  isActive
+                    ? "bg-[#1d1d1f] text-white shadow-[0_4px_14px_rgba(15,23,42,0.2)]"
+                    : "text-slate-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`rounded-full transition-all duration-300 ${
+                    isActive
+                      ? "w-5 h-1.5 bg-white"
+                      : "w-1.5 h-1.5 bg-slate-400/70"
+                  }`}
+                />
+                <span>{slide.shortLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );
