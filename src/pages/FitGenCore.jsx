@@ -32,19 +32,19 @@ const technologies = [
 
 export default function FitGenCore() {
   return (
-    <div className="w-full min-h-screen bg-[#020617] text-slate-900 font-sans selection:bg-blue-600 selection:text-white pt-32 sm:pt-40 relative overflow-hidden">
+    <div className="w-full min-h-screen bg-[#020617] text-slate-900 font-sans selection:bg-blue-600 selection:text-white pt-28 sm:pt-36 lg:pt-40 relative overflow-x-clip">
       {/* Decorative Ambient Glows */}
-      <div className="absolute top-20 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-20 left-1/4 w-[600px] max-w-full h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-96 right-1/4 w-[400px] max-w-full h-[400px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Hero Header */}
-      <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pb-16 sm:pb-24 relative z-10">
+      <section className="w-full max-w-[1400px] mx-auto px-5 sm:px-6 md:px-8 lg:px-12 pb-14 sm:pb-24 relative z-10">
         <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
           <Sparkles className="w-3.5 h-3.5 text-blue-400" />
           <span>Flagship Ecosystem</span>
         </span>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-white leading-[1.08] max-w-5xl font-display">
+        <h1 className="text-[clamp(2.25rem,1.25rem+4.2vw,5.25rem)] font-bold tracking-[-0.04em] text-white leading-[1.06] max-w-5xl font-display">
           FitGenCore{" "}
           <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
             Ecosystem
@@ -70,7 +70,7 @@ export default function FitGenCore() {
       </section>
 
       {/* Overlapping White Curved Sheet */}
-      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
+      <div className="w-full bg-white text-slate-900 rounded-t-[32px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-14 sm:pt-24 pb-20 sm:pb-32 px-5 sm:px-6 md:px-8 lg:px-12 overflow-x-clip">
         {/* Main Case Study */}
         <section className="w-full max-w-[1400px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pb-16 sm:pb-24 border-b border-slate-100">
           <div className="lg:col-span-6 space-y-5">

@@ -43,9 +43,14 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-white border-t border-slate-200/80 overflow-hidden text-slate-500">
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+    <footer className="relative bg-white border-t border-slate-200/80 overflow-x-clip text-slate-500">
+      <div
+        style={{
+          paddingBottom: "max(3.5rem, calc(2.5rem + env(safe-area-inset-bottom, 0px)))",
+        }}
+        className="w-full max-w-[1400px] mx-auto px-5 sm:px-6 md:px-8 lg:px-12 pt-14 sm:pt-20 relative z-10"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 mb-12 sm:mb-16">
           {/* Brand Info (5 cols) */}
           <div className="md:col-span-5 space-y-5">
             <Link to="/" className="flex items-center gap-2 group w-max">
@@ -60,7 +65,7 @@ export default function Footer() {
               to grow, scale, and lead in the digital era. Designed with
               precision and built for the future.
             </p>
-            <div className="flex items-center gap-4 pt-1">
+            <div className="flex items-center gap-2 pt-1">
               {socialLinks.map((platform) => (
                 <a
                   key={platform.name}
@@ -68,7 +73,7 @@ export default function Footer() {
                   aria-label={platform.name}
                   target={platform.link !== "#" ? "_blank" : undefined}
                   rel={platform.link !== "#" ? "noopener noreferrer" : undefined}
-                  className="text-slate-400 hover:text-[#0071e3] transition-colors duration-200"
+                  className="p-2 -ml-2 first:ml-0 text-slate-400 hover:text-[#0a2463] transition-colors duration-200"
                 >
                   {platform.icon}
                 </a>
@@ -77,7 +82,7 @@ export default function Footer() {
           </div>
 
           {/* Nested container for Sitemap and Get in Touch columns */}
-          <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-7 gap-8 md:gap-12">
+          <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-10 sm:gap-8 md:gap-12">
             {/* Quick Links (3 cols on md) */}
             <div className="col-span-1 md:col-span-3 space-y-3.5">
               <h4 className="text-[12px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
@@ -89,15 +94,14 @@ export default function Footer() {
                   { name: "Mobile App Development", path: "/services/mobile-development" },
                   { name: "Business Management Systems", path: "/services/admin-dashboards" },
                   { name: "SaaS Product Development", path: "/services/saas-development" },
-                  { name: "FITGENCORE Ecosystem", path: "/services/fitgencore" },
-                  { name: "About Us", path: "/about" },
+                  { name: "About", path: "/about" },
                   { name: "Careers", path: "/careers" },
                   { name: "Contact", path: "/contact" },
                 ].map((link) => (
                   <li key={link.name}>
                     <Link
                       to={link.path}
-                      className="text-[12px] text-slate-500 hover:text-[#0071e3] transition-colors"
+                      className="text-[12px] text-slate-500 hover:text-[#0a2463] transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -113,28 +117,36 @@ export default function Footer() {
               </h4>
               <ul className="space-y-3">
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-[#0071e3] shrink-0 mt-0.5" />
+                  <MapPin className="h-4 w-4 text-[#0a2463] shrink-0 mt-0.5" />
                   <span className="text-[12px] text-slate-600 leading-relaxed">
-                    100 Tech Venture Way, Suite 400, San Francisco, CA 94107
+                    63/A, Devi Road, Kandy, Sri Lanka
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-[#0071e3] shrink-0" />
+                  <Mail className="h-4 w-4 text-[#0a2463] shrink-0" />
                   <a
                     href="mailto:hello@wickgen.com"
-                    className="text-[12px] text-slate-600 hover:text-[#0071e3] transition-colors"
+                    className="text-[12px] text-slate-600 hover:text-[#0a2463] transition-colors"
                   >
                     hello@wickgen.com
                   </a>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#0071e3] shrink-0" />
-                  <a
-                    href="tel:+14155552671"
-                    className="text-[12px] text-slate-600 hover:text-[#0071e3] transition-colors"
-                  >
-                    +1 (415) 555-2671
-                  </a>
+                <li className="flex items-start gap-2.5">
+                  <Phone className="h-4 w-4 text-[#0a2463] shrink-0 mt-0.5" />
+                  <div className="flex flex-col gap-1 tabular-nums">
+                    <a
+                      href="tel:+94777344299"
+                      className="text-[12px] text-slate-600 hover:text-[#0a2463] transition-colors"
+                    >
+                      +94 77 734 4299
+                    </a>
+                    <a
+                      href="tel:+94767676693"
+                      className="text-[12px] text-slate-600 hover:text-[#0a2463] transition-colors"
+                    >
+                      +94 76 767 6693
+                    </a>
+                  </div>
                 </li>
               </ul>
             </div>
@@ -142,10 +154,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom copyright */}
-        <div className="border-t border-slate-200/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-slate-500">
+        <div className="border-t border-slate-200/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left text-[12px] text-slate-500">
           <p>Copyright © {new Date().getFullYear()} WickGen Inc. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link to="/privacy" className="hover:text-[#0071e3] transition-colors">
+            <Link to="/privacy" className="hover:text-[#0a2463] transition-colors">
               Privacy Policy
             </Link>
           </div>

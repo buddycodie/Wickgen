@@ -20,6 +20,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
     background-color: #020617;
     color: #1d1d1f;
     -webkit-font-smoothing: antialiased;
@@ -29,11 +30,11 @@
 
   body {
     font-family: var(--font-sans);
-    overflow-x: hidden;
     background-color: #020617;
     color: #1d1d1f;
     letter-spacing: -0.012em;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-wrap: break-word;
   }
 
   /* Custom sleek scrollbar */
@@ -55,6 +56,21 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     letter-spacing: -0.038em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  /* Coarse-pointer touch target ergonomics (WCAG 2.5.5) */
+  @media (pointer: coarse) {
+    :where(button, select, input:not([type="checkbox"], [type="radio"])) {
+      min-block-size: 44px;
+    }
   }
 }
 

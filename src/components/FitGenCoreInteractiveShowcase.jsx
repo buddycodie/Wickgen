@@ -25,7 +25,7 @@ const SLIDES = [
     detailsOnLeft: false,
     stageWidthClass: "w-full md:flex-1 md:min-w-0 max-w-[840px]",
     imgClass:
-      "w-full h-auto max-h-[255px] sm:max-h-[340px] md:max-h-[420px] lg:max-h-[490px] xl:max-h-[530px] object-contain",
+      "w-full h-auto max-h-[220px] sm:max-h-[320px] md:max-h-[400px] lg:max-h-[480px] xl:max-h-[520px] object-contain",
   },
   {
     id: "phone",
@@ -42,7 +42,7 @@ const SLIDES = [
     detailsOnLeft: true,
     stageWidthClass: "w-full md:w-auto flex justify-center",
     imgClass:
-      "h-[250px] sm:h-[340px] md:h-[410px] lg:h-[475px] xl:h-[515px] w-auto max-w-full object-contain",
+      "h-[225px] sm:h-[320px] md:h-[400px] lg:h-[465px] xl:h-[505px] w-auto max-w-full object-contain",
   },
   {
     id: "wicky",
@@ -59,7 +59,7 @@ const SLIDES = [
     detailsOnLeft: false,
     stageWidthClass: "w-full md:w-auto flex justify-center",
     imgClass:
-      "h-[240px] sm:h-[330px] md:h-[395px] lg:h-[455px] xl:h-[495px] w-auto max-w-full object-contain",
+      "h-[220px] sm:h-[310px] md:h-[385px] lg:h-[445px] xl:h-[485px] w-auto max-w-full object-contain",
   },
 ];
 
@@ -102,8 +102,8 @@ export default function FitGenCoreInteractiveShowcase() {
       aria-label="FITGENCORE Ecosystem Showcase"
       className="relative w-full mt-6 sm:mt-8 select-none [contain:layout_style]"
     >
-      {/* Floating Hardware Stage — Fixed Height (Zero Vertical Layout Shift) */}
-      <div className="relative w-full overflow-x-clip px-4 sm:px-10 lg:px-16 xl:px-20 h-[475px] sm:h-[550px] md:h-[460px] lg:h-[515px] xl:h-[555px] flex items-center justify-center">
+      {/* Floating Hardware Stage — Responsive Minimum Height (Prevents Text Clipping on Small Screens & Zoom) */}
+      <div className="relative w-full overflow-x-clip px-5 sm:px-10 lg:px-16 xl:px-20 min-h-[480px] sm:min-h-[540px] md:min-h-[465px] lg:min-h-[515px] xl:min-h-[555px] py-4 md:py-0 flex items-center justify-center">
         {/* Zero-Cost Pure CSS Radial Ambient Glow (No Expensive Filter Blur) */}
         <div
           aria-hidden="true"
@@ -198,9 +198,9 @@ export default function FitGenCoreInteractiveShowcase() {
                 delay: 0.42,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="w-full max-w-[380px] md:w-[300px] lg:w-[370px] xl:w-[410px] shrink-0 flex flex-col items-center md:items-start text-center md:text-left space-y-4 will-change-transform"
+              className="w-full max-w-[380px] md:w-[300px] lg:w-[370px] xl:w-[410px] shrink-0 flex flex-col items-center md:items-start text-center md:text-left space-y-3.5 sm:space-y-4 will-change-transform"
             >
-              <p className="text-[#515154] text-base sm:text-[17px] lg:text-[20px] leading-[1.55] font-normal">
+              <p className="text-[#515154] text-[15px] sm:text-[17px] lg:text-[20px] leading-[1.55] font-normal">
                 {currentSlide.desc}
               </p>
 
@@ -232,7 +232,7 @@ export default function FitGenCoreInteractiveShowcase() {
               setIsPaused(false);
             }
           }}
-          className="inline-flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#f5f5f7] border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.08)]"
+          className="inline-flex flex-wrap items-center justify-center max-w-full gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#f5f5f7] border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.08)]"
         >
           {SLIDES.map((slide, idx) => {
             const isActive = idx === activeIndex;
@@ -243,7 +243,7 @@ export default function FitGenCoreInteractiveShowcase() {
                 onClick={() => setActiveIndex(idx)}
                 aria-current={isActive ? "true" : undefined}
                 aria-label={`Show ${slide.title}`}
-                className={`touch-manipulation relative min-h-[36px] px-3 sm:px-4 py-1.5 rounded-full inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                className={`touch-manipulation relative min-h-[40px] sm:min-h-[36px] px-2.5 sm:px-4 py-1.5 rounded-full inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
                   isActive
                     ? "bg-[#1d1d1f] text-white shadow-[0_4px_14px_rgba(15,23,42,0.2)]"
                     : "text-slate-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Zap,
-  Sparkles,
   BarChart3,
   Settings,
 } from "lucide-react";
@@ -78,7 +77,7 @@ export default function Home() {
       {/* =========================================================================
           SECTION 1: HERO - COSMIC HORIZON ("Apple Keynote Stage")
           ========================================================================= */}
-      <section className="relative min-h-[94vh] sm:min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#020617] pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 md:px-8 lg:px-12">
+      <section className="relative min-h-[86svh] sm:min-h-[92svh] lg:min-h-[min(100svh,980px)] w-full flex flex-col justify-center overflow-hidden bg-[#020617] pt-24 sm:pt-32 pb-16 sm:pb-24 px-5 sm:px-6 md:px-8 lg:px-12">
         {/* Cosmic Background Imagery */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
           <img
@@ -93,23 +92,15 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#020617]/75 via-transparent to-[#020617]/85" />
         </div>
 
-        {/* Hero Top Label & Main Title */}
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto pt-6 sm:pt-10 my-auto">
+        {/* Hero Main Title */}
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto my-auto">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            {/* Apple-Style Specular Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-xl mb-6 sm:mb-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="text-[11px] sm:text-xs font-medium tracking-[0.18em] text-white/90 uppercase">
-                Engineering Digital Excellence
-              </span>
-            </div>
-
             {/* Monumental Apple-Scale Display Headline */}
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[84px] font-bold tracking-[-0.045em] text-white leading-[1.04] max-w-5xl xl:max-w-6xl font-display">
+            <h1 className="text-[clamp(2.25rem,1.25rem+4.2vw,5.25rem)] font-bold tracking-[-0.045em] text-white leading-[1.04] max-w-5xl xl:max-w-6xl font-display">
               We engineer the digital infrastructure for{" "}
               <span className="bg-gradient-to-r from-blue-400 via-cyan-200 to-indigo-300 bg-clip-text text-transparent">
                 future scales.
@@ -117,60 +108,28 @@ export default function Home() {
             </h1>
 
             {/* Refined Editorial Lead */}
-            <p className="text-slate-300/90 text-base sm:text-xl md:text-[22px] max-w-2xl xl:max-w-3xl font-normal tracking-[-0.015em] leading-[1.45] mt-6 sm:mt-7">
+            <p className="text-slate-300/90 text-[15px] sm:text-xl md:text-[22px] max-w-2xl xl:max-w-3xl font-normal tracking-[-0.015em] leading-[1.5] mt-5 sm:mt-7">
               At WICKGEN, we transform ambitious ideas into cutting-edge
               software products designed for growth, performance, and
               innovation.
             </p>
 
-            {/* Tactile Apple Keynote Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 mt-9 sm:mt-11">
-              <Link to="/contact">
-                <button className="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] bg-white text-[#1d1d1f] hover:bg-white/90 transition-all duration-300 shadow-[0_8px_30px_rgba(255,255,255,0.2)] active:scale-95 inline-flex items-center gap-2">
-                  <span>Start Your Project</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </Link>
+            {/* Tactile Apple Keynote Action Button */}
+            <div className="flex flex-wrap items-center gap-4 mt-8 sm:mt-11">
               <Link to="/about">
-                <button className="glass-pill px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[-0.01em] text-white hover:bg-white/15 active:scale-95 transition-all duration-300">
+                <button className="glass-pill min-h-[44px] px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[-0.01em] text-white hover:bg-white/15 active:scale-95 transition-all duration-300 cursor-pointer">
                   Discover WickGen
                 </button>
               </Link>
             </div>
           </motion.div>
         </div>
-
-        {/* Bottom Architectural Brand Spec Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-[1400px] mx-auto pt-14 sm:pt-16 mt-auto"
-        >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 pt-6 border-t border-white/10">
-            {[
-              { label: "Architecture", value: "Cloud-Native & Edge" },
-              { label: "Flagship Ecosystem", value: "FITGENCORE Pro+" },
-              { label: "AI Intelligence", value: "Powered by WICKY" },
-              { label: "Reliability", value: "99.99% Uptime SLA" },
-            ].map((item) => (
-              <div key={item.label} className="space-y-1">
-                <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.14em] text-slate-400 uppercase block">
-                  {item.label}
-                </span>
-                <span className="text-xs sm:text-sm font-semibold text-white/95 tracking-[-0.01em] block">
-                  {item.value}
-                </span>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </section>
 
       {/* =========================================================================
           SECTION 2: FLAGSHIP PLATFORM - FITGENCORE ECOSYSTEM
           ========================================================================= */}
-      <section className="relative z-20 w-full bg-white text-[#1d1d1f] pt-20 sm:pt-28 pb-24 sm:pb-36 overflow-x-clip border-t border-slate-200/70 [contain:layout_style]">
+      <section className="relative z-20 w-full bg-white text-[#1d1d1f] pt-16 sm:pt-24 lg:pt-28 pb-20 sm:pb-28 lg:pb-36 overflow-x-clip border-t border-slate-200/70 [contain:layout_style]">
         {/* Subtle Neutral Grey Studio Radial Sheen (Zero-Cost CSS Gradient) */}
         <div
           aria-hidden="true"
@@ -191,11 +150,6 @@ export default function Home() {
             className="w-full max-w-3xl mx-auto flex flex-col items-center text-center space-y-6 sm:space-y-7 text-[#1d1d1f]"
           >
             <div className="flex flex-col items-center space-y-4 sm:space-y-5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-blue-200/80 bg-blue-50/90 text-[11px] text-[#0071e3] font-semibold tracking-[0.12em] uppercase shadow-xs w-fit">
-                <Sparkles className="w-3.5 h-3.5 text-[#0071e3]" />
-                Flagship Platform
-              </span>
-
               <h2 className="flex flex-col items-center">
                 <span className="sr-only">FITGENCORE</span>
                 <img
@@ -203,7 +157,7 @@ export default function Home() {
                   alt="FITGENCORE"
                   loading="eager"
                   decoding="async"
-                  className="w-[260px] sm:w-[360px] md:w-[420px] lg:w-[480px] xl:w-[520px] max-w-full h-auto object-contain select-none brightness-0 opacity-95"
+                  className="w-[220px] sm:w-[340px] md:w-[420px] lg:w-[480px] xl:w-[520px] max-w-full h-auto object-contain select-none brightness-0 opacity-95"
                 />
               </h2>
 
@@ -239,7 +193,7 @@ export default function Home() {
       {/* =========================================================================
           SECTION 3: MEET WICKY AI COMPANION (FRAMELESS WHITE STUDIO)
           ========================================================================= */}
-      <section className="relative z-30 py-20 sm:py-28 lg:py-32 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden bg-white text-[#1d1d1f] border-t border-slate-200/70 [contain:layout_paint]">
+      <section className="relative z-30 py-16 sm:py-24 lg:py-32 px-5 sm:px-6 md:px-8 lg:px-12 overflow-x-clip bg-white text-[#1d1d1f] border-t border-slate-200/70 [contain:layout_paint]">
         <div className="w-full max-w-[1400px] mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -249,7 +203,7 @@ export default function Home() {
             className="relative w-full"
           >
             {/* Content Grid: Left Column, Middle Editorial, Right 3D WICKY */}
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr_1.35fr] gap-10 lg:gap-10 xl:gap-12 items-center relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr] gap-10 lg:gap-10 xl:gap-12 items-center relative z-10">
               {/* Left Column: Heading + Frameless Feature List */}
               <div className="flex flex-col space-y-6">
                 {/* Heading Block: Exact Brand Typography & Logotype from Design */}
@@ -354,14 +308,14 @@ export default function Home() {
               </div>
 
               {/* Right Column: 3D WICKY Robot Character (Pure GPU Float) */}
-              <div className="flex flex-col items-center justify-center relative">
+              <div className="md:col-span-2 lg:col-span-1 flex flex-col items-center justify-center relative">
                 <div className="relative z-10 w-full flex flex-col items-center justify-center animate-wicky-float">
                   <img
                     src={wickyMeetImg}
                     alt="WICKY 3D AI Mascot Companion"
                     loading="lazy"
                     decoding="async"
-                    className="w-[320px] sm:w-[400px] md:w-[440px] lg:w-[490px] xl:w-[550px] max-w-full h-auto object-contain transition-transform duration-500 hover:scale-105"
+                    className="w-[260px] sm:w-[360px] md:w-[420px] lg:w-[490px] xl:w-[550px] max-w-full h-auto object-contain transition-transform duration-500 hover:scale-105"
                   />
                 </div>
                 <div
@@ -381,7 +335,7 @@ export default function Home() {
       {/* =========================================================================
           SECTION 4: CORE CAPABILITIES & FLAGSHIP PRODUCT (CLEAN APPLE WHITE STAGE)
           ========================================================================= */}
-      <section className="relative z-40 py-20 sm:py-28 px-4 sm:px-6 md:px-8 lg:px-12 bg-white text-[#1d1d1f] border-t border-slate-200/70 overflow-hidden [contain:layout_style]">
+      <section className="relative z-40 py-16 sm:py-24 lg:py-28 px-4 sm:px-6 md:px-8 lg:px-12 bg-white text-[#1d1d1f] border-t border-slate-200/70 overflow-x-clip [contain:layout_style]">
         <div className="w-full max-w-[1400px] mx-auto relative z-10">
           {/* Apple Keynote Editorial Header */}
           <motion.div
@@ -389,12 +343,9 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl mx-auto text-center mb-12 sm:mb-16 space-y-3"
+            className="max-w-3xl mx-auto text-center mb-10 sm:mb-16 space-y-3"
           >
-            <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#0071e3]">
-              Core Capabilities
-            </span>
-            <h2 className="text-4xl sm:text-5xl lg:text-[64px] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.05]">
+            <h2 className="text-[clamp(2rem,1.25rem+3.2vw,4rem)] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.06]">
               Engineered for scale.{" "}
               <span className="text-[#86868b]">Designed for impact.</span>
             </h2>
@@ -427,9 +378,9 @@ export default function Home() {
                   }`}
                 >
                   {/* Top Centered Apple Editorial Copy & Pill CTA */}
-                  <div className="relative z-10 pt-10 sm:pt-12 lg:pt-14 px-6 sm:px-10 text-center flex flex-col items-center">
+                  <div className="relative z-10 pt-8 sm:pt-12 lg:pt-14 px-5 sm:px-8 lg:px-10 text-center flex flex-col items-center">
                     <h3
-                      className={`text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-[-0.03em] font-display leading-[1.1] ${
+                      className={`text-2xl sm:text-[26px] lg:text-[34px] xl:text-[36px] font-bold tracking-[-0.03em] font-display leading-[1.1] ${
                         isDark ? "text-white" : "text-[#1d1d1f]"
                       }`}
                     >
@@ -521,7 +472,7 @@ export default function Home() {
           </div>
 
           {/* THE WICKGEN PROTOCOL — Cardless Kinetic Stage */}
-          <div className="space-y-6 mt-24 pt-20 border-t border-slate-200/80">
+          <div className="space-y-6 mt-16 sm:mt-24 pt-14 sm:pt-20 border-t border-slate-200/80">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -540,42 +491,30 @@ export default function Home() {
             <WickGenProtocolShowcase />
           </div>
 
-          {/* THE NEXT DIGITAL FRONTIER Finale Banner */}
+          {/* THE NEXT DIGITAL FRONTIER Finale CTA (Centered Cardless Editorial Band) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-20 sm:mt-24 rounded-[36px] sm:rounded-[44px] p-8 sm:p-12 lg:p-16 bg-[#050811] text-white border border-white/15 relative overflow-hidden shadow-[0_30px_80px_rgba(2,6,23,0.35),inset_0_1px_0_0_rgba(255,255,255,0.18)] w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8"
+            className="mt-16 sm:mt-24 pt-14 sm:pt-20 border-t border-slate-200/80 text-[#1d1d1f] w-full flex flex-col items-center text-center gap-7 sm:gap-8"
           >
-            <div
-              aria-hidden="true"
-              style={{
-                background:
-                  "radial-gradient(circle at center, rgba(37,99,235,0.22) 0%, transparent 68%)",
-              }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] pointer-events-none"
-            />
-
-            <div className="max-w-2xl space-y-4 relative z-10 text-left">
-              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-cyan-400 block font-mono">
-                THE NEXT DIGITAL FRONTIER
-              </span>
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-[-0.04em] font-display leading-[1.08]">
+            <div className="max-w-2xl mx-auto space-y-4 flex flex-col items-center text-center">
+              <h3 className="text-[clamp(1.85rem,1.2rem+2.5vw,3rem)] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.08]">
                 The next era starts with what we build today.
               </h3>
-              <p className="text-slate-300/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
+              <p className="text-[#6e6e73] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto">
                 Your vision deserves more than ordinary technology. Partner with
-                WickGen to create intelligent, scalable, and future-ready digital
+                WICKGEN to create intelligent, scalable, and future-ready digital
                 experiences that redefine what's possible.
               </p>
             </div>
 
-            <div className="shrink-0 relative z-10 flex flex-wrap items-center gap-4">
+            <div className="shrink-0 flex flex-wrap items-center justify-center gap-4">
               <Link to="/contact">
-                <button className="bg-white hover:bg-white/90 text-[#1d1d1f] font-semibold px-8 py-4 rounded-full text-xs sm:text-sm tracking-[-0.01em] transition-all duration-300 shadow-[0_10px_30px_rgba(255,255,255,0.2)] active:scale-95 inline-flex items-center gap-2">
-                  <span>LET'S BUILD WHAT'S NEXT</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                <button className="px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group cursor-pointer">
+                  <span>LET'S BUILD</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </button>
               </Link>
             </div>

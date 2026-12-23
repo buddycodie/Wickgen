@@ -1,260 +1,658 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  Globe,
-  ShieldCheck,
-  Zap,
-  Laptop,
-  Database,
-  Server,
-  Key,
-  ArrowRight,
+  Monitor,
   Sparkles,
+  Zap,
+  Smartphone,
+  Maximize2,
+  Gauge,
+  Tablet,
+  LayoutGrid,
+  Layers,
+  ArrowRight,
 } from "lucide-react";
 
-const frontendFeatures = [
+import webDevHeroMockup from "../../assets/web_dev_banner.webp";
+import webDevIpadMockup from "../../assets/web_dev_ipad.webp";
+import webDevIphoneMockup from "../../assets/web_dev_iphone.webp";
+import webDevLaptopScrollVideo from "../../assets/web_dev_laptop_scroll.webm";
+import webDevMobileScrollVideo from "../../assets/web_dev_mobile_scroll.webm";
+import webDevIpadScrollVideo from "../../assets/web_dev_ipad_scroll.webm";
+
+const desktopHighlights = [
   {
-    icon: <Zap className="h-6 w-6 text-blue-600" />,
-    title: "Core Web Vitals Optimization",
-    desc: "We optimize First Input Delay (FID), Largest Contentful Paint (LCP), and Cumulative Layout Shift (CLS) for a lightning-fast user experience.",
+    icon: Monitor,
+    title: "Adaptive Widescreen Grids",
+    desc: "Fluid layouts that adjust naturally from compact 13-inch laptops to expansive desktop monitors with balanced proportions on every screen.",
   },
   {
-    icon: <Globe className="h-6 w-6 text-cyan-600" />,
-    title: "Headless CMS Configurations",
-    desc: "Modern decoupled content architectures built for maximum editorial agility, lightning delivery, and omnichannel scaling.",
+    icon: Sparkles,
+    title: "Modern Visual Craft",
+    desc: "Sharp typography, clean spacing, and silky-smooth transitions built with modern web technologies for an elevated browsing experience.",
   },
   {
-    icon: <ShieldCheck className="h-6 w-6 text-indigo-600" />,
-    title: "Strict Security Guidelines",
-    desc: "Protected by modern web standards, content security policies (CSP), and automated vulnerability testing suites.",
+    icon: Zap,
+    title: "Fast on Every Browser",
+    desc: "Lightweight, performance-focused pages engineered to load instantly and feel effortlessly responsive across Chrome, Safari, Edge, and Firefox.",
   },
 ];
 
-const backendFeatures = [
+const mobileHighlights = [
   {
-    icon: <Server className="h-6 w-6 text-emerald-600" />,
-    title: "API Engineering & Integrations",
-    desc: "Developing scalable REST and GraphQL interfaces that enable seamless communication, low-latency responses, and reliable data flow.",
+    icon: Smartphone,
+    title: "Thumb-Friendly Navigation",
+    desc: "Intuitive layouts, comfortable tap targets, and smooth scrolling crafted naturally for effortless one-handed browsing.",
   },
   {
-    icon: <Database className="h-6 w-6 text-teal-600" />,
-    title: "Optimized Database Schemas",
-    desc: "Designing ACID-compliant relational schemas and high-throughput caching tiers to handle high-concurrency traffic bursts.",
+    icon: Maximize2,
+    title: "Flawless Small-Screen Fit",
+    desc: "Every heading, visual, and call to action adapts seamlessly across compact and large iOS and Android screens with zero awkward cropping.",
   },
   {
-    icon: <Key className="h-6 w-6 text-indigo-600" />,
-    title: "Authentication & Access Control",
-    desc: "Implementing secure multi-tenant authentication, OAuth2/OIDC protocols, and granular role-based access controls (RBAC).",
+    icon: Gauge,
+    title: "Instant Mobile Speed",
+    desc: "Lightweight modern web pages engineered to open fast and stay smooth even on everyday mobile networks.",
   },
 ];
 
-const frontendTechnologies = [
-  { name: "React", desc: "Modern component-based user interface development" },
-  { name: "Next.js", desc: "High-performance framework for server-rendered web applications" },
-  { name: "Vite", desc: "Ultra-fast bundling and modern frontend build tooling" },
-  { name: "TypeScript", desc: "Type-safe development for enterprise-grade frontend applications" },
-  { name: "Tailwind CSS", desc: "Utility-first design systems and custom aesthetic workflows" },
-  { name: "Framer Motion", desc: "Fluid 60fps animations and gesture-driven user experiences" },
-];
-
-const backendTechnologies = [
-  { name: "Node.js", desc: "Event-driven asynchronous backend runtime" },
-  { name: "NestJS", desc: "Enterprise modular backend framework for TypeScript" },
-  { name: "PostgreSQL", desc: "High-reliability relational database management system" },
-  { name: "Redis", desc: "Sub-millisecond in-memory caching and message brokerage" },
-  { name: "Docker", desc: "Standardized containerization for reproducible deployments" },
-  { name: "Express.js", desc: "Minimalist, high-speed microservices and API gateways" },
+const tabletHighlights = [
+  {
+    icon: Tablet,
+    title: "Portrait & Landscape Fluidity",
+    desc: "Responsive grids that reflow effortlessly whether held upright for reading or turned wide for side-by-side browsing.",
+  },
+  {
+    icon: LayoutGrid,
+    title: "Balanced Touch Ergonomics",
+    desc: "Generous spacing, crisp interactive panels, and smooth gesture flow crafted specifically for mid-sized tablet displays.",
+  },
+  {
+    icon: Layers,
+    title: "Consistent Modern Experience",
+    desc: "Sharp retina typography and fluid transitions powered by modern web technologies so your brand feels cohesive across every device.",
+  },
 ];
 
 export default function WebDev() {
+  const laptopVideoRef = useRef(null);
+  const hasPlayedLaptopRef = useRef(false);
+
+  const mobileVideoRef = useRef(null);
+  const hasPlayedMobileRef = useRef(false);
+
+  const ipadVideoRef = useRef(null);
+  const hasPlayedIpadRef = useRef(false);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const observeShowcaseVideo = (videoEl, playedRef) => {
+      if (!videoEl) return null;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (
+            entry.isIntersecting &&
+            entry.intersectionRatio >= 0.35 &&
+            !playedRef.current
+          ) {
+            playedRef.current = true;
+            if (videoEl.readyState >= 1) {
+              videoEl.currentTime = 0;
+            }
+            videoEl.play().catch(() => {});
+          } else if (!entry.isIntersecting) {
+            playedRef.current = false;
+            videoEl.pause();
+            if (videoEl.readyState >= 1) {
+              videoEl.currentTime = 0.001;
+            }
+          }
+        },
+        { threshold: [0, 0.35] }
+      );
+      observer.observe(videoEl);
+      return observer;
+    };
+
+    const laptopObserver = observeShowcaseVideo(
+      laptopVideoRef.current,
+      hasPlayedLaptopRef
+    );
+    const mobileObserver = observeShowcaseVideo(
+      mobileVideoRef.current,
+      hasPlayedMobileRef
+    );
+    const ipadObserver = observeShowcaseVideo(
+      ipadVideoRef.current,
+      hasPlayedIpadRef
+    );
+
+    return () => {
+      laptopObserver?.disconnect();
+      mobileObserver?.disconnect();
+      ipadObserver?.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="w-full min-h-screen bg-[#020617] text-slate-900 font-sans selection:bg-blue-600 selection:text-white pt-32 sm:pt-40 relative overflow-hidden">
-      {/* Decorative Ambient Lighting */}
-      <div className="absolute top-20 left-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-96 right-1/4 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
+    <div className="w-full min-h-screen bg-white text-[#1d1d1f] font-sans selection:bg-[#0071e3] selection:text-white">
+      {/* =========================================================================
+          SECTION 1: PURE APPLE WHITE HERO STAGE (iPad + Laptop + iPhone Trio)
+          ========================================================================= */}
+      <section className="relative min-h-[80svh] sm:min-h-[86svh] lg:min-h-[min(92svh,900px)] w-full bg-white flex flex-col items-center justify-center pt-24 sm:pt-28 lg:pt-32 pb-14 sm:pb-20 lg:pb-24 px-4 sm:px-8 lg:px-10 xl:px-14 overflow-x-clip">
+        <div className="w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 lg:gap-8 xl:gap-10">
+          {/* Left: Apple Trio — iPad + Laptop + iPhone appearing together on one clean floor baseline */}
+          <div className="w-full lg:flex-1 lg:min-w-0 max-w-[660px] sm:max-w-[760px] lg:max-w-[850px] xl:max-w-[950px] flex items-end justify-center relative lg:-translate-x-2 xl:-translate-x-4 2xl:-translate-x-8">
+            {/* Apple-Style Translucent Multi-Tone Ambient Gradient Behind Trio (Zero-Edge Seamless Radial Bloom) */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                background:
+                  "radial-gradient(ellipse 26% 36% at 30% 52%, rgba(56, 189, 248, 0.30) 0%, rgba(56, 189, 248, 0.12) 38%, rgba(56, 189, 248, 0.02) 68%, rgba(56, 189, 248, 0) 100%), radial-gradient(ellipse 32% 40% at 50% 48%, rgba(37, 99, 235, 0.26) 0%, rgba(59, 130, 246, 0.10) 40%, rgba(59, 130, 246, 0.02) 70%, rgba(59, 130, 246, 0) 100%), radial-gradient(ellipse 26% 36% at 70% 52%, rgba(139, 92, 246, 0.28) 0%, rgba(99, 102, 241, 0.10) 38%, rgba(99, 102, 241, 0.02) 68%, rgba(99, 102, 241, 0) 100%)",
+              }}
+              className="absolute -inset-x-10 -inset-y-10 sm:-inset-x-28 sm:-inset-y-24 lg:-inset-x-36 lg:-inset-y-32 z-0 pointer-events-none"
+            />
 
-      {/* Hero Header */}
-      <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pb-16 sm:pb-24 relative z-10">
-        <span className="glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-slate-200 inline-flex items-center gap-2 mb-6">
-          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-          <span>Core Capability</span>
-        </span>
+            {/* iPad Mockup (Before Laptop) */}
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 26,
+                scale: 0.95,
+                rotateY: 0,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                rotateY: 12,
+              }}
+              transition={{
+                duration: 0.95,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{
+                transformPerspective: 2400,
+                transformStyle: "preserve-3d",
+              }}
+              className="relative z-20 -mr-[5.8%] mb-[0.6%] w-[25.5%] flex flex-col items-center justify-center shrink-0 will-change-transform"
+            >
+              <img
+                src={webDevIpadMockup}
+                alt="WICKGEN Web Development iPad Showcase"
+                loading="eager"
+                decoding="async"
+                className="w-full h-auto object-contain select-none"
+              />
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, rgba(15,23,42,0.18) 0%, transparent 70%)",
+                }}
+                className="w-[74%] h-3 -mt-1 pointer-events-none"
+              />
+            </motion.div>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[-0.04em] text-white leading-[1.08] max-w-5xl font-display">
-          Full-Stack Web{" "}
-          <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
-            Development
-          </span>
-        </h1>
+            {/* Laptop Mockup — Whole body turns smoothly right using telephoto 2400px perspective (no edge stretching) */}
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: 26,
+                scale: 0.95,
+                rotateY: 0,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                rotateY: 12,
+              }}
+              transition={{
+                duration: 0.95,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{
+                transformPerspective: 2400,
+                transformStyle: "preserve-3d",
+              }}
+              className="relative z-10 w-[69%] flex flex-col items-center justify-center shrink-0 will-change-transform"
+            >
+              <img
+                src={webDevHeroMockup}
+                alt="WICKGEN Web Development Laptop Showcase"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-auto object-contain select-none"
+              />
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, rgba(15,23,42,0.16) 0%, transparent 70%)",
+                }}
+                className="w-[74%] h-4 -mt-[3.5%] pointer-events-none"
+              />
+            </motion.div>
 
-        <p className="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl font-light leading-relaxed mt-6">
-          Building resilient web applications with modular architecture, seamless client interfaces,
-          and secure high-concurrency cloud backends.
-        </p>
+            {/* iPhone Mockup — Appears simultaneously with the iPad & laptop, aligned flush on the exact same baseline */}
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                duration: 0.95,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="relative z-20 -ml-[7.5%] mb-[0.6%] w-[19.8%] flex flex-col items-center justify-center shrink-0 will-change-transform"
+            >
+              <img
+                src={webDevIphoneMockup}
+                alt="WICKGEN Web Development Mobile Showcase"
+                loading="eager"
+                decoding="async"
+                className="w-full h-auto object-contain select-none"
+              />
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, rgba(15,23,42,0.2) 0%, transparent 70%)",
+                }}
+                className="w-[68%] h-3 -mt-1 pointer-events-none"
+              />
+            </motion.div>
+          </div>
 
-        <div className="mt-8 flex items-center gap-4">
-          <Link to="/contact">
-            <button className="px-7 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-100 transition-all duration-200 shadow-xl active:scale-95 hover:scale-105 inline-flex items-center gap-2">
-              <span>Start Web Project</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </Link>
+          {/* Right: Iconic Apple Stacked 3-Word Keynote Typography */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-center lg:items-start text-center lg:text-left shrink-0"
+          >
+            <p className="text-base sm:text-lg font-semibold text-[#1d1d1f] tracking-[-0.015em] mb-2">
+              Web Development
+            </p>
+
+            <h1 className="text-[clamp(2.35rem,1.4rem+3.2vw,3.875rem)] font-bold tracking-[-0.04em] text-[#1d1d1f] leading-[1.03] font-display">
+              <span className="block">Fast.</span>
+              <span className="block">Scalable.</span>
+              <span className="block">Engineered.</span>
+            </h1>
+
+            <p className="mt-4 text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed max-w-[300px] lg:max-w-[260px]">
+              Modern, responsive websites crafted with today&apos;s finest web
+              technologies for every device.
+            </p>
+
+            <div className="mt-6 flex items-center gap-3">
+              <Link to="/contact">
+                <button className="px-6 py-3 rounded-full text-xs sm:text-[13px] font-semibold bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.16)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group cursor-pointer">
+                  <span>Start a Project</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </button>
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Overlapping White Curved Sheet */}
-      <div className="w-full bg-white text-slate-900 rounded-t-[40px] sm:rounded-t-[56px] shadow-[0_-25px_60px_rgba(0,0,0,0.35)] relative z-20 pt-16 sm:pt-24 pb-24 sm:pb-32 px-4 sm:px-6 md:px-8 lg:px-12 overflow-hidden">
-        {/* Frontend Architecture */}
-        <section className="w-full max-w-[1400px] mx-auto relative z-10 pb-16 sm:pb-24 border-b border-slate-100">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="bg-blue-50 w-max p-3.5 rounded-2xl border border-blue-100 text-blue-600 shadow-sm">
-                <Laptop className="h-8 w-8 text-blue-600" />
-              </div>
-
-              <span className="text-xs font-semibold tracking-widest uppercase text-blue-600">
-                Client Layer
-              </span>
-
-              <h2 className="text-2xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
-                Modern Client Interfaces Designed for High Speed & Engagement.
-              </h2>
-
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                We craft fluid, responsive frontend systems with modular component architecture.
-                Every interaction is calibrated for accessibility, rapid rendering, and smooth state transitions.
+      {/* =========================================================================
+          SECTION 2: LAPTOP & DESKTOP RESPONSIVE SHOWCASE (FRAMELESS APPLE STAGE)
+          ========================================================================= */}
+      <section className="w-full bg-[#f5f5f7] py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12 overflow-x-clip">
+        <div className="w-full max-w-[1380px] mx-auto">
+          {/* Split Showcase: Left Heading & Content, Right Laptop Mockup */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-10 xl:gap-14">
+            {/* Left: Editorial Heading & Copy */}
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-5 text-center lg:text-left space-y-4"
+            >
+              <p className="text-xs sm:text-[13px] font-semibold tracking-[0.16em] uppercase text-[#6e6e73]">
+                Laptop &amp; Desktop Experience
               </p>
-            </div>
-
-            <div className="lg:col-span-6 space-y-4">
-              {frontendFeatures.map((f, i) => (
-                <motion.div
-                  key={f.title}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
-                >
-                  <div className="mt-1 bg-white p-3 rounded-xl shrink-0 text-blue-600 border border-slate-200/80 shadow-sm">
-                    {f.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-950 mb-1 font-display">
-                      {f.title}
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                      {f.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Frontend Tech Stack */}
-          <div className="mt-14 pt-12 border-t border-slate-100">
-            <h3 className="text-base font-bold text-slate-950 mb-6 font-display">
-              Frontend Technologies
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {frontendTechnologies.map((t) => (
-                <div key={t.name} className="p-4 rounded-xl bg-slate-50/90 border border-slate-200/80 shadow-sm">
-                  <p className="font-bold text-slate-950 text-xs font-display">{t.name}</p>
-                  <p className="text-[10px] text-slate-500 mt-1 leading-normal">{t.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Backend Architecture */}
-        <section className="w-full max-w-[1400px] mx-auto relative z-10 pt-16 sm:pt-24 pb-16 sm:pb-24 border-b border-slate-100">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="bg-emerald-50 w-max p-3.5 rounded-2xl border border-emerald-100 text-emerald-600 shadow-sm">
-                <Server className="h-8 w-8 text-emerald-600" />
-              </div>
-
-              <span className="text-xs font-semibold tracking-widest uppercase text-emerald-600">
-                Server Layer
-              </span>
-
-              <h2 className="text-2xl sm:text-4xl font-bold text-slate-950 tracking-tight font-display">
-                Resilient Server Architecture & Scalable Microservices.
+              <h2 className="text-[clamp(1.85rem,1.1rem+2.8vw,3.375rem)] font-bold tracking-[-0.04em] text-[#1d1d1f] font-display leading-[1.06]">
+                Designed for the big screen.{" "}
+                <span className="text-[#86868b]">
+                  Responsive down to every pixel.
+                </span>
               </h2>
-
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                Our backend solutions are built for durability and uptime. We design data layers
-                with caching protocols, relational integrity, and containerized pipelines.
+              <p className="text-[#6e6e73] text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                We craft modern websites built to shine on every laptop and
+                desktop display—pairing spacious adaptive layouts, refined
+                typography, and smooth modern web technologies for an effortless
+                first impression.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-6 space-y-4">
-              {backendFeatures.map((f, i) => (
+            {/* Right: Frameless Transparent Laptop Scroll Transition */}
+            <motion.div
+              initial={{ opacity: 0, x: 32, scale: 0.97 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-7 w-full flex flex-col items-center lg:items-end justify-center relative"
+            >
+              <div className="relative w-full max-w-[780px] flex flex-col items-center">
+                {/* Apple-Style Translucent Multi-Tone Ambient Gradient Behind Laptop (Zero-Edge Seamless Radial Bloom) */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 28% 36% at 34% 50%, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0.11) 38%, rgba(56, 189, 248, 0.02) 68%, rgba(56, 189, 248, 0) 100%), radial-gradient(ellipse 34% 40% at 50% 48%, rgba(37, 99, 235, 0.24) 0%, rgba(59, 130, 246, 0.09) 40%, rgba(59, 130, 246, 0.02) 70%, rgba(59, 130, 246, 0) 100%), radial-gradient(ellipse 28% 36% at 66% 52%, rgba(129, 140, 248, 0.24) 0%, rgba(99, 102, 241, 0.09) 38%, rgba(99, 102, 241, 0.02) 68%, rgba(99, 102, 241, 0) 100%)",
+                  }}
+                  className="absolute -inset-x-10 -inset-y-10 sm:-inset-x-28 sm:-inset-y-24 z-0 pointer-events-none"
+                />
+                <video
+                  ref={laptopVideoRef}
+                  src={webDevLaptopScrollVideo}
+                  muted
+                  playsInline
+                  preload="auto"
+                  onLoadedMetadata={(e) => {
+                    if (!hasPlayedLaptopRef.current) {
+                      e.currentTarget.currentTime = 0.001;
+                    }
+                  }}
+                  aria-label="WICKGEN Responsive Laptop Website Scroll Showcase"
+                  className="w-full h-auto aspect-[3/2] object-contain select-none relative z-10 pointer-events-none"
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(15,23,42,0.16) 0%, transparent 70%)",
+                  }}
+                  className="w-[72%] h-5 -mt-6 sm:-mt-8 lg:-mt-10 relative z-10 pointer-events-none"
+                />
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Cardless 3-Column Editorial Pillars */}
+          <div className="mt-12 sm:mt-16 lg:mt-20 pt-10 sm:pt-12 border-t border-slate-300/60 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 lg:gap-12">
+            {desktopHighlights.map((item, i) => {
+              const Icon = item.icon;
+              return (
                 <motion.div
-                  key={f.title}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                  className="p-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
+                  key={item.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{
+                    duration: 0.65,
+                    delay: i * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="space-y-3"
                 >
-                  <div className="mt-1 bg-white p-3 rounded-xl shrink-0 text-emerald-600 border border-slate-200/80 shadow-sm">
-                    {f.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-950 mb-1 font-display">
-                      {f.title}
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                      {f.desc}
-                    </p>
-                  </div>
+                  <Icon className="w-6 h-6 text-[#1d1d1f]" strokeWidth={1.75} />
+                  <h3 className="text-lg sm:text-xl font-bold text-[#1d1d1f] tracking-[-0.02em] font-display">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#6e6e73] text-sm sm:text-[15px] leading-relaxed">
+                    {item.desc}
+                  </p>
                 </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Backend Tech Stack */}
-          <div className="mt-14 pt-12 border-t border-slate-100">
-            <h3 className="text-base font-bold text-slate-950 mb-6 font-display">
-              Backend Technologies
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {backendTechnologies.map((t) => (
-                <div key={t.name} className="p-4 rounded-xl bg-slate-50/90 border border-slate-200/80 shadow-sm">
-                  <p className="font-bold text-slate-950 text-xs font-display">{t.name}</p>
-                  <p className="text-[10px] text-slate-500 mt-1 leading-normal">{t.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Banner inside sheet */}
-        <div className="mt-16 sm:mt-20 rounded-3xl p-8 sm:p-12 lg:p-14 bg-[#020617] text-white border border-white/10 relative overflow-hidden shadow-2xl w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/15 rounded-full blur-[100px] pointer-events-none" />
-
-          <div className="max-w-2xl space-y-4 relative z-10 text-left">
-            <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-display">
-              Ready to Build Your Web Platform?
-            </h3>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Consult with our engineering team to design, architect, and deliver your next digital product.
-            </p>
-          </div>
-
-          <div className="shrink-0 relative z-10">
-            <Link to="/contact">
-              <button className="bg-white hover:bg-slate-100 text-slate-950 font-semibold px-8 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-xl hover:scale-105 active:scale-95 inline-flex items-center gap-2">
-                <span>Schedule Consultation</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </Link>
+              );
+            })}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 3: MOBILE RESPONSIVE EXPERIENCE (LEFT MOCKUP, RIGHT CONTENT)
+          ========================================================================= */}
+      <section className="w-full bg-white py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12 overflow-x-clip">
+        <div className="w-full max-w-[1380px] mx-auto">
+          {/* Split Showcase: Left Mobile Scroll Transition, Right Heading & Content */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-10 xl:gap-14">
+            {/* Left: Frameless Transparent Mobile Scroll Transition */}
+            <motion.div
+              initial={{ opacity: 0, x: -32, scale: 0.96 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 order-2 lg:order-1 w-full flex flex-col items-center justify-center relative"
+            >
+              <div className="relative w-full max-w-[235px] sm:max-w-[280px] lg:max-w-[300px] flex flex-col items-center">
+                {/* Apple-Style Translucent Multi-Tone Ambient Gradient Behind Mobile (Zero-Edge Seamless Radial Bloom) */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 34% 32% at 40% 36%, rgba(14, 165, 233, 0.28) 0%, rgba(14, 165, 233, 0.10) 38%, rgba(14, 165, 233, 0.02) 68%, rgba(14, 165, 233, 0) 100%), radial-gradient(ellipse 38% 36% at 50% 50%, rgba(45, 212, 191, 0.24) 0%, rgba(45, 212, 191, 0.09) 40%, rgba(45, 212, 191, 0.02) 70%, rgba(45, 212, 191, 0) 100%), radial-gradient(ellipse 34% 32% at 60% 64%, rgba(251, 146, 60, 0.22) 0%, rgba(251, 146, 60, 0.08) 38%, rgba(251, 146, 60, 0.015) 68%, rgba(251, 146, 60, 0) 100%)",
+                  }}
+                  className="absolute -inset-x-10 -inset-y-10 sm:-inset-x-36 sm:-inset-y-24 z-0 pointer-events-none"
+                />
+                <video
+                  ref={mobileVideoRef}
+                  src={webDevMobileScrollVideo}
+                  muted
+                  playsInline
+                  preload="auto"
+                  onLoadedMetadata={(e) => {
+                    if (!hasPlayedMobileRef.current) {
+                      e.currentTarget.currentTime = 0.001;
+                    }
+                  }}
+                  aria-label="WICKGEN Responsive Mobile Website Scroll Showcase"
+                  className="w-full h-auto aspect-[888/1774] object-contain select-none relative z-10 pointer-events-none"
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(15,23,42,0.18) 0%, transparent 70%)",
+                  }}
+                  className="w-[72%] h-4 -mt-1 relative z-10 pointer-events-none"
+                />
+              </div>
+            </motion.div>
+
+            {/* Right: Editorial Heading & Copy */}
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 order-1 lg:order-2 text-center lg:text-left space-y-4 max-w-xl mx-auto lg:mx-0"
+            >
+              <p className="text-xs sm:text-[13px] font-semibold tracking-[0.16em] uppercase text-[#6e6e73]">
+                Mobile Experience
+              </p>
+              <h2 className="text-[clamp(1.85rem,1.1rem+2.8vw,3.375rem)] font-bold tracking-[-0.04em] text-[#1d1d1f] font-display leading-[1.06]">
+                Built for every hand.{" "}
+                <span className="text-[#86868b]">Smooth on every touch.</span>
+              </h2>
+              <p className="text-[#6e6e73] text-base sm:text-lg leading-relaxed">
+                Your website should feel just as effortless on a phone as it
+                does on a desktop. We design mobile-ready responsive websites
+                with crisp readability, intuitive touch navigation, and fast
+                modern web technologies that shine on every mobile screen.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Cardless 3-Column Mobile Editorial Pillars */}
+          <div className="mt-12 sm:mt-16 lg:mt-20 pt-10 sm:pt-12 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 lg:gap-12">
+            {mobileHighlights.map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{
+                    duration: 0.65,
+                    delay: i * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="space-y-3"
+                >
+                  <Icon className="w-6 h-6 text-[#1d1d1f]" strokeWidth={1.75} />
+                  <h3 className="text-lg sm:text-xl font-bold text-[#1d1d1f] tracking-[-0.02em] font-display">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#6e6e73] text-sm sm:text-[15px] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 4: TABLET & IPAD RESPONSIVE EXPERIENCE (LEFT CONTENT, RIGHT MOCKUP)
+          ========================================================================= */}
+      <section className="w-full bg-[#f5f5f7] py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12 overflow-x-clip">
+        <div className="w-full max-w-[1380px] mx-auto">
+          {/* Split Showcase: Left Heading & Content, Right iPad Mockup */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-10 xl:gap-14">
+            {/* Left: Editorial Heading & Copy */}
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 text-center lg:text-left space-y-4 max-w-xl mx-auto lg:mx-0"
+            >
+              <p className="text-xs sm:text-[13px] font-semibold tracking-[0.16em] uppercase text-[#6e6e73]">
+                iPad &amp; Tablet Experience
+              </p>
+              <h2 className="text-[clamp(1.85rem,1.1rem+2.8vw,3.375rem)] font-bold tracking-[-0.04em] text-[#1d1d1f] font-display leading-[1.06]">
+                Made for the canvas.{" "}
+                <span className="text-[#86868b]">
+                  Balanced in every orientation.
+                </span>
+              </h2>
+              <p className="text-[#6e6e73] text-base sm:text-lg leading-relaxed">
+                Tablet screens deserve more than a stretched mobile site. We
+                craft responsive iPad and tablet experiences that combine the
+                clarity of desktop layouts with effortless touch interactivity
+                and modern web precision.
+              </p>
+            </motion.div>
+
+            {/* Right: Frameless Transparent iPad Scroll Transition */}
+            <motion.div
+              initial={{ opacity: 0, x: 32, scale: 0.96 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 w-full flex flex-col items-center justify-center relative"
+            >
+              <div className="relative w-full max-w-[285px] sm:max-w-[380px] lg:max-w-[420px] flex flex-col items-center">
+                {/* Apple-Style Translucent Multi-Tone Ambient Gradient Behind iPad (Zero-Edge Seamless Radial Bloom) */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 34% 32% at 38% 38%, rgba(251, 146, 60, 0.25) 0%, rgba(251, 146, 60, 0.09) 38%, rgba(251, 146, 60, 0.015) 68%, rgba(251, 146, 60, 0) 100%), radial-gradient(ellipse 38% 36% at 50% 50%, rgba(244, 114, 182, 0.22) 0%, rgba(244, 114, 182, 0.08) 40%, rgba(244, 114, 182, 0.015) 70%, rgba(244, 114, 182, 0) 100%), radial-gradient(ellipse 34% 32% at 62% 62%, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0.09) 38%, rgba(99, 102, 241, 0.015) 68%, rgba(99, 102, 241, 0) 100%)",
+                  }}
+                  className="absolute -inset-x-10 -inset-y-10 sm:-inset-x-32 sm:-inset-y-24 z-0 pointer-events-none"
+                />
+                <video
+                  ref={ipadVideoRef}
+                  src={webDevIpadScrollVideo}
+                  muted
+                  playsInline
+                  preload="auto"
+                  onLoadedMetadata={(e) => {
+                    if (!hasPlayedIpadRef.current) {
+                      e.currentTarget.currentTime = 0.001;
+                    }
+                  }}
+                  aria-label="WICKGEN Responsive iPad Website Scroll Showcase"
+                  className="w-full h-auto aspect-[3/4] object-contain select-none relative z-10 pointer-events-none"
+                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(15,23,42,0.16) 0%, transparent 70%)",
+                  }}
+                  className="w-[74%] h-4 -mt-1 relative z-10 pointer-events-none"
+                />
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Cardless 3-Column Tablet Editorial Pillars */}
+          <div className="mt-12 sm:mt-16 lg:mt-20 pt-10 sm:pt-12 border-t border-slate-300/60 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 lg:gap-12">
+            {tabletHighlights.map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{
+                    duration: 0.65,
+                    delay: i * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="space-y-3"
+                >
+                  <Icon className="w-6 h-6 text-[#1d1d1f]" strokeWidth={1.75} />
+                  <h3 className="text-lg sm:text-xl font-bold text-[#1d1d1f] tracking-[-0.02em] font-display">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#6e6e73] text-sm sm:text-[15px] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 5: CENTERED CARDLESS APPLE CTA
+          ========================================================================= */}
+      <section className="w-full bg-white py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12">
+        <div className="w-full max-w-[1200px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center flex flex-col items-center gap-7"
+          >
+            <div className="max-w-2xl space-y-4">
+              <h3 className="text-[clamp(1.85rem,1.2rem+2.5vw,3rem)] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.08]">
+                Ready to build your modern website?
+              </h3>
+              <p className="text-[#6e6e73] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto">
+                Partner with WICKGEN to design and deliver a fast, responsive
+                website crafted for every screen.
+              </p>
+            </div>
+
+            <Link to="/contact">
+              <button className="px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group cursor-pointer">
+                <span>LET&apos;S BUILD</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 }

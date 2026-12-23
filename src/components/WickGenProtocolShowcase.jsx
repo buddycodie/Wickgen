@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 
 import wickyPushVideo from "../assets/wicky_push_turn.webm";
@@ -96,42 +96,111 @@ function ProtocolSlide({
   // Protocols 02 & 03: "center-pop" -> "details"
   const [phase, setPhase] = useState(isFirst ? "heading-left" : "center-pop");
   const [isPopupVideoActive, setIsPopupVideoActive] = useState(false);
+  const [metrics, setMetrics] = useState({
+    headingWidth: 160,
+    headingHeight: 44,
+    detailsHeight: 176,
+  });
 
   const videoRef = useRef(null);
   const popupVideoRef = useRef(null);
   const headingPushRef = useRef(null);
   const videoPushRef = useRef(null);
+  const detailsRef = useRef(null);
 
+  // Phones & portrait tablets (< 900px) keep the authentic Protocol 01 push-into-center animation
+  // and glide/display WICKY cleanly centered beneath the text details with zero overlap or clipping.
+  // Desktop, MacBook Air, & landscape iPads (>= 900px) preserve the full side-by-side WICKY choreography.
+  const isStacked = stageWidth < 900;
   const isCompact = stageWidth < 640;
-  const isMedium = stageWidth >= 640 && stageWidth < 1024;
+  const isMedium = stageWidth >= 900 && stageWidth < 1180;
 
-  // Responsive Protocol 01 push video width & travel geometry (zero clipping on every breakpoint)
-  const videoWidth = isCompact ? 196 : isMedium ? 310 : 440;
-  const videoSlide = isCompact ? 12 : isMedium ? 26 : 36;
+  // Responsive Protocol 01 push video width & travel geometry (keeps single-line heading unclipped down to 320px)
+  const videoWidth = isCompact
+    ? Math.max(150, Math.min(200, Math.round(stageWidth * 0.48)))
+    : isStacked
+      ? Math.min(285, Math.round(stageWidth * 0.4))
+      : isMedium
+        ? Math.min(350, Math.round(stageWidth * 0.34))
+        : 440;
+  const videoHeight = Math.round((videoWidth * 9) / 16);
+  const videoSlide = isCompact ? 8 : isStacked ? 18 : isMedium ? 24 : 36;
   const handTravel = Math.round(videoWidth * VIDEO_HAND_TRAVEL_RATIO);
   const totalPush = handTravel + videoSlide;
 
-  // Responsive Protocol 02 popup-and-scan WICKY geometry (right side, character occupies 29.7%..70.0% of frame)
-  const scanVideoWidth = isCompact
-    ? 225
-    : isMedium
-      ? 370
-      : Math.min(580, Math.round(stageWidth * 0.49));
-  const scanLeftFromCenter = Math.min(
-    Math.round(stageWidth * 0.495 - scanVideoWidth * 0.7),
-    isCompact ? 42 : isMedium ? 108 : 180
+  // Stacked mobile/portrait-tablet resting coordinates for Protocol 01 WICKY (glides dead-center beneath description)
+  // After pushing and turning to face the viewer, WICKY's smiling body center sits at ~55% of the 16:9 frame width.
+  const stackedWickyScale = isCompact ? 1.56 : 1.26;
+  const stackedWickyRestX = Math.round(
+    metrics.headingWidth / 2 + videoWidth * 0.315
+  );
+  const stackedWickyRestY = Math.round(
+    metrics.headingHeight / 2 +
+      12 +
+      metrics.detailsHeight +
+      (videoHeight * stackedWickyScale) * 0.42 +
+      16
   );
 
-  // Responsive Protocol 03 delivery WICKY geometry (left side, solid body 35.6%..64.4%, speed lines 26.7%..73.4%)
-  const deliveryVideoWidth = isCompact
-    ? 205
-    : isMedium
-      ? 340
-      : Math.min(516, Math.round(stageWidth * 0.44));
-  const deliveryRightFromCenter = Math.min(
-    Math.round(stageWidth * 0.495 - deliveryVideoWidth * 0.734),
-    isCompact ? 46 : isMedium ? 115 : 204
+  // Responsive Protocol 02 & 03 WICKY geometry
+  const stackedPopupWidth = Math.min(
+    390,
+    Math.round(stageWidth * (isCompact ? 0.94 : 0.62))
   );
+  const scanVideoWidth = isStacked
+    ? stackedPopupWidth
+    : isMedium
+      ? Math.min(410, Math.round(stageWidth * 0.42))
+      : Math.min(580, Math.round(stageWidth * 0.48));
+  const scanLeftFromCenter = isStacked
+    ? 0
+    : Math.min(
+        Math.round(stageWidth * 0.495 - scanVideoWidth * 0.7),
+        isMedium ? 148 : 185
+      );
+
+  const deliveryVideoWidth = isStacked
+    ? stackedPopupWidth
+    : isMedium
+      ? Math.min(370, Math.round(stageWidth * 0.38))
+      : Math.min(516, Math.round(stageWidth * 0.43));
+  const deliveryRightFromCenter = isStacked
+    ? 0
+    : Math.min(
+        Math.round(stageWidth * 0.495 - deliveryVideoWidth * 0.734),
+        isMedium ? 156 : 204
+      );
+
+  // Measure heading & details dimensions live so mobile WICKY glide never overlaps text at any width/font scale
+  useEffect(() => {
+    const headingEl = headingPushRef.current;
+    const detailsEl = detailsRef.current;
+    if (!headingEl && !detailsEl) return;
+
+    const measure = () => {
+      const nextHeadingW = headingEl?.offsetWidth || 160;
+      const nextHeadingH = headingEl?.offsetHeight || 44;
+      const nextDetailsH = detailsEl?.offsetHeight || 176;
+      setMetrics((prev) =>
+        prev.headingWidth === nextHeadingW &&
+        prev.headingHeight === nextHeadingH &&
+        prev.detailsHeight === nextDetailsH
+          ? prev
+          : {
+              headingWidth: nextHeadingW,
+              headingHeight: nextHeadingH,
+              detailsHeight: nextDetailsH,
+            }
+      );
+    };
+
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    if (headingEl) ro.observe(headingEl);
+    if (detailsEl) ro.observe(detailsEl);
+    return () => ro.disconnect();
+  }, [stageWidth, protocol.id]);
 
   // Keep latest geometry in a ref for the 60fps video sync loop without restarting playback on resize
   const geomRef = useRef({ videoSlide, totalPush });
@@ -174,22 +243,27 @@ function ProtocolSlide({
       onReadyToAdvance(slideKey, 0);
     };
 
+    const tryPlayPopup = () => {
+      if (!video || isPaused || !hasStarted) return;
+      video.muted = true;
+      video.playsInline = true;
+      try {
+        if (video.currentTime >= POPUP_DISAPPEAR_SYNC_S) {
+          video.currentTime = 0;
+        }
+      } catch {
+        // Ignore seek errors before metadata is loaded
+      }
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    };
+
     const startTimer = window.setTimeout(() => {
       hasStarted = true;
       setIsPopupVideoActive(true);
-      if (video && !isPaused) {
-        try {
-          if (video.currentTime >= POPUP_DISAPPEAR_SYNC_S) {
-            video.currentTime = 0;
-          }
-        } catch {
-          // Ignore seek errors before metadata is loaded
-        }
-        const playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {});
-        }
-      }
+      tryPlayPopup();
     }, 40);
 
     const watch = () => {
@@ -206,8 +280,14 @@ function ProtocolSlide({
     const handleEnded = () => {
       if (!isPaused) triggerDisappearTogether();
     };
+    const handleCanPlay = () => {
+      if (hasStarted && !isPaused && video && video.paused && !video.ended) {
+        tryPlayPopup();
+      }
+    };
     if (video) {
       video.addEventListener("ended", handleEnded);
+      video.addEventListener("canplay", handleCanPlay);
     }
 
     // Failsafe if browser throttles video playback while unpaused
@@ -221,25 +301,29 @@ function ProtocolSlide({
       if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
       if (video) {
         video.removeEventListener("ended", handleEnded);
+        video.removeEventListener("canplay", handleCanPlay);
       }
     };
   }, [hasPopupVideo, phase, isPaused, slideKey, onReadyToAdvance]);
 
-  // Keep Protocol 02 & 03 WICKY videos cleanly paused/resumed when the user toggles Pause/Play
+  // Keep Protocol 01, 02 & 03 WICKY videos cleanly paused/resumed when the user toggles Pause/Play
   useEffect(() => {
-    if (!hasPopupVideo || !isPopupVideoActive) return;
-    const video = popupVideoRef.current;
+    const video = hasPopupVideo ? popupVideoRef.current : videoRef.current;
     if (!video) return;
+    if (hasPopupVideo && !isPopupVideoActive) return;
+    if (!hasPopupVideo && phase === "heading-left") return;
 
     if (isPaused) {
       video.pause();
     } else if (video.paused && !video.ended) {
+      video.muted = true;
+      video.playsInline = true;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {});
       }
     }
-  }, [hasPopupVideo, isPopupVideoActive, isPaused]);
+  }, [hasPopupVideo, isPopupVideoActive, phase, isPaused]);
 
   // Frame-locked WICKY video push + turn-to-viewer sync loop for Protocol 01
   useEffect(() => {
@@ -266,16 +350,30 @@ function ProtocolSlide({
     if (phase !== "wicky-push") return;
 
     const video = videoRef.current;
+    const tryPlayPush = () => {
+      if (!video) return;
+      video.muted = true;
+      video.playsInline = true;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    };
     if (video) {
       try {
         video.currentTime = 0;
       } catch {
         // Ignore seek errors before metadata is loaded
       }
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {});
+      tryPlayPush();
+    }
+    const handleCanPlayPush = () => {
+      if (video && video.paused && !video.ended) {
+        tryPlayPush();
       }
+    };
+    if (video) {
+      video.addEventListener("canplay", handleCanPlayPush);
     }
 
     let rafId = 0;
@@ -330,11 +428,14 @@ function ProtocolSlide({
     return () => {
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(fallbackTimer);
+      if (video) {
+        video.removeEventListener("canplay", handleCanPlayPush);
+      }
     };
   }, [isFirst, phase, slideKey, onReadyToAdvance]);
 
   // Vertical center offset while heading is alone before moving up to reveal details
-  const centerStageY = isCompact ? 62 : 76;
+  const centerStageY = isCompact ? 115 : isStacked ? 128 : 76;
   const isDetailsVisible = phase === "details";
   const isWickyVisible =
     isFirst && (phase === "wicky-push" || phase === "details");
@@ -355,7 +456,7 @@ function ProtocolSlide({
       }}
       className="relative z-10 w-full flex flex-col items-center"
     >
-      {/* Stage 1: Protocol Heading (+ WICKY transparent WebM pushing 01 from left to center & turning to face viewer) */}
+      {/* Stage 1: Protocol Heading (+ WICKY transparent WebM pushing 01 from left to center & turning to face viewer on ALL devices) */}
       <motion.div
         initial={{
           opacity: 0,
@@ -371,9 +472,9 @@ function ProtocolSlide({
           duration: 0.68,
           ease: [0.16, 1, 0.3, 1],
         }}
-        className="relative inline-flex items-center justify-center will-change-transform"
+        className="relative inline-flex items-center justify-center max-w-full will-change-transform"
       >
-        {/* WICKY Transparent Push & Turn Video (Anchored to the exact centered left edge of 01 heading) */}
+        {/* WICKY Transparent Push & Turn Video (Single continuous element — pushes heading on mobile & desktop, then rests beside or below details) */}
         {isFirst && (
           <div
             ref={videoPushRef}
@@ -392,18 +493,26 @@ function ProtocolSlide({
               initial={{ scale: 1, x: 0, y: 0 }}
               animate={
                 isDetailsVisible
-                  ? {
-                      scale: isCompact ? 1.16 : isMedium ? 1.24 : 1.34,
-                      x: isCompact ? -8 : isMedium ? -18 : -36,
-                      y: isCompact ? 34 : isMedium ? 54 : 80,
-                    }
+                  ? isStacked
+                    ? {
+                        scale: stackedWickyScale,
+                        x: stackedWickyRestX,
+                        y: stackedWickyRestY,
+                      }
+                    : {
+                        scale: isMedium ? 1.2 : 1.34,
+                        x: isMedium ? -18 : -36,
+                        y: isMedium ? 58 : 80,
+                      }
                   : { scale: 1, x: 0, y: 0 }
               }
               transition={{
                 duration: 0.72,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              style={{ transformOrigin: "78% 26%" }}
+              style={{
+                transformOrigin: isStacked ? "55% 50%" : "78% 26%",
+              }}
               className="w-full will-change-transform"
             >
               <video
@@ -431,7 +540,7 @@ function ProtocolSlide({
             aria-hidden={isDetailsVisible}
             initial={
               isFirst
-                ? { opacity: 0, x: -56, scale: 1 }
+                ? { opacity: 0, x: isCompact ? -16 : -56, scale: 1 }
                 : { opacity: 1, x: 0, scale: 1 }
             }
             animate={
@@ -443,17 +552,17 @@ function ProtocolSlide({
               duration: isDetailsVisible ? 0.44 : 0.62,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="inline-flex items-baseline gap-2.5 sm:gap-3.5 text-center whitespace-nowrap will-change-transform"
+            className="inline-flex items-baseline gap-1.5 sm:gap-3.5 text-center whitespace-nowrap will-change-transform"
           >
             <span
-              className={`font-mono text-lg sm:text-3xl lg:text-[34px] xl:text-[38px] font-extrabold tracking-tight ${protocol.accentText}`}
+              className={`font-mono text-[13.5px] min-[375px]:text-[15px] min-[420px]:text-[17px] sm:text-2xl md:text-[28px] lg:text-[34px] xl:text-[38px] font-extrabold tracking-tight ${protocol.accentText}`}
             >
               {protocol.index}
             </span>
-            <span className="font-mono text-base sm:text-2xl lg:text-[28px] xl:text-[32px] font-light text-slate-300">
+            <span className="font-mono text-xs min-[375px]:text-sm min-[420px]:text-[15px] sm:text-xl md:text-2xl lg:text-[28px] xl:text-[32px] font-light text-slate-300">
               /
             </span>
-            <span className="font-display text-lg sm:text-3xl lg:text-[34px] xl:text-[38px] font-bold tracking-[-0.03em] text-[#1d1d1f] uppercase">
+            <span className="font-display text-[13.5px] min-[375px]:text-[15px] min-[420px]:text-[17px] sm:text-2xl md:text-[28px] lg:text-[34px] xl:text-[38px] font-bold tracking-[-0.03em] text-[#1d1d1f] uppercase">
               {protocol.protocolName}
             </span>
           </motion.div>
@@ -473,7 +582,7 @@ function ProtocolSlide({
             }}
             className="pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap will-change-transform"
           >
-            <span className="inline-flex items-baseline gap-2 font-mono text-xs sm:text-[13px] lg:text-sm font-normal tracking-[0.18em] uppercase text-[#6e6e73]">
+            <span className="inline-flex items-baseline gap-2 font-mono text-[11px] sm:text-[13px] lg:text-sm font-normal tracking-[0.16em] sm:tracking-[0.18em] uppercase text-[#6e6e73]">
               <span className={protocol.accentText}>{protocol.index}</span>
               <span className="text-slate-300">/</span>
               <span>{protocol.protocolName}</span>
@@ -484,6 +593,7 @@ function ProtocolSlide({
 
       {/* Stage 2: Cardless Details Reveal Below the Centered Heading */}
       <motion.div
+        ref={detailsRef}
         initial={{ opacity: 0, y: 28, scale: 0.98 }}
         animate={
           isDetailsVisible
@@ -496,39 +606,45 @@ function ProtocolSlide({
           ease: [0.16, 1, 0.3, 1],
         }}
         aria-hidden={!isDetailsVisible}
-        className="mt-2 sm:mt-3 w-full max-w-3xl mx-auto px-4 text-center flex flex-col items-center will-change-transform"
+        className="mt-2 sm:mt-3 w-full max-w-[560px] xl:max-w-2xl mx-auto px-5 sm:px-4 text-center flex flex-col items-center will-change-transform"
       >
         {/* Bold Editorial Subheadline */}
-        <h5 className="text-2xl sm:text-4xl lg:text-[42px] font-bold text-[#1d1d1f] tracking-[-0.035em] font-display leading-[1.1]">
+        <h5 className="text-[clamp(1.45rem,1.1rem+2vw,2.625rem)] font-bold text-[#1d1d1f] tracking-[-0.035em] font-display leading-[1.12]">
           {protocol.title}
         </h5>
 
         {/* Editorial Description */}
-        <p className="mt-3.5 text-[#515154] text-base sm:text-[17px] lg:text-[19px] leading-[1.6] max-w-2xl font-normal">
+        <p className="mt-3 sm:mt-3.5 text-[#515154] text-[14.5px] sm:text-[17px] lg:text-[19px] leading-[1.6] max-w-xl lg:max-w-2xl font-normal">
           {protocol.desc}
         </p>
       </motion.div>
 
-      {/* Protocols 02 & 03: WICKY Popup Video — Pops up with details and disappears cleanly with them */}
+      {/* Protocols 02 & 03: Single continuous WICKY Popup Video (centered below details on mobile/tablet, side-stage on desktop) */}
       {hasPopupVideo && (
         <div
           aria-hidden="true"
           style={
-            isSecond
+            isStacked
               ? {
-                  width: `${scanVideoWidth}px`,
-                  left: "50%",
-                  marginLeft: `${scanLeftFromCenter}px`,
+                  width: `${isSecond ? scanVideoWidth : deliveryVideoWidth}px`,
                 }
-              : {
-                  width: `${deliveryVideoWidth}px`,
-                  right: "50%",
-                  marginRight: `${deliveryRightFromCenter}px`,
-                }
+              : isSecond
+                ? {
+                    width: `${scanVideoWidth}px`,
+                    left: "50%",
+                    marginLeft: `${scanLeftFromCenter}px`,
+                  }
+                : {
+                    width: `${deliveryVideoWidth}px`,
+                    right: "50%",
+                    marginRight: `${deliveryRightFromCenter}px`,
+                  }
           }
-          className={`pointer-events-none absolute top-1/2 -translate-y-1/2 z-20 transition-opacity duration-200 ${
-            isPopupVideoActive ? "opacity-100" : "opacity-0"
-          }`}
+          className={`pointer-events-none z-20 transition-opacity duration-200 ${
+            isStacked
+              ? "relative -mt-2 sm:mt-0 flex justify-center"
+              : "absolute top-1/2 -translate-y-1/2"
+          } ${isPopupVideoActive ? "opacity-100" : "opacity-0"}`}
         >
           <video
             ref={popupVideoRef}
@@ -552,17 +668,76 @@ export default function WickGenProtocolShowcase() {
     dwellMs: DETAILS_DWELL_MS,
   });
   const [isPaused, setIsPaused] = useState(false);
-  const [stageWidth, setStageWidth] = useState(1120);
+  const [isSectionActive, setIsSectionActive] = useState(false);
+  const [shouldPreload, setShouldPreload] = useState(false);
+  const [stageWidth, setStageWidth] = useState(() =>
+    typeof window !== "undefined" ? Math.min(1304, window.innerWidth) : 1120
+  );
 
   const stageRef = useRef(null);
-  const hasEntered = useInView(stageRef, { amount: 0.25, once: true });
-  const isSectionVisible = useInView(stageRef, { amount: 0.08, once: false });
+  const isSectionActiveRef = useRef(false);
+
+  // Start animations only when the viewer scrolls clearly into THE WICKGEN PROTOCOL section,
+  // keep running while any part stays on screen, and reset cleanly once scrolled completely away.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const preloadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldPreload(true);
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: "500px 0px", threshold: 0 }
+    );
+
+    const enterObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !isSectionActiveRef.current) {
+          isSectionActiveRef.current = true;
+          setIsSectionActive(true);
+          setActiveIndex(0);
+          setAdvanceInfo({ key: null, dwellMs: DETAILS_DWELL_MS });
+          setRunNonce((n) => n + 1);
+        }
+      },
+      { rootMargin: "-30px 0px -30px 0px", threshold: 0.35 }
+    );
+
+    const leaveObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting && isSectionActiveRef.current) {
+          isSectionActiveRef.current = false;
+          setIsSectionActive(false);
+        }
+      },
+      { threshold: 0.01 }
+    );
+
+    preloadObserver.observe(el);
+    enterObserver.observe(el);
+    leaveObserver.observe(el);
+
+    return () => {
+      preloadObserver.disconnect();
+      enterObserver.disconnect();
+      leaveObserver.disconnect();
+    };
+  }, []);
 
   // Track stage width cleanly for responsive video sizing & push travel
   useEffect(() => {
     const el = stageRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
+    if (!el) return;
 
+    const initialWidth = el.getBoundingClientRect().width;
+    if (initialWidth) {
+      setStageWidth((prev) => (prev === initialWidth ? prev : initialWidth));
+    }
+
+    if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver((entries) => {
       const width = entries[0]?.contentRect?.width;
       if (width) {
@@ -577,14 +752,14 @@ export default function WickGenProtocolShowcase() {
   const slideKey = `${current.id}-${runNonce}`;
 
   // Keep latest visibility/pause/slideKey in refs so handleReadyToAdvance stays referentially stable
-  const runtimeRef = useRef({ isPaused, isSectionVisible, slideKey });
+  const runtimeRef = useRef({ isPaused, isSectionActive, slideKey });
   useEffect(() => {
-    runtimeRef.current = { isPaused, isSectionVisible, slideKey };
-  }, [isPaused, isSectionVisible, slideKey]);
+    runtimeRef.current = { isPaused, isSectionActive, slideKey };
+  }, [isPaused, isSectionActive, slideKey]);
 
-  // Warm browser cache for all three WICKY WebM videos once the showcase enters view
+  // Warm browser cache for all three WICKY WebM videos as the viewer approaches the section
   useEffect(() => {
-    if (!hasEntered) return;
+    if (!shouldPreload) return;
     const links = [wickyPushVideo, wickyScanVideo, wickyDeliveryVideo].map(
       (href) => {
         const link = document.createElement("link");
@@ -598,29 +773,27 @@ export default function WickGenProtocolShowcase() {
     return () => {
       links.forEach((link) => link.remove());
     };
-  }, [hasEntered]);
+  }, [shouldPreload]);
 
   const handleReadyToAdvance = useCallback((readyKey, dwellMs) => {
-    const { isPaused: paused, isSectionVisible: visible, slideKey: activeKey } =
-      runtimeRef.current;
+    const {
+      isPaused: paused,
+      isSectionActive: active,
+      slideKey: activeKey,
+    } = runtimeRef.current;
     if (readyKey !== activeKey) return;
 
-    // Immediate synchronized transition (Protocol 02 WICKY disappearing directly into Protocol 03)
-    if (dwellMs === 0 && !paused && visible) {
+    // Immediate synchronized transition (Protocol 02 / 03 WICKY disappearing directly into next protocol)
+    if (dwellMs === 0 && !paused && active) {
       setActiveIndex((prev) => (prev + 1) % PROTOCOLS.length);
       return;
     }
     setAdvanceInfo({ key: readyKey, dwellMs });
   }, []);
 
-  // Auto-advance to the next protocol after dwelling on details (or after Protocol 02 completes its binocular scan)
+  // Auto-advance to the next protocol after dwelling on details (only while section is active & unpaused)
   useEffect(() => {
-    if (
-      !hasEntered ||
-      !isSectionVisible ||
-      isPaused ||
-      advanceInfo.key !== slideKey
-    ) {
+    if (!isSectionActive || isPaused || advanceInfo.key !== slideKey) {
       return;
     }
 
@@ -629,9 +802,11 @@ export default function WickGenProtocolShowcase() {
     }, advanceInfo.dwellMs);
 
     return () => window.clearTimeout(advanceTimer);
-  }, [hasEntered, isSectionVisible, isPaused, advanceInfo, slideKey]);
+  }, [isSectionActive, isPaused, advanceInfo, slideKey]);
 
   const selectProtocol = (idx) => {
+    isSectionActiveRef.current = true;
+    setIsSectionActive(true);
     setActiveIndex(idx);
     setRunNonce((n) => n + 1);
   };
@@ -642,10 +817,10 @@ export default function WickGenProtocolShowcase() {
       role="region"
       aria-roledescription="carousel"
       aria-label="The WickGen Protocol Sequence"
-      className="relative w-full mt-8 sm:mt-12 select-none [contain:layout_style]"
+      className="relative -mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full mt-8 sm:mt-12 select-none [contain:layout_style]"
     >
-      {/* Cardless Full-Width Kinetic Stage — Fixed Minimum Height for Zero Layout Shift */}
-      <div className="relative w-full overflow-x-clip min-h-[310px] sm:min-h-[325px] lg:min-h-[340px] pt-8 sm:pt-12 pb-8 flex flex-col items-center justify-start">
+      {/* Cardless Full-Width Kinetic Stage — Responsive Minimum Height for Zero Layout Shift */}
+      <div className="relative w-full overflow-x-clip min-h-[430px] sm:min-h-[465px] lg:min-h-[340px] pt-6 sm:pt-10 lg:pt-12 pb-6 sm:pb-8 flex flex-col items-center justify-start">
         {/* Zero-Cost Pure CSS Radial Ambient Sheen */}
         <div
           aria-hidden="true"
@@ -654,7 +829,7 @@ export default function WickGenProtocolShowcase() {
         />
 
         <AnimatePresence mode="wait">
-          {hasEntered && (
+          {isSectionActive && (
             <ProtocolSlide
               key={slideKey}
               protocol={current}
@@ -669,10 +844,10 @@ export default function WickGenProtocolShowcase() {
       </div>
 
       {/* Minimal Interactive Protocol Switcher + Pause/Play Control */}
-      <div className="mt-2 flex items-center justify-center gap-2.5 px-4">
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 px-3 sm:px-4">
         <nav
           aria-label="Choose a WickGen Protocol"
-          className="inline-flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#f5f5f7] border border-slate-200/90 shadow-[0_8px_24px_rgba(15,23,42,0.06)]"
+          className="inline-flex flex-wrap items-center justify-center max-w-full gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#f5f5f7] border border-slate-200/90 shadow-[0_8px_24px_rgba(15,23,42,0.06)]"
         >
           {PROTOCOLS.map((protocol, idx) => {
             const isActive = idx === activeIndex;
@@ -683,7 +858,7 @@ export default function WickGenProtocolShowcase() {
                 onClick={() => selectProtocol(idx)}
                 aria-current={isActive ? "true" : undefined}
                 aria-label={`Show ${protocol.protocolName}`}
-                className={`touch-manipulation min-h-[36px] px-3 sm:px-4 py-1.5 rounded-full inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                className={`touch-manipulation min-h-[40px] sm:min-h-[36px] px-2.5 sm:px-4 py-1.5 rounded-full inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
                   isActive
                     ? "bg-[#1d1d1f] text-white shadow-[0_4px_14px_rgba(15,23,42,0.2)]"
                     : "text-slate-600 hover:text-[#1d1d1f] hover:bg-black/[0.04]"
