@@ -43,11 +43,12 @@ export function observeShowcaseVideo(videoEl, playedRef) {
   videoEl.setAttribute("webkit-playsinline", "");
 
   let isInView = false;
-  let shouldRestart = true;
+  let shouldRestart = false;
   let hasRequestedLoad = false;
+  let playAttemptInFlight = false;
 
   const attemptPlay = () => {
-    if (!isInView || playedRef.current) return;
+    if (!isInView || playedRef.current || playAttemptInFlight) return;
 
     if (videoEl.readyState === 0) {
       if (!hasRequestedLoad) {
@@ -66,16 +67,20 @@ export function observeShowcaseVideo(videoEl, playedRef) {
       }
     }
 
+    playAttemptInFlight = true;
     const playPromise = videoEl.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(() => {
+          playAttemptInFlight = false;
           playedRef.current = true;
         })
         .catch(() => {
-          // Will retry automatically on canplay / loadeddata / next intersection
+          playAttemptInFlight = false;
+          // Will retry on canplay / next touch gesture / next intersection
         });
     } else {
+      playAttemptInFlight = false;
       playedRef.current = true;
     }
   };
@@ -83,18 +88,21 @@ export function observeShowcaseVideo(videoEl, playedRef) {
   const handleReady = () => {
     if (isInView && !playedRef.current) {
       attemptPlay();
-    } else if (!isInView && !playedRef.current && videoEl.readyState >= 1 && videoEl.currentTime === 0) {
-      try {
-        videoEl.currentTime = 0.001;
-      } catch {
-        // Safe to ignore
-      }
+    }
+  };
+
+  // Fallback for strict iOS Safari / Low Power Mode: retry playback on next user touch
+  const handleUserGesture = () => {
+    if (isInView && !playedRef.current && videoEl.paused) {
+      attemptPlay();
     }
   };
 
   videoEl.addEventListener("loadedmetadata", handleReady);
   videoEl.addEventListener("loadeddata", handleReady);
   videoEl.addEventListener("canplay", handleReady);
+  window.addEventListener("touchstart", handleUserGesture, { passive: true });
+  window.addEventListener("click", handleUserGesture, { passive: true });
 
   // Pre-buffer shortly before the section enters the viewport
   const preloadObserver = new IntersectionObserver(
@@ -104,30 +112,24 @@ export function observeShowcaseVideo(videoEl, playedRef) {
         videoEl.load();
       }
     },
-    { rootMargin: "320px 0px", threshold: 0 }
+    { rootMargin: "450px 0px", threshold: 0 }
   );
 
   // Trigger playback when entering view; rewind cleanly when leaving
   const playObserver = new IntersectionObserver(
     ([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
         isInView = true;
         attemptPlay();
       } else if (!entry.isIntersecting) {
         isInView = false;
         playedRef.current = false;
+        playAttemptInFlight = false;
         shouldRestart = true;
         videoEl.pause();
-        if (videoEl.readyState >= 1) {
-          try {
-            videoEl.currentTime = 0.001;
-          } catch {
-            // Safe to ignore
-          }
-        }
       }
     },
-    { threshold: [0, 0.2] }
+    { threshold: [0, 0.15] }
   );
 
   preloadObserver.observe(videoEl);
@@ -139,5 +141,7 @@ export function observeShowcaseVideo(videoEl, playedRef) {
     videoEl.removeEventListener("loadedmetadata", handleReady);
     videoEl.removeEventListener("loadeddata", handleReady);
     videoEl.removeEventListener("canplay", handleReady);
+    window.removeEventListener("touchstart", handleUserGesture);
+    window.removeEventListener("click", handleUserGesture);
   };
 }

@@ -325,12 +325,7 @@ export default function WebDev() {
                   src={webDevLaptopScrollVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedLaptopRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Responsive Laptop Website Scroll Showcase"
                   className="w-full h-auto aspect-[3/2] object-contain select-none relative z-10 pointer-events-none"
                 />
@@ -407,12 +402,7 @@ export default function WebDev() {
                   src={webDevMobileScrollVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedMobileRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Responsive Mobile Website Scroll Showcase"
                   className="w-full h-auto aspect-[888/1774] object-contain select-none relative z-10 pointer-events-none"
                 />
@@ -537,12 +527,7 @@ export default function WebDev() {
                   src={webDevIpadScrollVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedIpadRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Responsive iPad Website Scroll Showcase"
                   className="w-full h-auto aspect-[3/4] object-contain select-none relative z-10 pointer-events-none"
                 />

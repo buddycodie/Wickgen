@@ -262,12 +262,7 @@ export default function MobileDev() {
                   src={mobileIosScrollVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedIosRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN iOS Travel App Scroll Showcase"
                   className="w-full h-auto aspect-[594/1140] object-contain select-none relative z-10 pointer-events-none"
                 />
@@ -343,12 +338,7 @@ export default function MobileDev() {
                   src={mobileAndroidScrollVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedAndroidRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Android Shopping App Scroll Showcase"
                   className="w-full h-auto aspect-[588/1140] object-contain select-none relative z-10 pointer-events-none"
                 />
@@ -474,12 +464,7 @@ export default function MobileDev() {
                   src={mobileUnifiedScrollVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedUnifiedRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Unified iOS and Android Food Delivery App Scroll Showcase"
                   className="w-full h-auto aspect-[1216/1172] object-contain select-none relative z-10 pointer-events-none"
                 />

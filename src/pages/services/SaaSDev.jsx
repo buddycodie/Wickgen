@@ -234,12 +234,7 @@ export default function SaaSDev() {
                   src={saasMultiTenantVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedWorkspaceRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Multi-Tenant Workspaces Showcase"
                   className="w-full h-auto aspect-[3/2] object-contain select-none relative z-10 pointer-events-none"
                 />
@@ -315,12 +310,7 @@ export default function SaaSDev() {
                   src={saasSubscriptionsVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedBillingRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Subscriptions and Billing Showcase"
                   className="w-full h-auto aspect-[3/2] object-contain select-none relative z-10 pointer-events-none"
                 />
@@ -440,12 +430,7 @@ export default function SaaSDev() {
                   src={saasCloudScaleVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedCloudScaleRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Global Cloud Scale and Reliability Showcase"
                   className="w-full h-auto aspect-[3/2] object-contain select-none relative z-10 pointer-events-none"
                 />

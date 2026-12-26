@@ -235,12 +235,7 @@ export default function AdminDash() {
                   src={adminLiveDashboardVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedLiveDashRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Live Operations Dashboard Showcase"
                   className="w-full h-auto aspect-[1672/942] object-contain select-none relative z-10 pointer-events-none"
                 />
@@ -316,12 +311,7 @@ export default function AdminDash() {
                   src={adminWorkflowControlVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedWorkflowRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Smart Workflows and Team Control Showcase"
                   className="w-full h-auto aspect-[1672/942] object-contain select-none relative z-10 pointer-events-none"
                 />
@@ -443,12 +433,7 @@ export default function AdminDash() {
                   src={adminMultiDeviceSyncVideo}
                   muted
                   playsInline
-                  preload="metadata"
-                  onLoadedMetadata={(e) => {
-                    if (!hasPlayedMultiDeviceRef.current) {
-                      e.currentTarget.currentTime = 0.001;
-                    }
-                  }}
+                  preload="auto" style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                   aria-label="WICKGEN Multi-Device Business Sync Showcase"
                   className="w-full h-auto aspect-[1920/1000] object-contain select-none relative z-10 pointer-events-none"
                 />
