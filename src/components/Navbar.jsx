@@ -186,7 +186,7 @@ export default function Navbar() {
             closeServicesNow();
           }
         }}
-        className="fixed top-0 left-0 w-full z-[70] transform-gpu"
+        className="fixed top-0 left-0 w-full z-[70]"
       >
         {/* Top Global Navigation Row (Keeps Exact Navbar Color & Transparency Only on Top Bar) */}
         <div
