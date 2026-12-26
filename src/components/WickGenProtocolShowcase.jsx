@@ -546,6 +546,7 @@ function ProtocolSlide({
                 muted
                 playsInline
                 preload="metadata"
+                style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
                 className="w-full h-auto block"
               />
             </motion.div>
@@ -677,6 +678,7 @@ function ProtocolSlide({
             muted
             playsInline
             preload="metadata"
+            style={{ clipPath: "inset(1px)", outline: "none", border: 0 }}
             className="w-full h-auto block"
           />
         </div>
