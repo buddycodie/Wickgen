@@ -9,6 +9,7 @@ import {
 
 import cosmicBg from "../assets/impact_cosmic.webp";
 import wickyMeetImg from "../assets/wicky_meet.webp";
+import wickyCtaImg from "../assets/wicky_cta.webp";
 import meetWickyLogo from "../assets/meet_wicky_logo_2x.webp";
 import webDevBanner from "../assets/web_dev_banner.webp";
 import mobileDevBanner from "../assets/mobile_dev_banner.webp";
@@ -117,8 +118,9 @@ export default function Home() {
             {/* Tactile Apple Keynote Action Button */}
             <div className="flex flex-wrap items-center gap-4 mt-8 sm:mt-11">
               <Link to="/about">
-                <button className="glass-pill min-h-[44px] px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[-0.01em] text-white hover:bg-white/15 active:scale-95 transition-all duration-300 cursor-pointer">
-                  Discover WickGen
+                <button className="glass-pill min-h-[44px] px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-[-0.01em] text-white hover:bg-white/15 active:scale-95 transition-all duration-300 cursor-pointer inline-flex items-center gap-2 group">
+                  <span>Discover</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </button>
               </Link>
             </div>
@@ -193,8 +195,8 @@ export default function Home() {
       {/* =========================================================================
           SECTION 3: MEET WICKY AI COMPANION (FRAMELESS WHITE STUDIO)
           ========================================================================= */}
-      <section className="relative z-30 py-16 sm:py-24 lg:py-32 px-5 sm:px-6 md:px-8 lg:px-12 overflow-x-clip bg-white text-[#1d1d1f] border-t border-slate-200/70 [contain:layout_paint]">
-        <div className="w-full max-w-[1400px] mx-auto relative z-10">
+      <section className="relative z-30 py-16 sm:py-24 lg:py-24 xl:py-28 px-5 sm:px-8 md:px-10 lg:px-12 overflow-x-clip bg-white text-[#1d1d1f] border-t border-slate-200/70 [contain:layout_paint]">
+        <div className="w-full max-w-[1100px] xl:max-w-[1180px] 2xl:max-w-[1280px] mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -203,11 +205,11 @@ export default function Home() {
             className="relative w-full"
           >
             {/* Content Grid: Left Column, Middle Editorial, Right 3D WICKY */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr] gap-10 lg:gap-10 xl:gap-12 items-center relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.08fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.12fr)] gap-10 lg:gap-8 xl:gap-12 items-center relative z-10">
               {/* Left Column: Heading + Frameless Feature List */}
-              <div className="flex flex-col space-y-6">
+              <div className="flex flex-col space-y-6 lg:max-w-[330px] lg:justify-self-center">
                 {/* Heading Block: Exact Brand Typography & Logotype from Design */}
-                <div className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[350px]">
+                <div className="w-full max-w-[270px] sm:max-w-[300px] lg:max-w-[310px] xl:max-w-[330px]">
                   <img
                     src={meetWickyLogo}
                     alt="MEET WICKY. YOUR AI COMPANION."
@@ -283,7 +285,7 @@ export default function Home() {
               </div>
 
               {/* Middle Column: Editorial Copy & Slogan */}
-              <div className="flex flex-col justify-center space-y-4 sm:space-y-5 text-slate-600">
+              <div className="flex flex-col justify-center space-y-4 sm:space-y-5 text-slate-600 lg:max-w-[360px] lg:justify-self-center">
                 <p className="text-slate-900 font-semibold text-sm sm:text-base lg:text-[17px] leading-snug">
                   WICKY is your intelligent AI companion, designed to understand,
                   assist, and simplify the way you work.
@@ -315,7 +317,7 @@ export default function Home() {
                     alt="WICKY 3D AI Mascot Companion"
                     loading="lazy"
                     decoding="async"
-                    className="w-[260px] sm:w-[360px] md:w-[420px] lg:w-[490px] xl:w-[550px] max-w-full h-auto object-contain transition-transform duration-500 hover:scale-105"
+                    className="w-[260px] sm:w-[350px] md:w-[400px] lg:w-[410px] xl:w-[465px] 2xl:w-[520px] max-w-full h-auto object-contain transition-transform duration-500 hover:scale-105"
                   />
                 </div>
                 <div
@@ -472,7 +474,7 @@ export default function Home() {
           </div>
 
           {/* THE WICKGEN PROTOCOL — Cardless Kinetic Stage */}
-          <div className="space-y-6 mt-16 sm:mt-24 pt-14 sm:pt-20 border-t border-slate-200/80">
+          <div className="space-y-4 sm:space-y-5 mt-16 sm:mt-24 pt-14 sm:pt-16 lg:pt-18 border-t border-slate-200/80">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -491,32 +493,59 @@ export default function Home() {
             <WickGenProtocolShowcase />
           </div>
 
-          {/* THE NEXT DIGITAL FRONTIER Finale CTA (Centered Cardless Editorial Band) */}
+          {/* THE NEXT DIGITAL FRONTIER Finale CTA (Cardless Editorial Band + WICKY Companion) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-16 sm:mt-24 pt-14 sm:pt-20 border-t border-slate-200/80 text-[#1d1d1f] w-full flex flex-col items-center text-center gap-7 sm:gap-8"
+            className="mt-16 sm:mt-24 pt-14 sm:pt-20 border-t border-slate-200/80 text-[#1d1d1f] w-full"
           >
-            <div className="max-w-2xl mx-auto space-y-4 flex flex-col items-center text-center">
-              <h3 className="text-[clamp(1.85rem,1.2rem+2.5vw,3rem)] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.08]">
-                The next era starts with what we build today.
-              </h3>
-              <p className="text-[#6e6e73] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto">
-                Your vision deserves more than ordinary technology. Partner with
-                WICKGEN to create intelligent, scalable, and future-ready digital
-                experiences that redefine what's possible.
-              </p>
-            </div>
+            <div className="w-full max-w-[1060px] xl:max-w-[1140px] mx-auto flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-12 xl:gap-16">
+              {/* Left: Editorial Copy & Button */}
+              <div className="max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left gap-6 sm:gap-7">
+                <div className="space-y-4">
+                  <h3 className="text-[clamp(1.85rem,1.2rem+2.5vw,3rem)] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.08]">
+                    The next era starts with what we build today.
+                  </h3>
+                  <p className="text-[#6e6e73] text-sm sm:text-base md:text-lg leading-relaxed max-w-lg mx-auto lg:mx-0">
+                    Your vision deserves more than ordinary technology. Partner
+                    with WICKGEN to create intelligent, scalable, and
+                    future-ready digital experiences that redefine what&apos;s
+                    possible.
+                  </p>
+                </div>
 
-            <div className="shrink-0 flex flex-wrap items-center justify-center gap-4">
-              <Link to="/contact">
-                <button className="px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group cursor-pointer">
-                  <span>LET'S BUILD</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </button>
-              </Link>
+                <div className="shrink-0 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                  <Link to="/contact">
+                    <button className="px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group cursor-pointer">
+                      <span>LET&apos;S BUILD</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </button>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right: WICKY Gesturing Toward the CTA */}
+              <div className="shrink-0 flex flex-col items-center justify-center relative">
+                <div className="relative z-10 flex items-center justify-center animate-wicky-float">
+                  <img
+                    src={wickyCtaImg}
+                    alt="WICKY inviting you to build with WICKGEN"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-[240px] sm:w-[300px] lg:w-[320px] xl:w-[370px] max-w-full h-auto object-contain select-none"
+                  />
+                </div>
+                <div
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(2,132,199,0.2) 0%, transparent 70%)",
+                  }}
+                  className="w-44 sm:w-56 h-5 -mt-1 pointer-events-none"
+                />
+              </div>
             </div>
           </motion.div>
         </div>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Disallow private or non-indexable paths
+Disallow: /api/
+
+Sitemap: https://wickgen.com/sitemap.xml

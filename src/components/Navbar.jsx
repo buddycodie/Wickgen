@@ -146,12 +146,14 @@ export default function Navbar() {
   const isServiceActive =
     location.pathname.startsWith("/services") &&
     location.pathname !== "/services/fitgencore";
-  const isLightHeroRoute =
-    location.pathname === "/services/web-development" ||
-    location.pathname === "/services/mobile-development" ||
-    location.pathname === "/services/admin-dashboards" ||
-    location.pathname === "/services/saas-development" ||
-    location.pathname === "/contact";
+  const isDarkHeroRoute =
+    location.pathname === "/" ||
+    location.pathname === "/about" ||
+    location.pathname === "/careers" ||
+    location.pathname === "/privacy" ||
+    location.pathname === "/fitgencore" ||
+    location.pathname === "/services/fitgencore";
+  const isLightHeroRoute = !isDarkHeroRoute;
 
   return (
     <>
@@ -196,7 +198,7 @@ export default function Navbar() {
           }`}
         >
           <div
-            className={`w-full max-w-[1400px] mx-auto pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] sm:px-6 md:px-8 lg:px-12 flex items-center justify-between gap-4 transition-[padding] duration-300 ${
+            className={`w-full max-w-[1400px] md:max-w-[980px] lg:max-w-[1040px] xl:max-w-[1080px] mx-auto pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] sm:px-6 md:px-8 flex items-center justify-between gap-4 transition-[padding] duration-300 ${
               scrolled || servicesOpen || mobileMenuOpen || isLightHeroRoute
                 ? "py-2.5 sm:py-3"
                 : "py-3.5 sm:py-5"
@@ -325,10 +327,10 @@ export default function Navbar() {
                               to={item.path}
                               aria-current={isActive ? "page" : undefined}
                               onClick={closeServicesNow}
-                              className={`block lg:whitespace-nowrap text-[17px] lg:text-[20px] xl:text-[22px] font-semibold tracking-[-0.02em] leading-[1.35] [text-shadow:0_2px_14px_rgba(2,6,23,0.45)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 rounded-sm ${
+                              className={`block lg:whitespace-nowrap text-[17px] lg:text-[20px] xl:text-[22px] tracking-[-0.02em] leading-[1.35] [text-shadow:0_2px_14px_rgba(2,6,23,0.45)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 rounded-sm ${
                                 isActive
-                                  ? "text-blue-300"
-                                  : "text-white/95 hover:text-white"
+                                  ? "font-bold text-white"
+                                  : "font-medium text-white/80 hover:text-white"
                               }`}
                             >
                               {item.name}
@@ -372,12 +374,12 @@ export default function Navbar() {
                     </p>
                     <div className="space-y-3.5 text-[13px] lg:text-[14px] [text-shadow:0_1px_12px_rgba(2,6,23,0.45)]">
                       <a
-                        href="mailto:hello@wickgen.com"
+                        href="mailto:wickgeninfo@gmail.com"
                         onClick={closeServicesNow}
                         className="flex items-center gap-2.5 text-white/90 hover:text-white font-medium transition-colors"
                       >
                         <Mail className="w-4 h-4 text-white/70 shrink-0" />
-                        <span>hello@wickgen.com</span>
+                        <span>wickgeninfo@gmail.com</span>
                       </a>
 
                       <div className="flex items-start gap-2.5">
@@ -418,10 +420,13 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             style={{
+              background: "rgba(15, 23, 42, 0.38)",
+              backdropFilter: "blur(18px) saturate(140%)",
+              WebkitBackdropFilter: "blur(18px) saturate(140%)",
               paddingTop: "calc(5.25rem + env(safe-area-inset-top, 0px))",
               paddingBottom: "calc(2rem + env(safe-area-inset-bottom, 0px))",
             }}
-            className="fixed inset-0 z-[65] md:hidden min-h-[100dvh] bg-slate-950/95 backdrop-blur-2xl flex flex-col justify-between px-6 sm:px-8 overflow-y-auto text-white"
+            className="fixed inset-0 z-[65] md:hidden min-h-[100dvh] flex flex-col justify-between px-6 sm:px-8 overflow-y-auto text-white"
           >
             <div className="flex flex-col gap-2 text-center my-auto w-full max-w-sm mx-auto py-4">
               <div>
@@ -429,7 +434,7 @@ export default function Navbar() {
                   type="button"
                   aria-expanded={mobileServicesOpen}
                   onClick={() => setMobileServicesOpen((prev) => !prev)}
-                  className="w-full min-h-[48px] flex items-center justify-center gap-1.5 text-xl font-semibold tracking-wide text-slate-200 hover:text-white cursor-pointer"
+                  className="w-full min-h-[48px] flex items-center justify-center gap-1.5 text-xl font-semibold tracking-wide text-white/95 hover:text-white [text-shadow:0_2px_14px_rgba(2,6,23,0.45)] cursor-pointer"
                 >
                   <span>Services</span>
                   <ChevronDown
@@ -457,10 +462,10 @@ export default function Navbar() {
                               setMobileMenuOpen(false);
                               setMobileServicesOpen(false);
                             }}
-                            className={`min-h-[44px] flex items-center justify-center text-[15px] font-medium transition-colors ${
+                            className={`min-h-[44px] flex items-center justify-center text-[15px] [text-shadow:0_2px_12px_rgba(2,6,23,0.45)] transition-colors ${
                               isActive
-                                ? "text-blue-400"
-                                : "text-slate-400 hover:text-white"
+                                ? "font-bold text-white"
+                                : "font-medium text-white/80 hover:text-white"
                             }`}
                           >
                             {item.name}
@@ -479,8 +484,8 @@ export default function Navbar() {
                     key={item.name}
                     to={item.path}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`min-h-[48px] flex items-center justify-center text-xl font-semibold transition-colors ${
-                      isActive ? "text-white" : "text-slate-300 hover:text-white"
+                    className={`min-h-[48px] flex items-center justify-center text-xl font-semibold [text-shadow:0_2px_14px_rgba(2,6,23,0.45)] transition-colors ${
+                      isActive ? "text-white" : "text-white/90 hover:text-white"
                     }`}
                   >
                     {item.name}
@@ -503,13 +508,13 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Quick Contact & Social Strip */}
-            <div className="w-full max-w-sm mx-auto pt-6 border-t border-white/10 flex flex-col items-center gap-4 text-center">
-              <div className="flex flex-col items-center gap-1.5 text-xs text-slate-300 tabular-nums">
+            <div className="w-full max-w-sm mx-auto pt-6 border-t border-white/20 flex flex-col items-center gap-4 text-center [text-shadow:0_1px_10px_rgba(2,6,23,0.45)]">
+              <div className="flex flex-col items-center gap-1.5 text-xs text-white/90 tabular-nums">
                 <a
-                  href="mailto:hello@wickgen.com"
+                  href="mailto:wickgeninfo@gmail.com"
                   className="hover:text-white transition-colors py-1"
                 >
-                  hello@wickgen.com
+                  wickgeninfo@gmail.com
                 </a>
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                   <a

@@ -7,6 +7,8 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import PageTransition from "./components/PageTransition";
+import SEOHead from "./components/SEOHead";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 import Home from "./pages/Home";
 
@@ -15,6 +17,7 @@ const AboutUs = lazy(() => import("./pages/AboutUs"));
 const Careers = lazy(() => import("./pages/Careers"));
 const Contact = lazy(() => import("./pages/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Services Sub-Pages
 const WebDev = lazy(() => import("./pages/services/WebDev"));
@@ -40,9 +43,13 @@ export default function App() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-900 flex flex-col justify-between selection:bg-blue-600 selection:text-white">
-      {/* Scroll to Top helper on route change */}
-      <ScrollToTop />
+    <ErrorBoundary>
+      <div className="min-h-screen bg-[#020617] text-slate-900 flex flex-col justify-between selection:bg-blue-600 selection:text-white">
+        {/* Per-route SEO metadata & structured data */}
+        <SEOHead />
+
+        {/* Scroll to Top helper on route change */}
+        <ScrollToTop />
 
       {/* Navigation */}
       <Navbar />
@@ -140,6 +147,14 @@ export default function App() {
                   </PageTransition>
                 }
               />
+              <Route
+                path="*"
+                element={
+                  <PageTransition>
+                    <NotFound />
+                  </PageTransition>
+                }
+              />
             </Routes>
           </AnimatePresence>
         </Suspense>
@@ -147,6 +162,7 @@ export default function App() {
 
       {/* Footer */}
       <Footer />
-    </div>
+      </div>
+    </ErrorBoundary>
   );
 }

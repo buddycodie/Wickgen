@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 import whiteLogo from "../assets/whitea.png";
 
@@ -42,8 +42,17 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
+
   return (
-    <footer className="relative bg-white border-t border-slate-200/80 overflow-x-clip text-slate-500">
+    <footer
+      className={`relative bg-white ${
+        isHomePage
+          ? "z-[41] -mt-[2px] pt-[2px]"
+          : "border-t border-slate-200/80"
+      } overflow-x-clip text-slate-500`}
+    >
       <div
         style={{
           paddingBottom: "max(3.5rem, calc(2.5rem + env(safe-area-inset-bottom, 0px)))",
@@ -61,9 +70,8 @@ export default function Footer() {
               />
             </Link>
             <p className="text-slate-500 text-xs sm:text-[13px] leading-relaxed max-w-sm">
-              We engineer modern software ecosystems that empower organizations
-              to grow, scale, and lead in the digital era. Designed with
-              precision and built for the future.
+              We ignite a new generation through technology, building innovative
+              digital solutions that turn ambitious ideas into the future.
             </p>
             <div className="flex items-center gap-2 pt-1">
               {socialLinks.map((platform) => (
@@ -125,10 +133,10 @@ export default function Footer() {
                 <li className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 text-[#0a2463] shrink-0" />
                   <a
-                    href="mailto:hello@wickgen.com"
+                    href="mailto:wickgeninfo@gmail.com"
                     className="text-[12px] text-slate-600 hover:text-[#0a2463] transition-colors"
                   >
-                    hello@wickgen.com
+                    wickgeninfo@gmail.com
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -155,7 +163,7 @@ export default function Footer() {
 
         {/* Bottom copyright */}
         <div className="border-t border-slate-200/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left text-[12px] text-slate-500">
-          <p>Copyright © {new Date().getFullYear()} WickGen Inc. All rights reserved.</p>
+          <p>Copyright © {new Date().getFullYear()} WICKGEN. All rights reserved.</p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-[#0a2463] transition-colors">
               Privacy Policy

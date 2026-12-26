@@ -110,10 +110,11 @@ function ProtocolSlide({
 
   // Phones & portrait tablets (< 900px) keep the authentic Protocol 01 push-into-center animation
   // and glide/display WICKY cleanly centered beneath the text details with zero overlap or clipping.
-  // Desktop, MacBook Air, & landscape iPads (>= 900px) preserve the full side-by-side WICKY choreography.
+  // Desktop, MacBook Air (1280-1440px), & large monitors preserve the full side-by-side WICKY choreography.
   const isStacked = stageWidth < 900;
   const isCompact = stageWidth < 640;
-  const isMedium = stageWidth >= 900 && stageWidth < 1180;
+  const isMedium = stageWidth >= 900 && stageWidth < 1140;
+  const isLaptop = stageWidth >= 1140 && stageWidth < 1400;
 
   // Responsive Protocol 01 push video width & travel geometry (keeps single-line heading unclipped down to 320px)
   const videoWidth = isCompact
@@ -121,10 +122,20 @@ function ProtocolSlide({
     : isStacked
       ? Math.min(285, Math.round(stageWidth * 0.4))
       : isMedium
-        ? Math.min(350, Math.round(stageWidth * 0.34))
-        : 440;
+        ? Math.min(340, Math.round(stageWidth * 0.32))
+        : isLaptop
+          ? Math.min(390, Math.round(stageWidth * 0.32))
+          : 440;
   const videoHeight = Math.round((videoWidth * 9) / 16);
-  const videoSlide = isCompact ? 8 : isStacked ? 18 : isMedium ? 24 : 36;
+  const videoSlide = isCompact
+    ? 8
+    : isStacked
+      ? 18
+      : isMedium
+        ? 22
+        : isLaptop
+          ? 28
+          : 36;
   const handTravel = Math.round(videoWidth * VIDEO_HAND_TRAVEL_RATIO);
   const totalPush = handTravel + videoSlide;
 
@@ -142,7 +153,7 @@ function ProtocolSlide({
       16
   );
 
-  // Responsive Protocol 02 & 03 WICKY geometry
+  // Responsive Protocol 02 & 03 WICKY geometry (keeps WICKY cleanly outside centered text box on MacBook Air 13" & desktop)
   const stackedPopupWidth = Math.min(
     390,
     Math.round(stageWidth * (isCompact ? 0.94 : 0.62))
@@ -150,26 +161,32 @@ function ProtocolSlide({
   const scanVideoWidth = isStacked
     ? stackedPopupWidth
     : isMedium
-      ? Math.min(410, Math.round(stageWidth * 0.42))
-      : Math.min(580, Math.round(stageWidth * 0.48));
+      ? Math.min(370, Math.round(stageWidth * 0.36))
+      : isLaptop
+        ? Math.min(440, Math.round(stageWidth * 0.35))
+        : Math.min(540, Math.round(stageWidth * 0.42));
   const scanLeftFromCenter = isStacked
     ? 0
-    : Math.min(
-        Math.round(stageWidth * 0.495 - scanVideoWidth * 0.7),
-        isMedium ? 148 : 185
-      );
+    : isMedium
+      ? 168
+      : isLaptop
+        ? 210
+        : 225;
 
   const deliveryVideoWidth = isStacked
     ? stackedPopupWidth
     : isMedium
-      ? Math.min(370, Math.round(stageWidth * 0.38))
-      : Math.min(516, Math.round(stageWidth * 0.43));
+      ? Math.min(350, Math.round(stageWidth * 0.33))
+      : isLaptop
+        ? Math.min(420, Math.round(stageWidth * 0.33))
+        : Math.min(490, Math.round(stageWidth * 0.39));
   const deliveryRightFromCenter = isStacked
     ? 0
-    : Math.min(
-        Math.round(stageWidth * 0.495 - deliveryVideoWidth * 0.734),
-        isMedium ? 156 : 204
-      );
+    : isMedium
+      ? 172
+      : isLaptop
+        ? 215
+        : 230;
 
   // Measure heading & details dimensions live so mobile WICKY glide never overlaps text at any width/font scale
   useEffect(() => {
@@ -435,7 +452,7 @@ function ProtocolSlide({
   }, [isFirst, phase, slideKey, onReadyToAdvance]);
 
   // Vertical center offset while heading is alone before moving up to reveal details
-  const centerStageY = isCompact ? 115 : isStacked ? 128 : 76;
+  const centerStageY = isCompact ? 115 : isStacked ? 128 : 42;
   const isDetailsVisible = phase === "details";
   const isWickyVisible =
     isFirst && (phase === "wicky-push" || phase === "details");
@@ -500,9 +517,9 @@ function ProtocolSlide({
                         y: stackedWickyRestY,
                       }
                     : {
-                        scale: isMedium ? 1.2 : 1.34,
-                        x: isMedium ? -18 : -36,
-                        y: isMedium ? 58 : 80,
+                        scale: isMedium ? 1.18 : isLaptop ? 1.24 : 1.32,
+                        x: isMedium ? -16 : isLaptop ? -28 : -36,
+                        y: isMedium ? 54 : isLaptop ? 66 : 78,
                       }
                   : { scale: 1, x: 0, y: 0 }
               }
@@ -606,15 +623,15 @@ function ProtocolSlide({
           ease: [0.16, 1, 0.3, 1],
         }}
         aria-hidden={!isDetailsVisible}
-        className="mt-2 sm:mt-3 w-full max-w-[560px] xl:max-w-2xl mx-auto px-5 sm:px-4 text-center flex flex-col items-center will-change-transform"
+        className="mt-2 sm:mt-3 w-full max-w-[520px] lg:max-w-[500px] xl:max-w-[560px] 2xl:max-w-[640px] mx-auto px-5 sm:px-4 text-center flex flex-col items-center will-change-transform"
       >
         {/* Bold Editorial Subheadline */}
-        <h5 className="text-[clamp(1.45rem,1.1rem+2vw,2.625rem)] font-bold text-[#1d1d1f] tracking-[-0.035em] font-display leading-[1.12]">
+        <h5 className="text-[clamp(1.45rem,1rem+1.8vw,2.5rem)] font-bold text-[#1d1d1f] tracking-[-0.035em] font-display leading-[1.12]">
           {protocol.title}
         </h5>
 
         {/* Editorial Description */}
-        <p className="mt-3 sm:mt-3.5 text-[#515154] text-[14.5px] sm:text-[17px] lg:text-[19px] leading-[1.6] max-w-xl lg:max-w-2xl font-normal">
+        <p className="mt-3 sm:mt-3.5 text-[#515154] text-[14.5px] sm:text-[16.5px] xl:text-[18px] leading-[1.6] max-w-md lg:max-w-[460px] xl:max-w-[520px] 2xl:max-w-[600px] font-normal">
           {protocol.desc}
         </p>
       </motion.div>
@@ -819,8 +836,8 @@ export default function WickGenProtocolShowcase() {
       aria-label="The WickGen Protocol Sequence"
       className="relative -mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full mt-8 sm:mt-12 select-none [contain:layout_style]"
     >
-      {/* Cardless Full-Width Kinetic Stage — Responsive Minimum Height for Zero Layout Shift */}
-      <div className="relative w-full overflow-x-clip min-h-[430px] sm:min-h-[465px] lg:min-h-[340px] pt-6 sm:pt-10 lg:pt-12 pb-6 sm:pb-8 flex flex-col items-center justify-start">
+      {/* Cardless Full-Width Kinetic Stage — Responsive Minimum Height & Optical Vertical Centering */}
+      <div className="relative w-full overflow-x-clip min-h-[430px] sm:min-h-[465px] lg:min-h-[340px] xl:min-h-[360px] pt-6 sm:pt-10 lg:pt-8 pb-6 sm:pb-8 lg:pb-8 flex flex-col items-center justify-start lg:justify-center">
         {/* Zero-Cost Pure CSS Radial Ambient Sheen */}
         <div
           aria-hidden="true"

@@ -6,7 +6,8 @@ export default function Map() {
         src="https://maps.google.com/maps?q=WICKGEN%20(Pvt)%2C%20Kandy%2C%20Sri%20Lanka&t=&z=17&ie=UTF8&iwloc=B&output=embed"
         loading="lazy"
         allowFullScreen
-        referrerPolicy="no-referrer-when-downgrade"
+        referrerPolicy="strict-origin-when-cross-origin"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
         className="w-full h-full border-0"
       />
     </div>

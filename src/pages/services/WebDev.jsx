@@ -20,6 +20,7 @@ import webDevIphoneMockup from "../../assets/web_dev_iphone.webp";
 import webDevLaptopScrollVideo from "../../assets/web_dev_laptop_scroll.webm";
 import webDevMobileScrollVideo from "../../assets/web_dev_mobile_scroll.webm";
 import webDevIpadScrollVideo from "../../assets/web_dev_ipad_scroll.webm";
+import wickyWebCtaImg from "../../assets/wicky_web_cta.webp";
 
 const desktopHighlights = [
   {
@@ -623,33 +624,57 @@ export default function WebDev() {
       </section>
 
       {/* =========================================================================
-          SECTION 5: CENTERED CARDLESS APPLE CTA
+          SECTION 5: CARDLESS APPLE CTA + WICKY COMPANION
           ========================================================================= */}
-      <section className="w-full bg-white py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12">
-        <div className="w-full max-w-[1200px] mx-auto">
+      <section className="w-full bg-white py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12 overflow-x-clip">
+        <div className="w-full max-w-[1060px] xl:max-w-[1140px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center flex flex-col items-center gap-7"
+            className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-12 xl:gap-16"
           >
-            <div className="max-w-2xl space-y-4">
-              <h3 className="text-[clamp(1.85rem,1.2rem+2.5vw,3rem)] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.08]">
-                Ready to build your modern website?
-              </h3>
-              <p className="text-[#6e6e73] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto">
-                Partner with WICKGEN to design and deliver a fast, responsive
-                website crafted for every screen.
-              </p>
+            {/* Left: Editorial Copy & Button */}
+            <div className="max-w-xl flex flex-col items-center lg:items-start text-center lg:text-left gap-6 sm:gap-7">
+              <div className="space-y-4">
+                <h3 className="text-[clamp(1.85rem,1.2rem+2.5vw,3rem)] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.08]">
+                  Ready to build your modern website?
+                </h3>
+                <p className="text-[#6e6e73] text-sm sm:text-base md:text-lg leading-relaxed max-w-lg mx-auto lg:mx-0">
+                  Partner with WICKGEN to design and deliver a fast, responsive
+                  website crafted for every screen.
+                </p>
+              </div>
+
+              <Link to="/contact">
+                <button className="px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group cursor-pointer">
+                  <span>LET&apos;S BUILD</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </button>
+              </Link>
             </div>
 
-            <Link to="/contact">
-              <button className="px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group cursor-pointer">
-                <span>LET&apos;S BUILD</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </button>
-            </Link>
+            {/* Right: WICKY Gesturing Toward the CTA */}
+            <div className="shrink-0 flex flex-col items-center justify-center relative">
+              <div className="relative z-10 flex items-center justify-center animate-wicky-float">
+                <img
+                  src={wickyWebCtaImg}
+                  alt="WICKY inviting you to build your modern website"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-[240px] sm:w-[300px] lg:w-[320px] xl:w-[370px] max-w-full h-auto object-contain select-none"
+                />
+              </div>
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, rgba(2,132,199,0.16) 0%, transparent 70%)",
+                }}
+                className="w-44 sm:w-56 h-4 -mt-2 pointer-events-none"
+              />
+            </div>
           </motion.div>
         </div>
       </section>

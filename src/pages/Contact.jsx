@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Clock, Send, Check } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, Check, AlertCircle } from "lucide-react";
 import Map from "../components/Map";
+import contactHeroBg from "../assets/contact_hero_bg.webp";
+
+const SUBMIT_COOLDOWN_MS = 15000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Contact() {
+  const lastSubmitRef = useRef(0);
+  const [honeypot, setHoneypot] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -11,19 +17,33 @@ export default function Contact() {
     message: "",
   });
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const validateForm = () => {
     const err = {};
-    if (!formData.name.trim()) err.name = "Full name is required";
-    if (!formData.email.trim()) {
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name) {
+      err.name = "Full name is required";
+    } else if (name.length > 120) {
+      err.name = "Full name must be 120 characters or fewer";
+    }
+    if (!email) {
       err.email = "Email address is required";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    } else if (!EMAIL_PATTERN.test(email) || email.length > 254) {
       err.email = "Please enter a valid email address";
     }
-    if (!formData.subject.trim()) err.subject = "Subject is required";
-    if (!formData.message.trim()) err.message = "Message is required";
+    if (!subject) err.subject = "Subject is required";
+    if (!message) {
+      err.message = "Message is required";
+    } else if (message.length > 3000) {
+      err.message = "Message must be 3000 characters or fewer";
+    }
 
     setErrors(err);
     return Object.keys(err).length === 0;
@@ -32,6 +52,7 @@ export default function Contact() {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (submitError) setSubmitError("");
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
@@ -39,9 +60,26 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    // Silent honeypot drop for automated spam bots
+    if (honeypot.trim() !== "") {
+      setIsSuccess(true);
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastSubmitRef.current < SUBMIT_COOLDOWN_MS) {
+      setSubmitError("Please wait a few seconds before sending another inquiry.");
+      return;
+    }
+
     if (!validateForm()) return;
 
+    setSubmitError("");
+    setIsSuccess(false);
     setIsSubmitting(true);
+    lastSubmitRef.current = now;
 
     fetch("https://formsubmit.co/ajax/wickgeninfo@gmail.com", {
       method: "POST",
@@ -50,14 +88,21 @@ export default function Contact() {
         Accept: "application/json",
       },
       body: JSON.stringify({
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject.trim(),
+        message: formData.message.trim(),
+        _honey: "",
       }),
     })
-      .then((response) => response.json())
-      .then(() => {
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error("Submission failed");
+        }
+        const data = await response.json();
+        if (data?.success === "false" || data?.success === false) {
+          throw new Error("Submission rejected");
+        }
         setIsSubmitting(false);
         setIsSuccess(true);
         setFormData({
@@ -68,21 +113,13 @@ export default function Contact() {
         });
         setTimeout(() => {
           setIsSuccess(false);
-        }, 5000);
+        }, 6000);
       })
-      .catch((error) => {
+      .catch(() => {
         setIsSubmitting(false);
-        console.error("Error submitting contact form:", error);
-        setIsSuccess(true);
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-        setTimeout(() => {
-          setIsSuccess(false);
-        }, 5000);
+        setSubmitError(
+          "We could not send your inquiry right now. Please try again shortly or email wickgeninfo@gmail.com directly."
+        );
       });
   };
 
@@ -91,7 +128,7 @@ export default function Contact() {
       {/* =========================================================================
           SECTION 1: PURE APPLE WHITE EDITORIAL HERO
           ========================================================================= */}
-      <section className="relative min-h-[62svh] sm:min-h-[72svh] lg:min-h-[min(78svh,760px)] w-full bg-white flex flex-col items-center justify-center pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 lg:pb-24 px-5 sm:px-8 lg:px-12 overflow-x-clip">
+      <section className="relative min-h-[62svh] sm:min-h-[72svh] lg:min-h-[min(78svh,760px)] w-full bg-white flex flex-col items-center justify-center pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 lg:pb-24 px-5 sm:px-8 lg:px-12 overflow-hidden">
         {/* Subtle Zero-Edge Apple Translucent Ambient Studio Sheen */}
         <motion.div
           aria-hidden="true"
@@ -104,6 +141,24 @@ export default function Contact() {
           }}
           className="absolute inset-0 z-0 pointer-events-none"
         />
+
+        {/* Contact Hero Vector Illustration (Seamless Full-Width Framing Beneath Text) */}
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 1.02 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-x-0 top-12 sm:top-14 bottom-0 z-[1] flex items-center justify-center pointer-events-none select-none overflow-hidden"
+        >
+          <img
+            src={contactHeroBg}
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-auto max-h-full object-contain object-center mix-blend-multiply opacity-30 sm:opacity-75 lg:opacity-95"
+          />
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -167,16 +222,10 @@ export default function Contact() {
                   </h3>
                   <div className="flex flex-col gap-0.5 text-sm sm:text-[15px]">
                     <a
-                      href="mailto:hello@wickgen.com"
+                      href="mailto:wickgeninfo@gmail.com"
                       className="font-semibold text-[#1d1d1f] hover:text-[#6e6e73] transition-colors"
                     >
-                      hello@wickgen.com
-                    </a>
-                    <a
-                      href="mailto:jobs@wickgen.com"
-                      className="text-[#6e6e73] hover:text-[#1d1d1f] transition-colors"
-                    >
-                      jobs@wickgen.com
+                      wickgeninfo@gmail.com
                     </a>
                   </div>
                 </div>
@@ -267,14 +316,41 @@ export default function Contact() {
               </h3>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              {/* Anti-spam honeypot field (hidden from real visitors) */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="_honey"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               {isSuccess && (
-                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-medium flex items-center gap-3">
+                <div
+                  role="status"
+                  className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-medium flex items-center gap-3"
+                >
                   <Check className="h-5 w-5 text-emerald-600 shrink-0" />
                   <span>
                     Thank you! Your inquiry has been sent successfully. Our team
                     will follow up shortly.
                   </span>
+                </div>
+              )}
+
+              {submitError && (
+                <div
+                  role="alert"
+                  className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium flex items-center gap-3"
+                >
+                  <AlertCircle className="h-5 w-5 text-red-600 shrink-0" />
+                  <span>{submitError}</span>
                 </div>
               )}
 
@@ -291,6 +367,9 @@ export default function Contact() {
                     id="name"
                     name="name"
                     required
+                    maxLength={120}
+                    autoComplete="name"
+                    aria-invalid={Boolean(errors.name)}
                     placeholder="Jane Doe"
                     value={formData.name}
                     onChange={handleInputChange}
@@ -299,7 +378,7 @@ export default function Contact() {
                     }`}
                   />
                   {errors.name && (
-                    <p className="text-xs text-red-500 mt-1">{errors.name}</p>
+                    <p role="alert" className="text-xs text-red-500 mt-1">{errors.name}</p>
                   )}
                 </div>
 
@@ -315,6 +394,9 @@ export default function Contact() {
                     id="email"
                     name="email"
                     required
+                    maxLength={254}
+                    autoComplete="email"
+                    aria-invalid={Boolean(errors.email)}
                     placeholder="jane@example.com"
                     value={formData.email}
                     onChange={handleInputChange}
@@ -323,7 +405,7 @@ export default function Contact() {
                     }`}
                   />
                   {errors.email && (
-                    <p className="text-xs text-red-500 mt-1">{errors.email}</p>
+                    <p role="alert" className="text-xs text-red-500 mt-1">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -339,6 +421,7 @@ export default function Contact() {
                   id="subject"
                   name="subject"
                   required
+                  aria-invalid={Boolean(errors.subject)}
                   value={formData.subject}
                   onChange={handleInputChange}
                   className={`w-full bg-[#f5f5f7] border border-transparent focus:bg-white focus:border-[#1d1d1f] text-[#1d1d1f] rounded-2xl px-4 py-3.5 text-base sm:text-sm focus:outline-none transition-all ${
@@ -358,8 +441,8 @@ export default function Contact() {
                   <option value="SaaS Product Development">
                     SaaS Product Development
                   </option>
-                  <option value="FitGenCore Inquiry">
-                    FitGenCore Ecosystem Inquiry
+                  <option value="FITGENCORE Inquiry">
+                    FITGENCORE Ecosystem Inquiry
                   </option>
                   <option value="Product Partnership">
                     Product Partnership
@@ -367,7 +450,7 @@ export default function Contact() {
                   <option value="Other">Other Project</option>
                 </select>
                 {errors.subject && (
-                  <p className="text-xs text-red-500 mt-1">{errors.subject}</p>
+                  <p role="alert" className="text-xs text-red-500 mt-1">{errors.subject}</p>
                 )}
               </div>
 
@@ -382,6 +465,8 @@ export default function Contact() {
                   id="message"
                   name="message"
                   required
+                  maxLength={3000}
+                  aria-invalid={Boolean(errors.message)}
                   rows="5"
                   placeholder="Tell us about your project goals, timeline, and what you'd like to build..."
                   value={formData.message}
@@ -391,7 +476,7 @@ export default function Contact() {
                   }`}
                 />
                 {errors.message && (
-                  <p className="text-xs text-red-500 mt-1">{errors.message}</p>
+                  <p role="alert" className="text-xs text-red-500 mt-1">{errors.message}</p>
                 )}
               </div>
 

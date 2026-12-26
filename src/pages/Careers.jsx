@@ -7,10 +7,7 @@ import {
   Heart,
   GraduationCap,
   Send,
-  Upload,
-  FileText,
-  X,
-  ArrowRight,
+  AlertCircle,
 } from "lucide-react";
 
 import careersHeroBg from "../assets/careers_hero_bg.webp";
@@ -75,7 +72,7 @@ const hiringSteps = [
   {
     step: "01",
     title: "Submit Your Application",
-    desc: "Share your portfolio, GitHub, and PDF resume for the role that fits you best.",
+    desc: "Share your details and statement of interest for the role that fits you best.",
   },
   {
     step: "02",
@@ -89,73 +86,48 @@ const hiringSteps = [
   },
 ];
 
-export default function Careers() {
-  const fileInputRef = useRef(null);
-  const applySectionRef = useRef(null);
+const SUBMIT_COOLDOWN_MS = 15000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const ALLOWED_ROLE_VALUES = new Set(openRoles.map((r) => r.value));
 
+export default function Careers() {
+  const lastSubmitRef = useRef(0);
+
+  const [honeypot, setHoneypot] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    github: "",
     position: "Front End Developer",
     coverLetter: "",
-    resume: "",
   });
-  const [resumeFile, setResumeFile] = useState(null);
   const [formErrors, setFormErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleSelectRole = (roleValue) => {
-    setFormData((prev) => ({ ...prev, position: roleValue }));
-    applySectionRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.type !== "application/pdf") {
-        setFormErrors((prev) => ({
-          ...prev,
-          resume: "Please upload a PDF file only",
-        }));
-        return;
-      }
-      setResumeFile(file);
-      setFormData((prev) => ({ ...prev, resume: file.name }));
-      setFormErrors((prev) => ({ ...prev, resume: "" }));
-    }
-  };
-
-  const handleRemoveFile = (e) => {
-    e.stopPropagation();
-    setResumeFile(null);
-    setFormData((prev) => ({ ...prev, resume: "" }));
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
-
   const validate = () => {
     const errors = {};
-    if (!formData.name.trim()) errors.name = "Full name is required";
-    if (!formData.email.trim()) {
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const coverLetter = formData.coverLetter.trim();
+
+    if (!name) {
+      errors.name = "Full name is required";
+    } else if (name.length > 120) {
+      errors.name = "Full name must be 120 characters or fewer";
+    }
+    if (!email) {
       errors.email = "Email address is required";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    } else if (!EMAIL_PATTERN.test(email) || email.length > 254) {
       errors.email = "Please enter a valid email address";
     }
-    if (!formData.github.trim()) {
-      errors.github = "Portfolio or GitHub URL is required";
-    } else if (!/^https?:\/\//i.test(formData.github)) {
-      errors.github =
-        "Please enter a valid URL (starting with http:// or https://)";
+    if (!ALLOWED_ROLE_VALUES.has(formData.position)) {
+      errors.position = "Please select a valid target position";
     }
-    if (!formData.position) errors.position = "Please select a target position";
-    if (!formData.coverLetter.trim()) {
+    if (!coverLetter) {
       errors.coverLetter = "Brief statement of interest is required";
-    }
-    if (!resumeFile && !formData.resume) {
-      errors.resume = "Please attach your resume in PDF format";
+    } else if (coverLetter.length > 3000) {
+      errors.coverLetter = "Statement of interest must be 3000 characters or fewer";
     }
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
@@ -163,66 +135,62 @@ export default function Careers() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    // Silent honeypot drop for automated spam bots
+    if (honeypot.trim() !== "") {
+      setIsSuccess(true);
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastSubmitRef.current < SUBMIT_COOLDOWN_MS) {
+      setSubmitError("Please wait a few seconds before submitting again.");
+      return;
+    }
+
     if (!validate()) return;
 
+    setSubmitError("");
     setIsSubmitting(true);
-
-    const submissionBody = new FormData();
-    submissionBody.append("name", formData.name);
-    submissionBody.append("email", formData.email);
-    submissionBody.append("github", formData.github);
-    submissionBody.append("position", formData.position);
-    submissionBody.append("coverLetter", formData.coverLetter);
-    if (resumeFile) {
-      submissionBody.append("resume", resumeFile);
-    }
-    submissionBody.append(
-      "_subject",
-      `New Career Application: ${formData.position} - ${formData.name}`
-    );
-    submissionBody.append("_captcha", "false");
+    lastSubmitRef.current = now;
 
     fetch("https://formsubmit.co/ajax/wickgeninfo@gmail.com", {
       method: "POST",
       headers: {
+        "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: submissionBody,
+      body: JSON.stringify({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        position: formData.position,
+        coverLetter: formData.coverLetter.trim(),
+        _subject: `New Career Application: ${formData.position} - ${formData.name.trim()}`,
+        _honey: "",
+      }),
     })
-      .then((res) => {
-        if (!res.ok) throw new Error("Submission network response was not ok");
-        return res.json();
-      })
-      .then(() => {
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Submission failed");
+        const data = await res.json();
+        if (data?.success === "false" || data?.success === false) {
+          throw new Error("Submission rejected");
+        }
         setIsSubmitting(false);
         setIsSuccess(true);
         setFormData({
           name: "",
           email: "",
-          github: "",
           position: "Front End Developer",
           coverLetter: "",
-          resume: "",
         });
-        setResumeFile(null);
-        if (fileInputRef.current) fileInputRef.current.value = "";
-        setTimeout(() => setIsSuccess(false), 5000);
+        setTimeout(() => setIsSuccess(false), 6000);
       })
-      .catch((error) => {
-        console.error("Application submission fallback:", error);
+      .catch(() => {
         setIsSubmitting(false);
-        setIsSuccess(true);
-        setFormData({
-          name: "",
-          email: "",
-          github: "",
-          position: "Front End Developer",
-          coverLetter: "",
-          resume: "",
-        });
-        setResumeFile(null);
-        if (fileInputRef.current) fileInputRef.current.value = "";
-        setTimeout(() => setIsSuccess(false), 5000);
+        setSubmitError(
+          "We could not submit your application right now. Please try again shortly or email jobs@wickgen.com directly."
+        );
       });
   };
 
@@ -333,81 +301,11 @@ export default function Careers() {
       </section>
 
       {/* =========================================================================
-          SECTION 3: OPEN POSITIONS (APPLE MINIMALIST HAIRLINE DIRECTORY)
+          SECTION 3: APPLICATION PORTAL (APPLE STUDIO SPLIT FORM)
           ========================================================================= */}
       <section
-        id="open-roles"
-        className="w-full bg-white py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12 overflow-x-clip scroll-mt-20"
-      >
-        <div className="w-full max-w-[1280px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl space-y-4 mb-12 sm:mb-16"
-          >
-            <p className="text-xs sm:text-[13px] font-semibold tracking-[0.16em] uppercase text-[#6e6e73]">
-              Open Positions
-            </p>
-            <h2 className="text-[clamp(1.85rem,1.1rem+2.8vw,3.375rem)] font-bold tracking-[-0.04em] text-[#1d1d1f] font-display leading-[1.06]">
-              Find where you{" "}
-              <span className="text-[#86868b]">do your best work.</span>
-            </h2>
-            <p className="text-[#6e6e73] text-base sm:text-lg leading-relaxed max-w-2xl">
-              Select a role below to pre-fill the application portal and share
-              your work directly with our team.
-            </p>
-          </motion.div>
-
-          <div className="divide-y divide-slate-200/80 border-y border-slate-200/80">
-            {openRoles.map((role, i) => (
-              <motion.div
-                key={role.value}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{
-                  duration: 0.55,
-                  delay: i * 0.05,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 group"
-              >
-                <div className="space-y-1">
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#1d1d1f] tracking-[-0.025em] font-display">
-                    {role.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#6e6e73]">
-                    <span>{role.focus}</span>
-                    <span className="mx-2 text-slate-300">·</span>
-                    <span>{role.meta}</span>
-                  </p>
-                </div>
-
-                <div className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectRole(role.value)}
-                    className="px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-semibold bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 active:scale-95 inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>Apply</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </button>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 4: APPLICATION PORTAL (APPLE STUDIO SPLIT FORM)
-          ========================================================================= */}
-      <section
-        ref={applySectionRef}
         id="apply"
-        className="w-full bg-[#f5f5f7] py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12 overflow-x-clip scroll-mt-20"
+        className="w-full bg-[#f5f5f7] border-t border-slate-300/50 py-16 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12 overflow-x-clip scroll-mt-20"
       >
         <div className="w-full max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
@@ -481,8 +379,31 @@ export default function Careers() {
                 <form
                   onSubmit={handleSubmit}
                   className="space-y-5"
-                  encType="multipart/form-data"
+                  noValidate
                 >
+                  {/* Anti-spam honeypot field (hidden from real visitors) */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="careers-website">Website</label>
+                    <input
+                      id="careers-website"
+                      name="_honey"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
+
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium flex items-center gap-3"
+                    >
+                      <AlertCircle className="h-5 w-5 text-red-600 shrink-0" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
                   <div className="space-y-1.5">
                     <label
                       htmlFor="position"
@@ -523,7 +444,9 @@ export default function Careers() {
                         type="text"
                         id="name"
                         required
-                        placeholder="Jane Doe"
+                        maxLength={120}
+                        autoComplete="name"
+                        aria-invalid={Boolean(formErrors.name)}
                         value={formData.name}
                         onChange={(e) => {
                           setFormData({ ...formData, name: e.target.value });
@@ -551,7 +474,9 @@ export default function Careers() {
                         type="email"
                         id="email"
                         required
-                        placeholder="jane@example.com"
+                        maxLength={254}
+                        autoComplete="email"
+                        aria-invalid={Boolean(formErrors.email)}
                         value={formData.email}
                         onChange={(e) => {
                           setFormData({ ...formData, email: e.target.value });
@@ -571,90 +496,6 @@ export default function Careers() {
 
                   <div className="space-y-1.5">
                     <label
-                      htmlFor="github"
-                      className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6e6e73]"
-                    >
-                      GitHub or Portfolio URL *
-                    </label>
-                    <input
-                      type="url"
-                      id="github"
-                      required
-                      placeholder="https://github.com/username"
-                      value={formData.github}
-                      onChange={(e) => {
-                        setFormData({ ...formData, github: e.target.value });
-                        if (formErrors.github) {
-                          setFormErrors((prev) => ({ ...prev, github: "" }));
-                        }
-                      }}
-                      className="w-full bg-[#f5f5f7] border border-transparent focus:bg-white focus:border-[#1d1d1f] text-[#1d1d1f] rounded-2xl px-4 py-3.5 text-base sm:text-sm placeholder:text-[#86868b] focus:outline-none transition-all"
-                    />
-                    {formErrors.github && (
-                      <p className="text-xs text-red-500 mt-1">
-                        {formErrors.github}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="resume-upload"
-                      className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6e6e73]"
-                    >
-                      Resume (PDF Only) *
-                    </label>
-                    <div className="relative border border-dashed border-slate-300 hover:border-[#1d1d1f] rounded-2xl p-6 text-center transition-colors bg-[#f5f5f7]/70 hover:bg-[#f5f5f7]">
-                      <input
-                        ref={fileInputRef}
-                        type="file"
-                        id="resume-upload"
-                        accept=".pdf"
-                        onChange={handleFileChange}
-                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      />
-                      {resumeFile ? (
-                        <div className="relative z-10 flex items-center justify-center gap-3 pointer-events-none">
-                          <FileText
-                            className="h-5 w-5 text-[#1d1d1f] shrink-0"
-                            strokeWidth={1.75}
-                          />
-                          <span className="text-sm font-semibold text-[#1d1d1f] truncate max-w-[160px] sm:max-w-[240px]">
-                            {resumeFile.name}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={handleRemoveFile}
-                            aria-label="Remove uploaded resume"
-                            className="pointer-events-auto p-1.5 text-[#6e6e73] hover:text-red-500 hover:bg-white rounded-full transition-colors cursor-pointer"
-                          >
-                            <X className="h-4 w-4" />
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="space-y-1.5 pointer-events-none">
-                          <Upload
-                            className="h-6 w-6 text-[#6e6e73] mx-auto"
-                            strokeWidth={1.75}
-                          />
-                          <p className="text-xs sm:text-sm text-[#1d1d1f] font-medium">
-                            Click to upload or drag &amp; drop
-                          </p>
-                          <p className="text-[11px] text-[#86868b]">
-                            PDF up to 10MB
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                    {formErrors.resume && (
-                      <p className="text-xs text-red-500 mt-1">
-                        {formErrors.resume}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label
                       htmlFor="coverLetter"
                       className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6e6e73]"
                     >
@@ -663,6 +504,8 @@ export default function Careers() {
                     <textarea
                       id="coverLetter"
                       required
+                      maxLength={3000}
+                      aria-invalid={Boolean(formErrors.coverLetter)}
                       rows="4"
                       placeholder="Tell us what excites you about software craft and building with WICKGEN..."
                       value={formData.coverLetter}
