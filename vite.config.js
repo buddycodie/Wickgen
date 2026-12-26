@@ -18,6 +18,7 @@ const PREVIEW_SECURITY_HEADERS = {
 // https://vite.dev/config/
 export default defineConfig({
   base: "/",
+  assetsInclude: ["**/*.mov"],
   plugins: [react(), tailwindcss()],
   preview: {
     headers: PREVIEW_SECURITY_HEADERS,

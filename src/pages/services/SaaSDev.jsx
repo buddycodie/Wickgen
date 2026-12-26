@@ -15,9 +15,17 @@ import {
 } from "lucide-react";
 
 import saasHeroMockup from "../../assets/saas_dev_banner.webp";
-import saasMultiTenantVideo from "../../assets/saas_multi_tenant.webm";
-import saasSubscriptionsVideo from "../../assets/saas_subscriptions_billing.webm";
-import saasCloudScaleVideo from "../../assets/saas_cloud_scale.webm";
+import saasMultiTenantWebm from "../../assets/saas_multi_tenant.webm";
+import saasMultiTenantMov from "../../assets/saas_multi_tenant.mov";
+import saasSubscriptionsWebm from "../../assets/saas_subscriptions_billing.webm";
+import saasSubscriptionsMov from "../../assets/saas_subscriptions_billing.mov";
+import saasCloudScaleWebm from "../../assets/saas_cloud_scale.webm";
+import saasCloudScaleMov from "../../assets/saas_cloud_scale.mov";
+import { pickTransparentVideo } from "../../utils/videoFormat";
+
+const saasMultiTenantVideo = pickTransparentVideo(saasMultiTenantWebm, saasMultiTenantMov);
+const saasSubscriptionsVideo = pickTransparentVideo(saasSubscriptionsWebm, saasSubscriptionsMov);
+const saasCloudScaleVideo = pickTransparentVideo(saasCloudScaleWebm, saasCloudScaleMov);
 import wickySaasCtaImg from "../../assets/wicky_saas_cta.webp";
 
 const workspaceHighlights = [

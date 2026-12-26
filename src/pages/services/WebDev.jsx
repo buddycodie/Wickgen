@@ -17,9 +17,17 @@ import {
 import webDevHeroMockup from "../../assets/web_dev_banner.webp";
 import webDevIpadMockup from "../../assets/web_dev_ipad.webp";
 import webDevIphoneMockup from "../../assets/web_dev_iphone.webp";
-import webDevLaptopScrollVideo from "../../assets/web_dev_laptop_scroll.webm";
-import webDevMobileScrollVideo from "../../assets/web_dev_mobile_scroll.webm";
-import webDevIpadScrollVideo from "../../assets/web_dev_ipad_scroll.webm";
+import webDevLaptopScrollWebm from "../../assets/web_dev_laptop_scroll.webm";
+import webDevLaptopScrollMov from "../../assets/web_dev_laptop_scroll.mov";
+import webDevMobileScrollWebm from "../../assets/web_dev_mobile_scroll.webm";
+import webDevMobileScrollMov from "../../assets/web_dev_mobile_scroll.mov";
+import webDevIpadScrollWebm from "../../assets/web_dev_ipad_scroll.webm";
+import webDevIpadScrollMov from "../../assets/web_dev_ipad_scroll.mov";
+import { pickTransparentVideo } from "../../utils/videoFormat";
+
+const webDevLaptopScrollVideo = pickTransparentVideo(webDevLaptopScrollWebm, webDevLaptopScrollMov);
+const webDevMobileScrollVideo = pickTransparentVideo(webDevMobileScrollWebm, webDevMobileScrollMov);
+const webDevIpadScrollVideo = pickTransparentVideo(webDevIpadScrollWebm, webDevIpadScrollMov);
 import wickyWebCtaImg from "../../assets/wicky_web_cta.webp";
 
 const desktopHighlights = [

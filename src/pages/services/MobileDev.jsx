@@ -16,9 +16,17 @@ import {
 
 import mobileHeroIosMockup from "../../assets/mobile_dev_hero_ios.webp";
 import mobileHeroAndroidMockup from "../../assets/mobile_dev_hero_android.webp";
-import mobileIosScrollVideo from "../../assets/mobile_dev_ios_scroll.webm";
-import mobileAndroidScrollVideo from "../../assets/mobile_dev_android_scroll.webm";
-import mobileUnifiedScrollVideo from "../../assets/mobile_dev_unified_scroll.webm";
+import mobileIosScrollWebm from "../../assets/mobile_dev_ios_scroll.webm";
+import mobileIosScrollMov from "../../assets/mobile_dev_ios_scroll.mov";
+import mobileAndroidScrollWebm from "../../assets/mobile_dev_android_scroll.webm";
+import mobileAndroidScrollMov from "../../assets/mobile_dev_android_scroll.mov";
+import mobileUnifiedScrollWebm from "../../assets/mobile_dev_unified_scroll.webm";
+import mobileUnifiedScrollMov from "../../assets/mobile_dev_unified_scroll.mov";
+import { pickTransparentVideo } from "../../utils/videoFormat";
+
+const mobileIosScrollVideo = pickTransparentVideo(mobileIosScrollWebm, mobileIosScrollMov);
+const mobileAndroidScrollVideo = pickTransparentVideo(mobileAndroidScrollWebm, mobileAndroidScrollMov);
+const mobileUnifiedScrollVideo = pickTransparentVideo(mobileUnifiedScrollWebm, mobileUnifiedScrollMov);
 import wickyMobileCtaImg from "../../assets/wicky_mobile_cta.webp";
 
 const iosHighlights = [

@@ -2,9 +2,17 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 
-import wickyPushVideo from "../assets/wicky_push_turn.webm";
-import wickyScanVideo from "../assets/wicky_binocular_scan.webm";
-import wickyDeliveryVideo from "../assets/wicky_delivery_popup.webm";
+import wickyPushVideoWebm from "../assets/wicky_push_turn.webm";
+import wickyPushVideoMov from "../assets/wicky_push_turn.mov";
+import wickyScanVideoWebm from "../assets/wicky_binocular_scan.webm";
+import wickyScanVideoMov from "../assets/wicky_binocular_scan.mov";
+import wickyDeliveryVideoWebm from "../assets/wicky_delivery_popup.webm";
+import wickyDeliveryVideoMov from "../assets/wicky_delivery_popup.mov";
+import { pickTransparentVideo } from "../utils/videoFormat";
+
+const wickyPushVideo = pickTransparentVideo(wickyPushVideoWebm, wickyPushVideoMov);
+const wickyScanVideo = pickTransparentVideo(wickyScanVideoWebm, wickyScanVideoMov);
+const wickyDeliveryVideo = pickTransparentVideo(wickyDeliveryVideoWebm, wickyDeliveryVideoMov);
 
 const PROTOCOLS = [
   {

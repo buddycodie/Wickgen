@@ -15,9 +15,17 @@ import {
 } from "lucide-react";
 
 import managementHeroMockup from "../../assets/management_systems_banner.webp";
-import adminLiveDashboardVideo from "../../assets/admin_live_dashboard.webm";
-import adminWorkflowControlVideo from "../../assets/admin_workflow_control.webm";
-import adminMultiDeviceSyncVideo from "../../assets/admin_multi_device_sync.webm";
+import adminLiveDashboardWebm from "../../assets/admin_live_dashboard.webm";
+import adminLiveDashboardMov from "../../assets/admin_live_dashboard.mov";
+import adminWorkflowControlWebm from "../../assets/admin_workflow_control.webm";
+import adminWorkflowControlMov from "../../assets/admin_workflow_control.mov";
+import adminMultiDeviceSyncWebm from "../../assets/admin_multi_device_sync.webm";
+import adminMultiDeviceSyncMov from "../../assets/admin_multi_device_sync.mov";
+import { pickTransparentVideo } from "../../utils/videoFormat";
+
+const adminLiveDashboardVideo = pickTransparentVideo(adminLiveDashboardWebm, adminLiveDashboardMov);
+const adminWorkflowControlVideo = pickTransparentVideo(adminWorkflowControlWebm, adminWorkflowControlMov);
+const adminMultiDeviceSyncVideo = pickTransparentVideo(adminMultiDeviceSyncWebm, adminMultiDeviceSyncMov);
 import wickyAdminCtaImg from "../../assets/wicky_admin_cta.webp";
 
 const analyticsHighlights = [
