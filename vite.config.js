@@ -25,6 +25,7 @@ export default defineConfig({
   },
   build: {
     target: "esnext",
+    cssTarget: ["chrome100", "edge100", "firefox110", "safari16"],
     cssCodeSplit: true,
     sourcemap: false,
     rollupOptions: {
