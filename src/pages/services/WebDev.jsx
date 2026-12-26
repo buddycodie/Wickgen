@@ -23,7 +23,7 @@ import webDevMobileScrollWebm from "../../assets/web_dev_mobile_scroll.webm";
 import webDevMobileScrollMov from "../../assets/web_dev_mobile_scroll.mov";
 import webDevIpadScrollWebm from "../../assets/web_dev_ipad_scroll.webm";
 import webDevIpadScrollMov from "../../assets/web_dev_ipad_scroll.mov";
-import { pickTransparentVideo } from "../../utils/videoFormat";
+import { pickTransparentVideo, observeShowcaseVideo } from "../../utils/videoFormat";
 
 const webDevLaptopScrollVideo = pickTransparentVideo(webDevLaptopScrollWebm, webDevLaptopScrollMov);
 const webDevMobileScrollVideo = pickTransparentVideo(webDevMobileScrollWebm, webDevMobileScrollMov);
@@ -95,54 +95,12 @@ export default function WebDev() {
   const hasPlayedIpadRef = useRef(false);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-
-    const observeShowcaseVideo = (videoEl, playedRef) => {
-      if (!videoEl) return null;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (
-            entry.isIntersecting &&
-            entry.intersectionRatio >= 0.35 &&
-            !playedRef.current
-          ) {
-            playedRef.current = true;
-            if (videoEl.readyState >= 1) {
-              videoEl.currentTime = 0;
-            }
-            videoEl.play().catch(() => {});
-          } else if (!entry.isIntersecting) {
-            playedRef.current = false;
-            videoEl.pause();
-            if (videoEl.readyState >= 1) {
-              videoEl.currentTime = 0.001;
-            }
-          }
-        },
-        { threshold: [0, 0.35] }
-      );
-      observer.observe(videoEl);
-      return observer;
-    };
-
-    const laptopObserver = observeShowcaseVideo(
-      laptopVideoRef.current,
-      hasPlayedLaptopRef
-    );
-    const mobileObserver = observeShowcaseVideo(
-      mobileVideoRef.current,
-      hasPlayedMobileRef
-    );
-    const ipadObserver = observeShowcaseVideo(
-      ipadVideoRef.current,
-      hasPlayedIpadRef
-    );
-
-    return () => {
-      laptopObserver?.disconnect();
-      mobileObserver?.disconnect();
-      ipadObserver?.disconnect();
-    };
+    const cleanups = [
+      observeShowcaseVideo(laptopVideoRef.current, hasPlayedLaptopRef),
+      observeShowcaseVideo(mobileVideoRef.current, hasPlayedMobileRef),
+      observeShowcaseVideo(ipadVideoRef.current, hasPlayedIpadRef),
+    ];
+    return () => cleanups.forEach((fn) => fn());
   }, []);
 
   return (

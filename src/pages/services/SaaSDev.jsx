@@ -21,7 +21,7 @@ import saasSubscriptionsWebm from "../../assets/saas_subscriptions_billing.webm"
 import saasSubscriptionsMov from "../../assets/saas_subscriptions_billing.mov";
 import saasCloudScaleWebm from "../../assets/saas_cloud_scale.webm";
 import saasCloudScaleMov from "../../assets/saas_cloud_scale.mov";
-import { pickTransparentVideo } from "../../utils/videoFormat";
+import { pickTransparentVideo, observeShowcaseVideo } from "../../utils/videoFormat";
 
 const saasMultiTenantVideo = pickTransparentVideo(saasMultiTenantWebm, saasMultiTenantMov);
 const saasSubscriptionsVideo = pickTransparentVideo(saasSubscriptionsWebm, saasSubscriptionsMov);
@@ -93,54 +93,12 @@ export default function SaaSDev() {
   const hasPlayedCloudScaleRef = useRef(false);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-
-    const observeShowcaseVideo = (videoEl, playedRef) => {
-      if (!videoEl) return null;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (
-            entry.isIntersecting &&
-            entry.intersectionRatio >= 0.35 &&
-            !playedRef.current
-          ) {
-            playedRef.current = true;
-            if (videoEl.readyState >= 1) {
-              videoEl.currentTime = 0;
-            }
-            videoEl.play().catch(() => {});
-          } else if (!entry.isIntersecting) {
-            playedRef.current = false;
-            videoEl.pause();
-            if (videoEl.readyState >= 1) {
-              videoEl.currentTime = 0.001;
-            }
-          }
-        },
-        { threshold: [0, 0.35] }
-      );
-      observer.observe(videoEl);
-      return observer;
-    };
-
-    const workspaceObserver = observeShowcaseVideo(
-      workspaceVideoRef.current,
-      hasPlayedWorkspaceRef
-    );
-    const billingObserver = observeShowcaseVideo(
-      billingVideoRef.current,
-      hasPlayedBillingRef
-    );
-    const cloudScaleObserver = observeShowcaseVideo(
-      cloudScaleVideoRef.current,
-      hasPlayedCloudScaleRef
-    );
-
-    return () => {
-      workspaceObserver?.disconnect();
-      billingObserver?.disconnect();
-      cloudScaleObserver?.disconnect();
-    };
+    const cleanups = [
+      observeShowcaseVideo(workspaceVideoRef.current, hasPlayedWorkspaceRef),
+      observeShowcaseVideo(billingVideoRef.current, hasPlayedBillingRef),
+      observeShowcaseVideo(cloudScaleVideoRef.current, hasPlayedCloudScaleRef),
+    ];
+    return () => cleanups.forEach((fn) => fn());
   }, []);
 
   return (

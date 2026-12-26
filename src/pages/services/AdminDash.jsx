@@ -21,7 +21,7 @@ import adminWorkflowControlWebm from "../../assets/admin_workflow_control.webm";
 import adminWorkflowControlMov from "../../assets/admin_workflow_control.mov";
 import adminMultiDeviceSyncWebm from "../../assets/admin_multi_device_sync.webm";
 import adminMultiDeviceSyncMov from "../../assets/admin_multi_device_sync.mov";
-import { pickTransparentVideo } from "../../utils/videoFormat";
+import { pickTransparentVideo, observeShowcaseVideo } from "../../utils/videoFormat";
 
 const adminLiveDashboardVideo = pickTransparentVideo(adminLiveDashboardWebm, adminLiveDashboardMov);
 const adminWorkflowControlVideo = pickTransparentVideo(adminWorkflowControlWebm, adminWorkflowControlMov);
@@ -93,54 +93,12 @@ export default function AdminDash() {
   const hasPlayedMultiDeviceRef = useRef(false);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-
-    const observeShowcaseVideo = (videoEl, playedRef) => {
-      if (!videoEl) return null;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (
-            entry.isIntersecting &&
-            entry.intersectionRatio >= 0.35 &&
-            !playedRef.current
-          ) {
-            playedRef.current = true;
-            if (videoEl.readyState >= 1) {
-              videoEl.currentTime = 0;
-            }
-            videoEl.play().catch(() => {});
-          } else if (!entry.isIntersecting) {
-            playedRef.current = false;
-            videoEl.pause();
-            if (videoEl.readyState >= 1) {
-              videoEl.currentTime = 0.001;
-            }
-          }
-        },
-        { threshold: [0, 0.35] }
-      );
-      observer.observe(videoEl);
-      return observer;
-    };
-
-    const liveDashObserver = observeShowcaseVideo(
-      liveDashVideoRef.current,
-      hasPlayedLiveDashRef
-    );
-    const workflowObserver = observeShowcaseVideo(
-      workflowVideoRef.current,
-      hasPlayedWorkflowRef
-    );
-    const multiDeviceObserver = observeShowcaseVideo(
-      multiDeviceVideoRef.current,
-      hasPlayedMultiDeviceRef
-    );
-
-    return () => {
-      liveDashObserver?.disconnect();
-      workflowObserver?.disconnect();
-      multiDeviceObserver?.disconnect();
-    };
+    const cleanups = [
+      observeShowcaseVideo(liveDashVideoRef.current, hasPlayedLiveDashRef),
+      observeShowcaseVideo(workflowVideoRef.current, hasPlayedWorkflowRef),
+      observeShowcaseVideo(multiDeviceVideoRef.current, hasPlayedMultiDeviceRef),
+    ];
+    return () => cleanups.forEach((fn) => fn());
   }, []);
 
   return (
