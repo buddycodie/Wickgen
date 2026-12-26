@@ -537,7 +537,7 @@ function ProtocolSlide({
                 src={wickyPushVideo}
                 muted
                 playsInline
-                preload="auto"
+                preload="metadata"
                 className="w-full h-auto block"
               />
             </motion.div>
@@ -668,7 +668,7 @@ function ProtocolSlide({
             src={isSecond ? wickyScanVideo : wickyDeliveryVideo}
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             className="w-full h-auto block"
           />
         </div>
@@ -833,7 +833,7 @@ export default function WickGenProtocolShowcase() {
       ref={stageRef}
       role="region"
       aria-roledescription="carousel"
-      aria-label="The WickGen Protocol Sequence"
+      aria-label="The Wickgen Protocol Sequence"
       className="relative -mx-4 sm:mx-0 w-[calc(100%+2rem)] sm:w-full mt-8 sm:mt-12 select-none [contain:layout_style]"
     >
       {/* Cardless Full-Width Kinetic Stage — Responsive Minimum Height & Optical Vertical Centering */}
@@ -863,7 +863,7 @@ export default function WickGenProtocolShowcase() {
       {/* Minimal Interactive Protocol Switcher + Pause/Play Control */}
       <div className="mt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 px-3 sm:px-4">
         <nav
-          aria-label="Choose a WickGen Protocol"
+          aria-label="Choose a Wickgen Protocol"
           className="inline-flex flex-wrap items-center justify-center max-w-full gap-1 sm:gap-1.5 p-1.5 rounded-full bg-[#f5f5f7] border border-slate-200/90 shadow-[0_8px_24px_rgba(15,23,42,0.06)]"
         >
           {PROTOCOLS.map((protocol, idx) => {

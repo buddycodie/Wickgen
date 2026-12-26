@@ -34,7 +34,7 @@ const LoadingScreen = () => (
       <div className="absolute h-6 w-6 rounded-full bg-blue-500/10 blur-xs"></div>
     </div>
     <span className="text-[10px] uppercase tracking-widest text-slate-500 mt-4 font-semibold">
-      Loading WickGen
+      Loading Wickgen
     </span>
   </div>
 );

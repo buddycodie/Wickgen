@@ -189,7 +189,7 @@ export default function Careers() {
       .catch(() => {
         setIsSubmitting(false);
         setSubmitError(
-          "We could not submit your application right now. Please try again shortly or email jobs@wickgen.com directly."
+          "We could not submit your application right now. Please try again shortly or email wickgeninfo@gmail.com directly."
         );
       });
   };

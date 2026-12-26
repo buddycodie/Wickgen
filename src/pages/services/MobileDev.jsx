@@ -296,7 +296,7 @@ export default function MobileDev() {
                   src={mobileIosScrollVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedIosRef.current) {
                       e.currentTarget.currentTime = 0.001;
@@ -377,7 +377,7 @@ export default function MobileDev() {
                   src={mobileAndroidScrollVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedAndroidRef.current) {
                       e.currentTarget.currentTime = 0.001;
@@ -508,7 +508,7 @@ export default function MobileDev() {
                   src={mobileUnifiedScrollVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedUnifiedRef.current) {
                       e.currentTarget.currentTime = 0.001;

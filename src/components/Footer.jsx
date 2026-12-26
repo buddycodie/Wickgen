@@ -1,11 +1,11 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
-import whiteLogo from "../assets/whitea.png";
+import whiteLogo from "../assets/whitea.webp";
 
 const socialLinks = [
   {
     name: "Facebook",
-    link: "#",
+    link: "https://www.facebook.com/share/1CWTkMqjUi/?mibextid=wwXIfr",
     icon: (
       <svg className="h-[18px] w-[18px] fill-current" viewBox="0 0 24 24">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -42,17 +42,8 @@ const socialLinks = [
 ];
 
 export default function Footer() {
-  const { pathname } = useLocation();
-  const isHomePage = pathname === "/";
-
   return (
-    <footer
-      className={`relative bg-white ${
-        isHomePage
-          ? "z-[41] -mt-[2px] pt-[2px]"
-          : "border-t border-slate-200/80"
-      } overflow-x-clip text-slate-500`}
-    >
+    <footer className="relative z-[41] -mt-[2px] pt-[2px] bg-white border-t border-slate-200/80 overflow-x-clip text-slate-500">
       <div
         style={{
           paddingBottom: "max(3.5rem, calc(2.5rem + env(safe-area-inset-bottom, 0px)))",
@@ -65,7 +56,7 @@ export default function Footer() {
             <Link to="/" className="flex items-center gap-2 group w-max">
               <img
                 src={whiteLogo}
-                alt="WickGen"
+                alt="Wickgen"
                 className="h-6 sm:h-7 w-auto object-contain brightness-0 opacity-90 group-hover:opacity-100 transition-opacity duration-300"
               />
             </Link>
@@ -94,7 +85,7 @@ export default function Footer() {
             {/* Quick Links (3 cols on md) */}
             <div className="col-span-1 md:col-span-3 space-y-3.5">
               <h4 className="text-[12px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
-                Explore WickGen
+                Explore Wickgen
               </h4>
               <ul className="space-y-2.5">
                 {[

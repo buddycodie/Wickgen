@@ -1,7 +1,7 @@
 {
-  "name": "WickGen | Engineering Digital Excellence",
-  "short_name": "WickGen",
-  "description": "WickGen engineers modern websites, mobile apps, business management systems, and scalable SaaS cloud platforms.",
+  "name": "Wickgen",
+  "short_name": "Wickgen",
+  "description": "Wickgen engineers modern websites, mobile apps, business management systems, and scalable SaaS cloud platforms.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight, ChevronDown, Mail, Phone } from "lucide-react";
-import whiteLogo from "../assets/whitea.png";
+import whiteLogo from "../assets/whitea.webp";
 
 const navItems = [
   { name: "About", path: "/about" },
@@ -20,7 +20,7 @@ const serviceItems = [
 const socialLinks = [
   {
     name: "Facebook",
-    href: "#",
+    href: "https://www.facebook.com/share/1CWTkMqjUi/?mibextid=wwXIfr",
     icon: (
       <svg className="h-[18px] w-[18px] fill-current" viewBox="0 0 24 24">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -216,7 +216,7 @@ export default function Navbar() {
           >
             <img
               src={whiteLogo}
-              alt="WickGen"
+              alt="Wickgen"
               className="h-6 sm:h-7 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity duration-300"
             />
           </Link>

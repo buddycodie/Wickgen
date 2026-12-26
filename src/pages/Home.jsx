@@ -5,6 +5,8 @@ import {
   Zap,
   BarChart3,
   Settings,
+  Check,
+  Sparkles,
 } from "lucide-react";
 
 import cosmicBg from "../assets/impact_cosmic.webp";
@@ -15,9 +17,47 @@ import webDevBanner from "../assets/web_dev_banner.webp";
 import mobileDevBanner from "../assets/mobile_dev_banner.webp";
 import managementSystemsBanner from "../assets/management_systems_banner.webp";
 import saasDevBanner from "../assets/saas_dev_banner.webp";
-import fitgencoreBgLogo from "../assets/fitgencore_bg_logo.png";
+import fitgencoreBgLogo from "../assets/fitgencore_bg_logo.webp";
+import foxlineLogo from "../assets/brand_foxline_studios.webp";
+import wickguardLogo from "../assets/wickguard_logo.webp";
+import wickguardPlusLogo from "../assets/wickguard_plus_logo.webp";
 import FitGenCoreInteractiveShowcase from "../components/FitGenCoreInteractiveShowcase";
 import WickGenProtocolShowcase from "../components/WickGenProtocolShowcase";
+
+const trustedBrands = [
+  { id: 1, name: "FOXLINE STUDIOS", logo: foxlineLogo },
+];
+
+const warrantyPlans = [
+  {
+    id: "wickguard",
+    name: "WickGuard",
+    tier: "Limited-Time Warranty",
+    summary:
+      "Choose WickGuard for warranty protection over a limited period after delivery, keeping your product covered during the launch window.",
+    logo: wickguardLogo,
+    featured: false,
+    features: [
+      "Warranty coverage for a limited period",
+      "Bug and issue fixes within the coverage window",
+      "Support while your warranty period is active",
+    ],
+  },
+  {
+    id: "wickguard-plus",
+    name: "WickGuard+",
+    tier: "Lifetime Warranty",
+    summary:
+      "Choose WickGuard+ for lifetime warranty protection, ensuring your product stays covered and supported long after launch.",
+    logo: wickguardPlusLogo,
+    featured: true,
+    features: [
+      "Lifetime warranty coverage",
+      "Ongoing bug and issue resolution",
+      "Long-term support with no expiration window",
+    ],
+  },
+];
 
 const featuredServices = [
   {
@@ -128,6 +168,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* White Editorial Surface (Prevents #020617 Subpixel Seams Between Sections) */}
+      <div className="relative z-20 w-full bg-white">
+      {/* =========================================================================
+          TRUSTED BRANDS — Compact Editorial Logo Strip
+          ========================================================================= */}
+      <section className="relative z-20 w-full bg-white text-[#1d1d1f] py-12 sm:py-16 lg:py-20 px-5 sm:px-8 lg:px-12 overflow-x-clip">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-[1200px] mx-auto"
+        >
+          <div className="max-w-2xl mx-auto text-center space-y-2 mb-8 sm:mb-10">
+            <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#6e6e73]">
+              Trusted Brands
+            </p>
+            <h2 className="text-[clamp(1.4rem,1rem+1.4vw,2rem)] font-bold text-[#1d1d1f] tracking-[-0.03em] font-display leading-[1.15]">
+              Built on trust.{" "}
+              <span className="text-[#86868b]">Driven by innovation.</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+            {trustedBrands.map((brand, i) => (
+              <motion.div
+                key={brand.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: 0.55,
+                  delay: i * 0.05,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex items-center justify-center px-6 py-4 rounded-2xl bg-[#f5f5f7] transition-colors duration-300 hover:bg-[#ededf0]"
+              >
+                <img
+                  src={brand.logo}
+                  alt={brand.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-10 sm:h-12 md:h-14 max-w-full w-auto object-contain opacity-95 hover:opacity-100 transition-opacity duration-300"
+                />
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
       {/* =========================================================================
           SECTION 2: FLAGSHIP PLATFORM - FITGENCORE ECOSYSTEM
           ========================================================================= */}
@@ -157,7 +247,7 @@ export default function Home() {
                 <img
                   src={fitgencoreBgLogo}
                   alt="FITGENCORE"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="w-[220px] sm:w-[340px] md:w-[420px] lg:w-[480px] xl:w-[520px] max-w-full h-auto object-contain select-none brightness-0 opacity-95"
                 />
@@ -171,17 +261,11 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Action Link */}
+            {/* Coming Soon Status Button */}
             <div className="pt-1 flex flex-wrap items-center justify-center">
-              <a
-                href="https://fitgencore.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group"
-              >
-                <span>Explore</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
+              <span className="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-black text-white border border-black shadow-[0_8px_24px_rgba(0,0,0,0.18)] inline-flex items-center select-none">
+                <span>Coming Soon</span>
+              </span>
             </div>
           </motion.div>
         </div>
@@ -262,24 +346,9 @@ export default function Home() {
                         Built for Your Ecosystem
                       </h4>
                       <p className="text-[11px] sm:text-xs text-slate-500 leading-snug mt-0.5">
-                        Integrated with FitGenCore Pro+.
+                        Integrated with FITGENCORE DOMINATE.
                       </p>
                     </div>
-                  </div>
-
-                  {/* Action Link Button */}
-                  <div className="pt-2">
-                    <Link
-                      to="/fitgencore"
-                      className="inline-flex items-center gap-3 group"
-                    >
-                      <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/25 group-hover:bg-blue-700 transition-transform group-hover:scale-105 active:scale-95">
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </div>
-                      <span className="text-xs font-bold tracking-wider text-blue-600 group-hover:text-blue-700 uppercase transition-colors">
-                        DISCOVER
-                      </span>
-                    </Link>
                   </div>
                 </div>
               </div>
@@ -292,14 +361,15 @@ export default function Home() {
                 </p>
 
                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
-                  From analyzing data and generating insights to helping with daily
-                  operations, WICKY empowers gym owners and teams to make smarter
-                  decisions with less effort.
+                  From analyzing data and generating insights to simplifying
+                  daily operations, WICKY empowers individuals, businesses, and
+                  teams to make smarter decisions with less effort.
                 </p>
 
                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-light">
-                  Its journey begins with FitGenCore Pro+, and it will continue to
-                  grow across the entire WickGen ecosystem.
+                  Its journey begins with FITGENCORE DOMINATE and will continue
+                  to evolve across the entire Wickgen ecosystem, expanding its
+                  capabilities to serve everyone.
                 </p>
 
                 <div className="pt-3 sm:pt-4">
@@ -493,6 +563,150 @@ export default function Home() {
             <WickGenProtocolShowcase />
           </div>
 
+          {/* WICKGUARD & WICKGUARD+ WARRANTY SECTION */}
+          <div className="mt-16 sm:mt-24 pt-14 sm:pt-20 border-t border-slate-200/80 w-full">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="max-w-2xl mx-auto text-center space-y-3 mb-10 sm:mb-14"
+            >
+              <p className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#6e6e73]">
+                Warranty &amp; Protection
+              </p>
+              <h3 className="text-[clamp(1.85rem,1.2rem+2.5vw,3rem)] font-bold text-[#1d1d1f] tracking-[-0.04em] font-display leading-[1.08]">
+                Choose how long{" "}
+                <span className="text-[#86868b]">you&apos;re protected.</span>
+              </h3>
+              <p className="text-[#6e6e73] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto">
+                Select WickGuard for limited-period warranty coverage, or
+                upgrade to WickGuard+ for lifetime warranty protection.
+              </p>
+            </motion.div>
+
+            <div className="w-full max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-7 items-stretch">
+              {warrantyPlans.map((plan, i) => {
+                const isFeatured = Boolean(plan.featured);
+                return (
+                  <motion.div
+                    key={plan.id}
+                    initial={{ opacity: 0, y: 22 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{
+                      duration: 0.75,
+                      delay: i * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className={`rounded-[32px] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 flex ${
+                      isFeatured
+                        ? "p-[1.5px] bg-[#0a2463] shadow-[0_30px_80px_-20px_rgba(10,36,99,0.28),0_8px_24px_-8px_rgba(15,23,42,0.08)]"
+                        : "bg-transparent"
+                    }`}
+                  >
+                    <article
+                      className={`relative w-full h-full p-8 sm:p-10 lg:p-11 flex flex-col justify-between gap-9 overflow-hidden ${
+                        isFeatured
+                          ? "rounded-[30.5px] bg-white text-[#1d1d1f]"
+                          : "rounded-[32px] bg-[#f5f5f7] text-[#1d1d1f] ring-1 ring-black/[0.04]"
+                      }`}
+                    >
+                      {isFeatured && (
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none"
+                        />
+                      )}
+
+                      <div className="relative z-10 space-y-6">
+                        {/* Top Tier Pill */}
+                        <div className="min-h-[34px] flex items-center justify-between gap-3">
+                          <span
+                            className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-full shrink-0 ${
+                              isFeatured
+                                ? "bg-gradient-to-r from-[#0a2463] to-[#0071e3] text-white shadow-[0_6px_18px_rgba(0,113,227,0.28)]"
+                                : "bg-white text-[#6e6e73] ring-1 ring-black/[0.06]"
+                            }`}
+                          >
+                            {isFeatured && (
+                              <Sparkles
+                                className="w-3 h-3 text-cyan-200"
+                                strokeWidth={2}
+                              />
+                            )}
+                            <span>{plan.tier}</span>
+                          </span>
+                        </div>
+
+                        {/* Brand Logo + Summary */}
+                        <div className="space-y-4">
+                          <div className="h-14 sm:h-16 md:h-[70px] flex items-center">
+                            <img
+                              src={plan.logo}
+                              alt={plan.name}
+                              loading="lazy"
+                              decoding="async"
+                              className={`max-w-full w-auto object-contain select-none ${
+                                isFeatured
+                                  ? "h-12 sm:h-14 md:h-[58px]"
+                                  : "h-14 sm:h-16 md:h-[68px]"
+                              }`}
+                            />
+                          </div>
+                          <p
+                            className={`text-[15px] sm:text-base leading-[1.6] ${
+                              isFeatured
+                                ? "text-[#1d1d1f]/75 font-normal"
+                                : "text-[#6e6e73]"
+                            }`}
+                          >
+                            {plan.summary}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Feature Checklist */}
+                      <ul
+                        className={`relative z-10 pt-7 border-t space-y-3.5 ${
+                          isFeatured
+                            ? "border-blue-100/90"
+                            : "border-black/[0.07]"
+                        }`}
+                      >
+                        {plan.features.map((feat) => (
+                          <li
+                            key={feat}
+                            className={`flex items-center gap-3 text-sm sm:text-[15px] ${
+                              isFeatured
+                                ? "text-[#1d1d1f] font-medium"
+                                : "text-[#1d1d1f]/80"
+                            }`}
+                          >
+                            <span
+                              className={`w-5 h-5 rounded-full shrink-0 flex items-center justify-center ${
+                                isFeatured
+                                  ? "bg-blue-50 text-[#0071e3] ring-1 ring-blue-200/70"
+                                  : "bg-black/[0.05] text-[#1d1d1f]"
+                              }`}
+                            >
+                              <Check className="w-3 h-3" strokeWidth={2.75} />
+                            </span>
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <p className="text-center text-xs text-[#86868b] mt-6 sm:mt-7">
+              Specific coverage scope and eligibility are detailed in each project agreement.
+            </p>
+          </div>
+
           {/* THE NEXT DIGITAL FRONTIER Finale CTA (Cardless Editorial Band + WICKY Companion) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -550,6 +764,7 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

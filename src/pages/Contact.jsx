@@ -370,7 +370,6 @@ export default function Contact() {
                     maxLength={120}
                     autoComplete="name"
                     aria-invalid={Boolean(errors.name)}
-                    placeholder="Jane Doe"
                     value={formData.name}
                     onChange={handleInputChange}
                     className={`w-full bg-[#f5f5f7] border border-transparent focus:bg-white focus:border-[#1d1d1f] text-[#1d1d1f] rounded-2xl px-4 py-3.5 text-base sm:text-sm placeholder:text-[#86868b] focus:outline-none transition-all ${
@@ -397,7 +396,6 @@ export default function Contact() {
                     maxLength={254}
                     autoComplete="email"
                     aria-invalid={Boolean(errors.email)}
-                    placeholder="jane@example.com"
                     value={formData.email}
                     onChange={handleInputChange}
                     className={`w-full bg-[#f5f5f7] border border-transparent focus:bg-white focus:border-[#1d1d1f] text-[#1d1d1f] rounded-2xl px-4 py-3.5 text-base sm:text-sm placeholder:text-[#86868b] focus:outline-none transition-all ${

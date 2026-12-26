@@ -1,7 +1,5 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 
 import laptopImg from "../assets/laptop.webp";
 import phoneImg from "../assets/mobile.webp";
@@ -15,7 +13,6 @@ const SLIDES = [
     shortLabel: "Dashboard",
     title: "FITGENCORE DASHBOARD",
     desc: "Manage your gym, operations, finances and growth – all in one powerful platform.",
-    cta: "Explore Dashboard",
     image: laptopImg,
     alt: "FITGENCORE Analytics Dashboard on Laptop",
     glowBg:
@@ -23,7 +20,7 @@ const SLIDES = [
     angleY: 0,
     angleX: 0,
     detailsOnLeft: false,
-    stageWidthClass: "w-full md:flex-1 md:min-w-0 max-w-[840px]",
+    stageWidthClass: "w-full md:w-auto md:max-w-[600px] lg:max-w-[690px] xl:max-w-[740px]",
     imgClass:
       "w-full h-auto max-h-[220px] sm:max-h-[320px] md:max-h-[400px] lg:max-h-[480px] xl:max-h-[520px] object-contain",
   },
@@ -32,7 +29,6 @@ const SLIDES = [
     shortLabel: "Mobile App",
     title: "FITGENCORE APP",
     desc: "Train smarter, track your progress, connect with trainers and gyms, take on challenges, and engage with your fitness community.",
-    cta: "Explore App",
     image: phoneImg,
     alt: "FITGENCORE Mobile App on Smartphone",
     glowBg:
@@ -49,7 +45,6 @@ const SLIDES = [
     shortLabel: "WICKY AI",
     title: "WICKY AI",
     desc: "Your AI companion to simplify operations, answer faster and help you grow.",
-    cta: "Explore WICKY AI",
     image: wickyImg,
     alt: "WICKY AI Companion",
     glowBg:
@@ -124,7 +119,11 @@ export default function FitGenCoreInteractiveShowcase() {
             }}
             className={`relative z-10 w-full max-w-[1260px] mx-auto flex flex-col ${
               currentSlide.detailsOnLeft ? "md:flex-row-reverse" : "md:flex-row"
-            } items-center justify-center gap-7 md:gap-8 lg:gap-12 xl:gap-14`}
+            } items-center justify-center ${
+              currentSlide.id === "laptop"
+                ? "gap-3 md:gap-5 lg:gap-6 xl:gap-7"
+                : "gap-7 md:gap-8 lg:gap-12 xl:gap-14"
+            }`}
           >
             {/* Stage 1: Mockup Sweeps In Smoothly */}
             <div
@@ -203,18 +202,6 @@ export default function FitGenCoreInteractiveShowcase() {
               <p className="text-[#515154] text-[15px] sm:text-[17px] lg:text-[20px] leading-[1.55] font-normal">
                 {currentSlide.desc}
               </p>
-
-              <Link
-                to="/fitgencore"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-                onFocus={() => setIsPaused(true)}
-                onBlur={() => setIsPaused(false)}
-                className="pt-1 inline-flex items-center gap-2 text-sm sm:text-[15px] lg:text-base font-semibold text-[#1d1d1f] hover:text-[#0071e3] transition-colors group/link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 rounded-full"
-              >
-                <span>{currentSlide.cta}</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5" />
-              </Link>
             </motion.div>
           </motion.div>
         </AnimatePresence>

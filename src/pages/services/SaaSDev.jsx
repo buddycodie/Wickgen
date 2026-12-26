@@ -268,7 +268,7 @@ export default function SaaSDev() {
                   src={saasMultiTenantVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedWorkspaceRef.current) {
                       e.currentTarget.currentTime = 0.001;
@@ -349,7 +349,7 @@ export default function SaaSDev() {
                   src={saasSubscriptionsVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedBillingRef.current) {
                       e.currentTarget.currentTime = 0.001;
@@ -474,7 +474,7 @@ export default function SaaSDev() {
                   src={saasCloudScaleVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedCloudScaleRef.current) {
                       e.currentTarget.currentTime = 0.001;

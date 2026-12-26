@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Heart, Activity, Calendar, Trophy, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
-import fitGenCoreLogo from "../assets/fitgencoree.png";
+import { Heart, Activity, Calendar, Trophy, ArrowRight, Sparkles } from "lucide-react";
+import fitGenCoreLogo from "../assets/fitgencoree.webp";
 
 const features = [
   {
@@ -57,15 +57,10 @@ export default function FitGenCore() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a
-            href="https://fitgencore.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-7 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-100 transition-all duration-200 shadow-xl active:scale-95 hover:scale-105 inline-flex items-center gap-2"
-          >
-            <span>Visit fitgencore.com</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+          <span className="glass-pill px-7 py-3 rounded-full text-xs sm:text-sm font-semibold text-slate-200 inline-flex items-center gap-2.5 select-none">
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" aria-hidden="true" />
+            <span>Coming Soon</span>
+          </span>
         </div>
       </section>
 
@@ -83,7 +78,7 @@ export default function FitGenCore() {
             </h2>
 
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              WickGen engineered FitGenCore to demonstrate high-performance mobile and backend
+              Wickgen engineered FitGenCore to demonstrate high-performance mobile and backend
               architecture under demanding workloads. We resolved continuous sensor battery draw by
               implementing isolated background worker routines and throttling disk synchronization.
             </p>
@@ -171,7 +166,7 @@ export default function FitGenCore() {
               Need a High-Throughput Digital Platform?
             </h3>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Partner with WickGen to design, develop, and deploy scalable systems built for demanding real-time workloads.
+              Partner with Wickgen to design, develop, and deploy scalable systems built for demanding real-time workloads.
             </p>
           </div>
 

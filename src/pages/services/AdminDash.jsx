@@ -269,7 +269,7 @@ export default function AdminDash() {
                   src={adminLiveDashboardVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedLiveDashRef.current) {
                       e.currentTarget.currentTime = 0.001;
@@ -350,7 +350,7 @@ export default function AdminDash() {
                   src={adminWorkflowControlVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedWorkflowRef.current) {
                       e.currentTarget.currentTime = 0.001;
@@ -477,7 +477,7 @@ export default function AdminDash() {
                   src={adminMultiDeviceSyncVideo}
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   onLoadedMetadata={(e) => {
                     if (!hasPlayedMultiDeviceRef.current) {
                       e.currentTarget.currentTime = 0.001;
