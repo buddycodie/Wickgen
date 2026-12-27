@@ -24,7 +24,6 @@ const WebDev = lazy(() => import("./pages/services/WebDev"));
 const MobileDev = lazy(() => import("./pages/services/MobileDev"));
 const AdminDash = lazy(() => import("./pages/services/AdminDash"));
 const SaaSDev = lazy(() => import("./pages/services/SaaSDev"));
-const FitGenCore = lazy(() => import("./pages/FitGenCore"));
 
 // Premium Loading Spinner
 const LoadingScreen = () => (
@@ -96,22 +95,6 @@ export default function App() {
                 element={
                   <PageTransition>
                     <SaaSDev />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/fitgencore"
-                element={
-                  <PageTransition>
-                    <FitGenCore />
-                  </PageTransition>
-                }
-              />
-              <Route
-                path="/services/fitgencore"
-                element={
-                  <PageTransition>
-                    <FitGenCore />
                   </PageTransition>
                 }
               />

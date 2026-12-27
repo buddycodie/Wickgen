@@ -163,34 +163,6 @@ export const ROUTE_SEO = {
         "Multi-tenant cloud software with isolated organization workspaces, subscription billing, and scalable architecture.",
     },
   },
-  "/fitgencore": {
-    title: "Wickgen",
-    description:
-      "Discover FITGENCORE, Wickgen's flagship fitness technology ecosystem unifying gym dashboards, mobile training apps, wearable telemetry, and WICKY AI.",
-    keywords:
-      "FITGENCORE, fitness technology platform, gym management software, WICKY AI, Wickgen flagship product",
-    canonicalPath: "/fitgencore",
-    ogType: "website",
-    robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    breadcrumb: [
-      { name: "Home", path: "/" },
-      { name: "FITGENCORE Ecosystem", path: "/fitgencore" },
-    ],
-  },
-  "/services/fitgencore": {
-    title: "Wickgen",
-    description:
-      "Discover FITGENCORE, Wickgen's flagship fitness technology ecosystem unifying gym dashboards, mobile training apps, wearable telemetry, and WICKY AI.",
-    keywords:
-      "FITGENCORE, fitness technology platform, gym management software, WICKY AI, Wickgen flagship product",
-    canonicalPath: "/fitgencore",
-    ogType: "website",
-    robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    breadcrumb: [
-      { name: "Home", path: "/" },
-      { name: "FITGENCORE Ecosystem", path: "/fitgencore" },
-    ],
-  },
   "/about": {
     title: "Wickgen",
     description:

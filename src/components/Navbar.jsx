@@ -143,16 +143,12 @@ export default function Navbar() {
     setServicesOpen(false);
   };
 
-  const isServiceActive =
-    location.pathname.startsWith("/services") &&
-    location.pathname !== "/services/fitgencore";
+  const isServiceActive = location.pathname.startsWith("/services");
   const isDarkHeroRoute =
     location.pathname === "/" ||
     location.pathname === "/about" ||
     location.pathname === "/careers" ||
-    location.pathname === "/privacy" ||
-    location.pathname === "/fitgencore" ||
-    location.pathname === "/services/fitgencore";
+    location.pathname === "/privacy";
   const isLightHeroRoute = !isDarkHeroRoute;
 
   return (
