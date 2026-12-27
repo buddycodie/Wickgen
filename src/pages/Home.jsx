@@ -261,11 +261,17 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Coming Soon Status Button */}
+            {/* Action Link */}
             <div className="pt-1 flex flex-wrap items-center justify-center">
-              <span className="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-black text-white border border-black shadow-[0_8px_24px_rgba(0,0,0,0.18)] inline-flex items-center select-none">
-                <span>Coming Soon</span>
-              </span>
+              <a
+                href="https://fitgencore.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold bg-black hover:bg-white text-white hover:text-black border border-black hover:border-slate-300 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.1)] active:scale-95 inline-flex items-center gap-2 group"
+              >
+                <span>Explore</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </a>
             </div>
           </motion.div>
         </div>
