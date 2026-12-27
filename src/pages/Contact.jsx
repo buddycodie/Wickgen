@@ -128,7 +128,7 @@ export default function Contact() {
       {/* =========================================================================
           SECTION 1: PURE APPLE WHITE EDITORIAL HERO
           ========================================================================= */}
-      <section className="relative min-h-[62svh] sm:min-h-[72svh] lg:min-h-[min(78svh,760px)] w-full bg-white flex flex-col items-center justify-center pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 lg:pb-24 px-5 sm:px-8 lg:px-12 overflow-hidden">
+      <section className="relative min-h-[72svh] sm:min-h-[72svh] lg:min-h-[min(78svh,760px)] w-full bg-white flex flex-col items-center justify-center pt-40 sm:pt-32 lg:pt-36 pb-40 sm:pb-20 lg:pb-24 px-5 sm:px-8 lg:px-12 overflow-hidden">
         {/* Subtle Zero-Edge Apple Translucent Ambient Studio Sheen */}
         <motion.div
           aria-hidden="true"
@@ -142,13 +142,21 @@ export default function Contact() {
           className="absolute inset-0 z-0 pointer-events-none"
         />
 
-        {/* Contact Hero Vector Illustration (Seamless Full-Width Framing Beneath Text) */}
+        {/* Mobile Hero Artwork Framing (Splits Left & Right Phones Around Text with Zero Overlap) */}
         <motion.div
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 1.02 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-x-0 top-12 sm:top-14 bottom-0 z-[1] flex items-center justify-center pointer-events-none select-none overflow-hidden"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to left, #000 72%, transparent 100%), linear-gradient(to bottom, #000 84%, transparent 100%)",
+            WebkitMaskComposite: "source-in",
+            maskImage:
+              "linear-gradient(to left, #000 72%, transparent 100%), linear-gradient(to bottom, #000 84%, transparent 100%)",
+            maskComposite: "intersect",
+          }}
+          className="sm:hidden absolute top-[62px] right-0 w-[160px] aspect-[520/465] overflow-hidden z-[1] pointer-events-none select-none mix-blend-multiply opacity-85"
         >
           <img
             src={contactHeroBg}
@@ -156,7 +164,49 @@ export default function Contact() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="w-full h-auto max-h-full object-contain object-center mix-blend-multiply opacity-30 sm:opacity-75 lg:opacity-95"
+            className="absolute top-0 right-0 h-auto w-[384.62%] max-w-none"
+          />
+        </motion.div>
+
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.95, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, #000 72%, transparent 100%), linear-gradient(to top, #000 84%, transparent 100%)",
+            WebkitMaskComposite: "source-in",
+            maskImage:
+              "linear-gradient(to right, #000 72%, transparent 100%), linear-gradient(to top, #000 84%, transparent 100%)",
+            maskComposite: "intersect",
+          }}
+          className="sm:hidden absolute bottom-0 left-0 w-[168px] aspect-[540/528] overflow-hidden z-[1] pointer-events-none select-none mix-blend-multiply opacity-85"
+        >
+          <img
+            src={contactHeroBg}
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="absolute bottom-0 left-0 h-auto w-[370.37%] max-w-none"
+          />
+        </motion.div>
+
+        {/* Desktop & Tablet Contact Hero Vector Illustration (Seamless Full-Width Framing Beneath Text) */}
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 1.02 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+          className="hidden sm:flex absolute inset-x-0 sm:top-14 bottom-0 z-[1] items-center justify-center pointer-events-none select-none overflow-hidden"
+        >
+          <img
+            src={contactHeroBg}
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-auto max-h-full object-contain object-center mix-blend-multiply opacity-75 lg:opacity-95"
           />
         </motion.div>
 
