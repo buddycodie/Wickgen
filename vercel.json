@@ -55,11 +55,15 @@
       ]
     },
     {
-      "source": "/(favicon-32\\.png|favicon-64\\.png|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|og-image\\.jpg)",
+      "source": "/(favicon\\.ico|favicon-32\\.png|favicon-48\\.png|favicon-64\\.png|favicon-96\\.png|favicon-144\\.png|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|og-image\\.jpg)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
         }
       ]
     },
@@ -88,7 +92,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|\\.well-known/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|og-image\\.jpg|apple-touch-icon\\.png|favicon-32\\.png|favicon-64\\.png|icon-192\\.png|icon-512\\.png|Logo\\.jpg).*)",
+      "source": "/((?!assets/|\\.well-known/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|og-image\\.jpg|apple-touch-icon\\.png|favicon\\.ico|favicon-32\\.png|favicon-48\\.png|favicon-64\\.png|favicon-96\\.png|favicon-144\\.png|icon-192\\.png|icon-512\\.png|Logo\\.jpg).*)",
       "destination": "/index.html"
     }
   ]
